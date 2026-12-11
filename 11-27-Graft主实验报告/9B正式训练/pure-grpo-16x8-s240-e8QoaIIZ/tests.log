@@ -1,0 +1,14 @@
+test_per_parameter_steps_and_bidirectional_resume (test_review_fixes.Optimizer.test_per_parameter_steps_and_bidirectional_resume) ... ok
+test_sampling_request_uses_selected_policy (test_review_fixes.PlannerProtocol.test_sampling_request_uses_selected_policy) ... ok
+test_served_model_and_eos (test_review_fixes.PlannerProtocol.test_served_model_and_eos) ... ok
+test_binary_reward_and_diversity_reward_on_the_same_plans (test_review_fixes.WorkerProtocol.test_binary_reward_and_diversity_reward_on_the_same_plans) ... ok
+test_stream_receipt_on_cancel (test_review_fixes.WorkerProtocol.test_stream_receipt_on_cancel) ... ok
+test_stream_requires_final_usage_for_natural_finish (test_review_fixes.WorkerProtocol.test_stream_requires_final_usage_for_natural_finish) ... ok
+test_taco_blank_guard_preserves_literals_and_waits_for_budget (test_review_fixes.WorkerProtocol.test_taco_blank_guard_preserves_literals_and_waits_for_budget) ... ok
+test_taco_preserves_source_and_history (test_review_fixes.WorkerProtocol.test_taco_preserves_source_and_history) ... ok
+test_trim_only_exact_suffix (test_review_fixes.WorkerProtocol.test_trim_only_exact_suffix) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.412s
+
+OK

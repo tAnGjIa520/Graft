@@ -1,0 +1,31 @@
+test_edges (test_certification.Certification.test_edges) ... ok
+test_round_budget (test_certification.Certification.test_round_budget) ... ok
+test_stopping_consumes_only_observed_prefix (test_certification.Certification.test_stopping_consumes_only_observed_prefix) ... ok
+test_type_i (test_certification.Certification.test_type_i) ... ok
+test_features_groups_and_precision (test_p05.CostAndPrior.test_features_groups_and_precision) ... ok
+test_mocked_cost_pipeline (test_p05.CostAndPrior.test_mocked_cost_pipeline) ... ok
+test_utility_range_and_cost (test_p05.CostAndPrior.test_utility_range_and_cost) ... ok
+test_zero_text_width_is_specific_to_struct_only (test_p05.CostAndPrior.test_zero_text_width_is_specific_to_struct_only) ... ok
+test_decode_cache_boundary (test_p0_alignment.Alignment.test_decode_cache_boundary) ... ok
+test_frozen_transformer_pca_training_only_and_checkpoint (test_p0_alignment.Alignment.test_frozen_transformer_pca_training_only_and_checkpoint) ... {"graft": 48, "grpo": 140}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1358.70it/s]
+Loading weights:   0%|          | 0/23 [00:00<?, ?it/s]Loading weights: 100%|██████████| 23/23 [00:00<00:00, 12843.69it/s]
+ok
+test_glm_control_structure_and_read_only_cache (test_p0_alignment.Alignment.test_glm_control_structure_and_read_only_cache) ... ok
+test_kl_gradient_includes_sampled_prefix (test_p0_alignment.Alignment.test_kl_gradient_includes_sampled_prefix) ... ok
+test_legacy_control_reuses_only_exact_prompt_and_branch (test_p0_alignment.Alignment.test_legacy_control_reuses_only_exact_prompt_and_branch) ... ok
+test_threshold_constraint_vs_accuracy (test_p0_alignment.Alignment.test_threshold_constraint_vs_accuracy) ... ok
+test_unbiased_gradient_including_stay (test_p0_alignment.Alignment.test_unbiased_gradient_including_stay) ... ok
+test_budget_cache_effort (test_protocol.Protocol.test_budget_cache_effort) ... ok
+test_empty_local_stop_and_dependent_cache (test_protocol.Protocol.test_empty_local_stop_and_dependent_cache) ... ok
+test_head_roundtrip (test_protocol.Protocol.test_head_roundtrip) ... ok
+test_local_stop_policy_and_legacy_cache (test_protocol.Protocol.test_local_stop_policy_and_legacy_cache) ... ok
+test_paired (test_protocol.Protocol.test_paired) ... ok
+test_splits (test_protocol.Protocol.test_splits) ... ok
+test_stages (test_stages.EndToEnd.test_stages) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 6.527s
+
+OK
+{"graft": 48, "grpo": 140}

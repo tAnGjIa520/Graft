@@ -1,0 +1,126 @@
+{
+  "paired_last_only": [
+    {
+      "domain": "all",
+      "left": "Base",
+      "right": "llama-3.3-70b/last",
+      "n": 28,
+      "left_only": 0,
+      "right_only": 1
+    },
+    {
+      "domain": "math",
+      "left": "Base",
+      "right": "llama-3.3-70b/last",
+      "n": 8,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "domain": "mmlu",
+      "left": "Base",
+      "right": "llama-3.3-70b/last",
+      "n": 10,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "domain": "rlpr",
+      "left": "Base",
+      "right": "llama-3.3-70b/last",
+      "n": 10,
+      "left_only": 0,
+      "right_only": 1
+    },
+    {
+      "domain": "all",
+      "left": "Base",
+      "right": "qwen2.5-72b/last",
+      "n": 28,
+      "left_only": 0,
+      "right_only": 1
+    },
+    {
+      "domain": "math",
+      "left": "Base",
+      "right": "qwen2.5-72b/last",
+      "n": 8,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "domain": "mmlu",
+      "left": "Base",
+      "right": "qwen2.5-72b/last",
+      "n": 10,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "domain": "rlpr",
+      "left": "Base",
+      "right": "qwen2.5-72b/last",
+      "n": 10,
+      "left_only": 0,
+      "right_only": 1
+    },
+    {
+      "domain": "all",
+      "left": "llama-3.3-70b/last",
+      "right": "qwen2.5-72b/last",
+      "n": 28,
+      "left_only": 1,
+      "right_only": 1
+    },
+    {
+      "domain": "math",
+      "left": "llama-3.3-70b/last",
+      "right": "qwen2.5-72b/last",
+      "n": 8,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "domain": "mmlu",
+      "left": "llama-3.3-70b/last",
+      "right": "qwen2.5-72b/last",
+      "n": 10,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "domain": "rlpr",
+      "left": "llama-3.3-70b/last",
+      "right": "qwen2.5-72b/last",
+      "n": 10,
+      "left_only": 1,
+      "right_only": 1
+    }
+  ],
+  "per_mode_timing": {
+    "llama-3.3-70b/last": {
+      "responses": 30,
+      "avg_output_tokens": 333.4,
+      "p50_response_seconds": 7.346295642666519,
+      "capped": 0
+    },
+    "llama-3.3-70b/direct": {
+      "responses": 30,
+      "avg_output_tokens": 492.26666666666665,
+      "p50_response_seconds": 15.641455697827041,
+      "capped": 1
+    },
+    "qwen2.5-72b/last": {
+      "responses": 30,
+      "avg_output_tokens": 394.2,
+      "p50_response_seconds": 10.901958686299622,
+      "capped": 1
+    },
+    "qwen2.5-72b/direct": {
+      "responses": 30,
+      "avg_output_tokens": 465.6,
+      "p50_response_seconds": 14.665305101312697,
+      "capped": 0
+    }
+  }
+}

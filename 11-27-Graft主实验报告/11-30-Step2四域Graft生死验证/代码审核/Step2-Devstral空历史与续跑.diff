@@ -1,0 +1,356 @@
+diff --git a/exp1_7b/train.py b/exp1_7b/train.py
+index 127319a..93b8dcf 100644
+--- a/exp1_7b/train.py
++++ b/exp1_7b/train.py
+@@ -488,12 +488,13 @@ def run_micro(trainer, model, prompts, tokens, per_id_adv, indices, width, force
+     return True
+ 
+ 
+-def collect_step(trainer, model, client, workers, tok, rows, step, stream_workers, log, start, served_model):
++def collect_step(trainer, model, client, workers, tok, rows, step, stream_workers, log, start, served_model, replay=None):
+     prompts, images, extras = trainer._tokenize_prompts([r['planner_prompt'] for r in rows])
+     assert images is None and not extras and len({tuple(ids) for ids in prompts}) == N
+     events = queue.Queue()
+     seed = 7+step-1
+-    producer = threading.Thread(target=sample_and_dispatch, args=(client, workers, events, tok, rows, prompts,
++    dispatch = replay.dispatch if replay is not None and step<=2 else sample_and_dispatch
++    producer = threading.Thread(target=dispatch, args=(client, workers, events, tok, rows, prompts,
+         step, seed, stream_workers, log.emit, served_model, trainer.planner_eos_ids))
+     producer.start()
+     tokens, sampled, width = None, None, None
+@@ -536,7 +537,11 @@ def collect_step(trainer, model, client, workers, tok, rows, step, stream_worker
+             if width is None:
+                 continue
+             # Keep the legacy mixed microbatch intact; pad each microbatch dynamically to its own max length (causal-mask lossless).
+-            for m, ix in list(pending.items()):
++            if replay is not None and step==1 and len(groups)<N:
++                continue
++            order=replay.micro_order if replay is not None and step==1 else list(pending)
++            for m in order:
++                ix=pending[m]
+                 if not all(j//G in group_ready for j in ix):
+                     continue
+                 begin = time.monotonic()-start
+@@ -653,7 +658,7 @@ def verify(trainer, model, args, batch, live_norm, log):
+ 
+ 
+ def main(*, rows_reader=read_tasks, worker_factory=None, prompt_builder=render_planner_prompts,
+-         budget_error=(), budget_done=lambda:False, contract=None, budget_lr=None):
++         budget_error=(), budget_done=lambda:False, contract=None, budget_lr=None, replay=None):
+     args = options()
+     rows = rows_reader(args.train_data,args.steps)
+     log = Log(args.out)
+@@ -718,13 +723,14 @@ def main(*, rows_reader=read_tasks, worker_factory=None, prompt_builder=render_p
+             model.zero_grad(set_to_none=True)
+             trainer.state.global_step = step-1
+             if budget_lr is not None:
++                scheduled=budget_lr(args.learning_rate,step,args.steps)
+                 for group in master.param_groups:
+-                    group['lr']=budget_lr(args.learning_rate,step,args.steps)
++                    group['lr']=scheduled
+             lr = master.param_groups[0]['lr']
+             start = time.monotonic()
+             kl_start=len(trainer._metrics['train']['kl']) if trainer.beta else 0
+             try:
+-                batch = collect_step(trainer, model, client, workers, tok, batch_rows, step, args.stream_workers, log, start, served_model)
++                batch = collect_step(trainer, model, client, workers, tok, batch_rows, step, args.stream_workers, log, start, served_model, replay)
+             except budget_error:
+                 model.zero_grad(set_to_none=True)
+                 if not budget_done():raise
+@@ -738,6 +744,8 @@ def main(*, rows_reader=read_tasks, worker_factory=None, prompt_builder=render_p
+             trainer.state.global_step = step
+             torch.cuda.synchronize(dev)
+             next_policy, next_master = fingerprint(model.parameters()), master_signature()
++            if replay is not None and step==1:
++                replay.verify_update(policy_hash,master_hash,next_policy,next_master,lr)
+             end = time.monotonic()-start
+             sync_seconds = None
+             if step < args.steps or args.measure_sync:
+diff --git a/step2/continued.py b/step2/continued.py
+index 89320a3..fe124ee 100644
+--- a/step2/continued.py
++++ b/step2/continued.py
+@@ -1,4 +1,5 @@
+ """Run the released full-parameter update with four-worker rewards and matched attempts."""
++import hashlib
+ import math
+ import json
+ import os
+@@ -83,12 +84,31 @@ def main():
+     cache=Responses(run/'responses',spec['max_api_calls'],spec['limits'])
+     receipt=json.loads((run/'locked.json').read_text())
+     ceiling=min(1000,receipt['matched_calls'])
++    replay=None
++    if os.environ.get('STEP2_REPLAY')=='1':
++        from recovery import Recovery
++        folder=run/'continued'
++        archive=run/'continued-interrupted'
++        if (archive.exists() or (folder/'status.json').exists() or spec['max_api_calls']!=5000
++                or cache.count()!=1681 or cache.count('continued')!=72 or ceiling!=618):
++            raise ValueError('unexpected state for this recovery')
++        if (hashlib.sha256((run/'locked.json').read_bytes()).hexdigest()!='247fe7e250a9b17ac595705f12b4550e96910d0d8675f1578cd674fb79b059f5'
++                or hashlib.sha256((run/'policies.pt').read_bytes()).hexdigest()!=receipt['policy_hash']):
++            raise ValueError('frozen policies changed')
++        cfg=json.loads((folder/'config.json').read_text())
++        if hashlib.sha256((run/'graft_train.jsonl').read_bytes()).hexdigest()!=cfg['dataset_sha256']:
++            raise ValueError('train input changed')
++        replay=Recovery(folder)
++        first_paid=replay.prior_paid(cache)
++        folder.rename(archive)
+     def worker(op,emit,**kw):return RLWorkers(op,emit,cache,ceiling)
+     def schedule(peak,step,horizon):
+         if horizon!=MAX_STEPS:raise ValueError('expected 40-step horizon')
+-        return lr_at_budget(peak,step,horizon,cache.count('continued'),ceiling)
++        if replay is not None and step==1:return replay.first['lr']
++        paid=first_paid if replay is not None and step==2 else cache.count('continued')
++        return lr_at_budget(peak,step,horizon,paid,ceiling)
+     train.main(rows_reader=cycle,worker_factory=worker,prompt_builder=prompts,budget_error=BudgetExceeded,
+-               budget_done=lambda:cache.count('continued')>=ceiling,budget_lr=schedule,
++               budget_done=lambda:cache.count('continued')>=ceiling,budget_lr=schedule,replay=replay,
+                contract=dict(matched_ceiling=ceiling,schedule='3% warmup then cosine by max(step fraction, paid-budget fraction)',
+                ids=[0,1,2,3],reward='valid: (1-alpha)*R-alpha*normalized_cost; invalid: -alpha-0.1',
+                alpha=.15,kappa=5,planner='balanced-v2 four-role rotation'))
+diff --git a/step2/executor.py b/step2/executor.py
+index a664f99..34477de 100644
+--- a/step2/executor.py
++++ b/step2/executor.py
+@@ -57,6 +57,9 @@ class Transport(Workers):
+     def call(self,task,index,role,subtask,context,seed,stage,ceiling):
+         domain=task['domain'];model=self.models[role]
+         messages=[dict(role='system',content=SYSTEM[domain]),*worker_messages(task['question'],subtask,context)]
++        if role==0:
++            messages=[dict(msg,content=' ') if msg['role']=='assistant' and msg['content']=='' else msg
++                      for msg in messages]
+         if role==3:
+             payload=dict(model=model,messages=messages,temperature=.2,max_tokens=self.max_tokens[domain],reasoning_effort='low')
+             def send_paid():
+diff --git a/step2/recovery.py b/step2/recovery.py
+new file mode 100644
+index 0000000..37c6454
+--- /dev/null
++++ b/step2/recovery.py
+@@ -0,0 +1,80 @@
++"""Replay the interrupted two-step prefix without resampling either batch."""
++import json
++import math
++import time
++
++from train import BATCH,G,MICRO
++
++
++def records(folder,name):
++    return [json.loads(line) for line in (folder/(name+'.jsonl')).read_text().splitlines()]
++
++
++class Recovery:
++    def __init__(self,folder):
++        steps=records(folder,'steps')
++        if len(steps)!=1 or steps[0]['step']!=1:
++            raise ValueError('expected one completed update')
++        self.first=steps[0]
++        self.micro_order=[r['microbatch'] for r in records(folder,'microbatches') if r['step']==1]
++        if sorted(self.micro_order)!=list(range(BATCH//MICRO)):
++            raise ValueError('incomplete first-step backward order')
++        self.plans=self.index(folder,'sampled-plans')
++        self.outcomes=self.index(folder,'trajectories')
++        ids=set(range(BATCH))
++        if set(self.plans[1])!=ids or set(self.plans[2])!=ids or set(self.outcomes[1])!=ids or ids-set(self.outcomes[2])!={82}:
++            raise ValueError('unexpected interrupted candidate set')
++        self.matched=False
++
++    @staticmethod
++    def index(folder,name):
++        batches={1:{},2:{}}
++        for r in records(folder,name):
++            i=r['candidate'];batch=batches[r['step']]
++            if not 0<=i<BATCH or i in batch:raise ValueError('duplicate or invalid candidate')
++            batch[i]=r
++        return batches
++
++    def verify_update(self,before,master_before,after,master_after,lr):
++        for field,value in [('policy_before',before),('master_before',master_before),
++                            ('policy_after',after),('master_after',master_after),('lr',lr)]:
++            if self.first[field]!=value:raise RuntimeError('reconstructed first update differs: '+field)
++        self.matched=True
++
++    def dispatch(self,client,worker,events,tok,rows,prompts,step,seed,stream,emit,*unused):
++        try:
++            if step==2 and not self.matched:raise RuntimeError('unverified first update')
++            plans=self.plans[step];saved=self.outcomes[step]
++            tokens=[plans[i]['token_ids'] for i in range(BATCH)]
++            for i,ids in enumerate(tokens):
++                plan=plans[i];row=rows[i//G]
++                if row['id']!=plan['task_id'] or not ids:raise ValueError('misaligned saved plan')
++                if i in saved:
++                    r=saved[i]
++                    if (r['task_id']!=row['id'] or r['domain']!=row['domain'] or not math.isfinite(r['reward'])
++                            or r['workflow']!=tok.decode(ids,skip_special_tokens=True)):
++                        raise ValueError('saved trajectory differs from sampled plan')
++            events.put(('sampled',(time.monotonic(),tokens)))
++            for i,ids in enumerate(tokens):
++                emit('sampled-plans',plans[i])
++                if i in saved:
++                    result=saved[i]
++                    emit('trajectories',result)
++                else:
++                    result,_=worker.execute(step,i,rows[i//G],tok.decode(ids,skip_special_tokens=True),stream)
++                events.put(('score',(i,ids,result,time.monotonic())))
++        except BaseException as exc:
++            events.put(('error',exc))
++
++    def prior_paid(self,cache):
++        # Batches have disjoint tasks. The original scheduler read this count before sampling step 2.
++        task_steps={p['task_id']:step for step,plans in self.plans.items() for p in plans.values()}
++        if len(task_steps)!=2*BATCH//G:raise ValueError('replay batches overlap')
++        with cache.connection() as con:
++            keys=con.execute("select key from attempts where stage='continued' order by rowid").fetchall()
++        order=[]
++        for key, in keys:
++            response=json.loads((cache.root/key[:2]/(key+'.json')).read_text())
++            order.append(task_steps[response['request'][1]])
++        if order!=sorted(order):raise ValueError('cannot establish historical paid prefix')
++        return order.count(1)
+diff --git a/step2/run_step2.sh b/step2/run_step2.sh
+index ddf20af..0198945 100755
+--- a/step2/run_step2.sh
++++ b/step2/run_step2.sh
+@@ -13,9 +13,14 @@ model="$op/models/Qwen3.5-9B-text-bf16"
+ train="$op/formal-qwen35-9b-16x8-s240-JwrjZtNS/train.jsonl.gz"
+ py=/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/bin/python
+ vp=/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/bin/python
++export STEP2_REPLAY=0
+ if [[ -n ${2:-} ]]; then
+     run=$(cd "$2" && pwd -P)
+-    [[ -s "$run/responses/requests.sqlite" && -s "$run/budget.json" && ! -e "$run/locked.json" ]] || exit 2
++    [[ -s "$run/responses/requests.sqlite" && -s "$run/budget.json" ]] || exit 2
++    if [[ -f "$run/locked.json" ]]; then
++        [[ "$max_calls" == 5000 && -s "$run/continued/steps.jsonl" && ! -e "$run/continued-interrupted" ]] || exit 2
++        export STEP2_REPLAY=1
++    fi
+ else
+     run=$(mktemp -d "$node/formal-XXXXXXXX")
+ fi
+@@ -49,7 +54,7 @@ start_sampler() {
+       --uds "$sock" --model "$ck" --tokenizer "$tok" --served-model-name "$alias" --dtype bfloat16 --seed 7 \
+       --max-model-len 8192 --max-num-seqs 128 --max-num-batched-tokens 8192 --gpu-memory-utilization .33 \
+       --enable-chunked-prefill --enable-prefix-caching --generation-config vllm \
+-      --default-chat-template-kwargs '{"enable_thinking":false}' --no-enable-log-requests "$@" > "$run/${alias##*/}.log" 2>&1 &
++      --default-chat-template-kwargs '{"enable_thinking":false}' --no-enable-log-requests "$@" >> "$run/${alias##*/}.log" 2>&1 &
+     pid=$!
+     until curl -fsS --max-time 3 --unix-socket "$sock" http://localhost/health >/dev/null 2>&1; do kill -0 "$pid"; sleep 2; done
+ }
+@@ -60,7 +65,9 @@ if [[ -z ${2:-} ]]; then
+     "$py" "$src/driver.py" audit --run "$run/preflight" --max-api-calls 0
+     "$py" "$src/driver.py" plans --run "$run" --max-api-calls "$max_calls"
+ fi
+-"$py" "$src/driver.py" adapt --run "$run" --max-api-calls "$max_calls"
++if [[ "$STEP2_REPLAY" == 0 ]]; then
++    "$py" "$src/driver.py" adapt --run "$run" --max-api-calls "$max_calls"
++fi
+ start_sampler "$base" step2-live "$base" --weight-transfer-config '{"backend":"ipc"}'
+ "$py" "$src/continued.py" --op-root "$op" --train-data "$run/graft_train.jsonl" --out "$run/continued" \
+     --model "$base" --served-model-name step2-live --sampler-socket "$sock" --steps 40 \
+diff --git a/step2/test_continued.py b/step2/test_continued.py
+index beef081..c6f5704 100644
+--- a/step2/test_continued.py
++++ b/step2/test_continued.py
+@@ -35,6 +35,62 @@ class ContinuedTests(unittest.TestCase):
+         self.assertEqual(lr_at_budget(1,40,40,0,1000),0)
+         self.assertEqual(lr_at_budget(1,1,40,1000,1000),0)
+ 
++    def test_tiny_exact_reconstruction_and_partial_batch(self):
++        from recovery import Recovery,records
++        self.assertFalse(torch.cuda.is_available())
++        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
++            root=Path(tmp);ck=root/'initial';toy_checkpoint(ck)
++            tasks=[dict(id=f'q{i}',question=f'q{i//16} q{i%16}',domain=DOMAINS[i%4]) for i in range(32)]
++            data=root/'tasks.jsonl';data.write_text(''.join(json.dumps(r)+'\n' for r in tasks))
++            cfg=train.GRPOConfig
++            def cpu_cfg(**kw):
++                kw.update(use_cpu=True,bf16=False);return cfg(**kw)
++            invoked=[]
++            def factory(op,emit,**kw):
++                w=MagicMock(models={},limits={},context_windows={},http_clients={},max_tokens={},loop_guard=False,diversity_reward=False)
++                def execute(step,i,row,plan,stream):
++                    invoked.append((step,i))
++                    r=dict(step=step,candidate=i,domain=row['domain'],task_id=row['id'],valid=True,
++                           correct=bool(i%2),reward=float(i%2),route=[0],workflow=plan)
++                    emit('trajectories',r)
++                    return r,time.monotonic()
++                w.execute=execute
++                return w
++            def sample(client,w,events,tok,rows,prompts,step,seed,stream,emit,*args):
++                ids=[[3+i%2,tok.eos_token_id] for i in range(128)]
++                events.put(('sampled',(time.monotonic(),ids)))
++                for i in reversed(range(128)):
++                    emit('sampled-plans',dict(step=step,candidate=i,task_id=rows[i//8]['id'],token_ids=ids[i]))
++                    r,t=w.execute(step,i,rows[i//8],tok.decode(ids[i],skip_special_tokens=True),stream)
++                    events.put(('score',(i,ids[i],r,t)))
++            for obj,name,value in [(train,'GRPOConfig',cpu_cfg),(train,'init_ipc_sync',lambda *_:False),
++                    (train,'reload_sampler',lambda *_:None),(torch.cuda,'synchronize',lambda *_:None),
++                    (train,'model_from',lambda p:AutoModelForCausalLM.from_pretrained(p,local_files_only=True)),
++                    (train.httpx.Client,'get',lambda *_:MagicMock(**{'raise_for_status.return_value.json.return_value':{'data':[{'id':'toy'}]}}))]:
++                stack.enter_context(patch.object(obj,name,value))
++            def run(out,replay=None):
++                argv=['train','--op-root',os.environ['CONDUCTOR_OP_ROOT'],'--train-data',str(data),
++                      '--out',str(out),'--model',str(ck),'--steps','2','--optimizer','cpu','--learning-rate','.001',
++                      '--kl-beta','.02','--advantage-mode','drgrpo','--sampler-socket','fake','--served-model-name','toy']
++                with patch.object(sys,'argv',argv),patch.object(train,'sample_and_dispatch',sample):
++                    train.main(prompt_builder=prompts,worker_factory=factory,replay=replay,budget_lr=lambda *args:.001)
++            original=root/'first';run(original)
++            for name in ('steps','trajectories'):
++                saved=records(original,name)
++                saved=[r for r in saved if r['step']==1 or (name=='trajectories' and r['candidate']!=82)]
++                (original/(name+'.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in saved))
++            replay=Recovery(original);invoked.clear()
++            recovered=root/'recovered';run(recovered,replay)
++            self.assertEqual(invoked,[(2,82)])
++            self.assertTrue(replay.matched)
++            first,second=records(recovered,'steps')
++            for name in ('policy_after','master_after','lr'):
++                self.assertEqual(first[name],replay.first[name])
++            self.assertNotEqual(second['policy_after'],first['policy_after'])
++            self.assertEqual(len(records(recovered,'trajectories')),256)
++            with self.assertRaisesRegex(RuntimeError,'policy_after'):
++                replay.verify_update(first['policy_before'],first['master_before'],'bad',first['master_after'],first['lr'])
++
+     def test_tiny_four_role_update_and_stop(self):
+         self.assertFalse(torch.cuda.is_available())
+         with tempfile.TemporaryDirectory() as tmp:
+diff --git a/step2/test_step2.py b/step2/test_step2.py
+index 7a9b8fb..a87e22a 100644
+--- a/step2/test_step2.py
++++ b/step2/test_step2.py
+@@ -86,6 +86,32 @@ class Step2Tests(unittest.TestCase):
+                     max_tokens=6144 if t['domain']=='taco' else 4096)])
+                 self.assertTrue(grade(t,reply))
+ 
++    def test_devstral_empty_assistant_wire_and_key(self):
++        import threading
++        t=dict(id='x',domain='logiqa',question='Q',answer='B')
++        context=[dict(subtask='upstream',answer='')]
++        w=Transport.__new__(Transport);w.max_tokens={'logiqa':4096}
++        w.models=dict(enumerate(('mistralai/Devstral-Small-2-24B-Instruct-2512','google/gemma-3-27b-it',
++                                 'Qwen/Qwen3-32B','glm-5.3-flash')))
++        w.gates={i:threading.Semaphore(1) for i in w.models}
++        sent={}
++        def capture(role,payload,*args,**kwargs):
++            sent[role]=payload['messages']
++            return ('','stop',None,None,'server_final')
++        with tempfile.TemporaryDirectory() as tmp, patch.object(w,'_request_raw_buffered',side_effect=capture), patch.object(w,'_request_raw_stream',side_effect=capture):
++            w.cache=Responses(tmp,1,{'test':1})
++            for role in w.models:
++                result=w.call(t,1,role,'answer',context,7,'test',None)
++                self.assertEqual(result,'')
++                self.assertFalse(grade(t,result))
++                assistants=[m['content'] for m in sent[role] if m['role']=='assistant']
++                self.assertEqual(assistants,[' ' if role==0 else ''])
++            for file in Path(tmp).glob('*/*.json'):
++                spec=json.loads(file.read_text())['request']
++                role=next(i for i,m in w.models.items() if m==spec[3])
++                self.assertEqual(spec[4],sent[role])
++            self.assertEqual(context,[dict(subtask='upstream',answer='')])
++
+     def test_negative_threshold_and_lazy_cache(self):
+         from method import RouteTable,select,rewrite
+         from fugu_ultra_repro.graft.utility import Utility

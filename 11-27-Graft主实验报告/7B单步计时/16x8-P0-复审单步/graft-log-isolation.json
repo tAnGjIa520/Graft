@@ -1,0 +1,14 @@
+{
+  "method": "Two test run directories using the actual gpu.sh, fixture adaptation and occupied-GPU check",
+  "runs": {
+    "first": {
+      "run_log_contains_own_marker": true,
+      "code_directory_log": false
+    },
+    "second": {
+      "run_log_contains_own_marker": true,
+      "code_directory_log": false
+    }
+  },
+  "passed": true
+}

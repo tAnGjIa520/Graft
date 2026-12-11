@@ -1,0 +1,64 @@
+\section{Theoretical Analysis}
+\label{sec:theory}
+
+We formalize: (i) RL selection lock-in, (ii) execution-time VOI vs.\ sunk-cost boundaries, and (iii) anytime-valid multi-round non-regression. Proofs appear in Appendix~\ref{app:proofs}.
+
+\begin{proposition}[Selection Lock-in under Tabular Policy Gradient]
+\label{prop:lockin}
+At a tabular model-selection position with softmax policy $\pi(w) = \mathrm{softmax}(z)_w$, let new specialist $D$ have initial mass $\pi_0(D) \ll 1$. Under unclipped group-averaged GRPO~\citep{grpo} (learning rate $\eta$, $G$ rollouts/prompt), let $q_D(\pi) := \Pr(E_{\text{var}} \mid a_i = D) \le q_{\max}$ and $\bar A(D; \pi) := \mathbb{E}[\hat A_i \mid a_i = D, E_{\text{var}}] \le A_{\max}$ ($A_{\max} > 0$). On any local interval $[\pi_0(D), \pi_{\text{loc}}]$ near a converged incumbent equilibrium where competing incumbents satisfy $\dot z_w \le 0$ ($\forall w \neq D$), the zero-sum identity $\sum_v \Delta z_v \equiv 0$ and the full softmax Jacobian yield
+\begin{equation}
+\begin{aligned}
+  \frac{\mathrm{d}\pi(D)}{\mathrm{d}s} &= \pi(D)\!\left((1\!-\!\pi(D))\dot z_D - \sum_{w \neq D}\pi(w)\dot z_w\right) \\
+  &\le 2\eta\, q_{\max} A_{\max}\,\pi(D)^2(1\!-\!\pi(D)),
+\end{aligned}
+\end{equation}
+giving escape time to any fixed $\pi_{\text{target}} \in (\pi_0(D), 1)$ of $s_{\text{escape}} = \Omega\big((\eta\, q_{\max} A_{\max}\, \pi_0(D))^{-1}\big)$.
+\end{proposition}
+
+Echoing~\citet{mei2020}, both score expectation and softmax Jacobian contribute a $\pi(D)$ factor. Even under AdamW or moving competing logits, any $G$-rollout group never sampling $D$ yields zero gradient for $D$ (prob.\ $(1-\pi(D))^G$). Open-weight logit-bias warm-start breaks small $\pi_0(D)$ yet still incurs paid online rollouts and workflow drift; paired counterfactual probing avoids $\pi_0(D)$ in $O(\sigma^2/\Delta^2)$ offline samples.
+
+\begin{proposition}[Execution-Time VOI and Sunk-Cost Boundary]
+\label{prop:voi}
+Fix task $x$ with pre-execution $X_{\text{pre}}$ and execution-time $Z_{\text{exec}} = (X_{\text{pre}}, z_{\text{tier}}, \{\ell_w\})$. Let $U_m(\cdot) := \mathbb{E}[Y_m - Y_{\text{old}} - \lambda C_m \mid \cdot]$ and $\bar c_{\text{loc}}(x) := \mathbb{E}[C_{\text{loc}}(a_K) \mid X_{\text{pre}}]$ (reducing to deterministic $c_m, c_{\text{loc}}(a_K)$ under fixed tariffs while preserving the tower property under stochastic token costs). Relative to \textup{\textsc{Keep}}, the Bayes-optimal pre-execution and cascade gains are
+\begin{align}
+  V_{\text{pre}}^\star(x) &= \max\!\Big(0, \max_{m \in \mathcal{W}_{\text{new}}}\big(U_m(X_{\text{pre}}) + \lambda \bar c_{\text{loc}}(x)\big)\Big), \label{eq:vpre_star}\\
+  V_{\text{casc}}^\star(x) &= \mathbb{E}\!\left[\max\!\Big(0, \max_{m \in \mathcal{W}_{\text{new}}} U_m(Z_{\text{exec}})\Big)\,\Big|\, X_{\text{pre}}\right] - \lambda c_{\text{ver}}^{\text{tot}}. \label{eq:vcasc_star}
+\end{align}
+For convex $f(u) := \max(0, \max_m u_m)$, Jensen's inequality gives $\mathrm{EVOI}(Z_{\text{exec}}\!\mid\!X_{\text{pre}}) := \mathbb{E}[f(U(Z_{\text{exec}}))\mid X_{\text{pre}}] - f(U(X_{\text{pre}})) \ge 0$, and
+\begin{equation}
+  V_{\text{casc}}^\star(x) - V_{\text{pre}}^\star(x) \;=\; \mathrm{EVOI}(Z_{\text{exec}}\!\mid\!X_{\text{pre}}) - \lambda c_{\text{ver}}^{\text{tot}} - \delta_{\text{loc}}(x),
+\end{equation}
+with $\delta_{\text{loc}}(x) := V_{\text{pre}}^\star(x) - f(U(X_{\text{pre}})) \in [0, \lambda \bar c_{\text{loc}}(x)]$. Thus:
+\textbf{(1)} \textup{\textsc{Cascade}} strictly dominates all pre-execution routers whenever $\mathrm{EVOI} > \lambda(\bar c_{\text{loc}}(x) + c_{\text{ver}}^{\text{tot}})$ (or $> \lambda c_{\text{ver}}^{\text{tot}}$ if $V_{\text{pre}}^\star=0$);
+\textbf{(2)} optimal pre-execution routing strictly dominates \textup{\textsc{Cascade}} whenever $\mathrm{EVOI} < \delta_{\text{loc}}(x) + \lambda c_{\text{ver}}^{\text{tot}}$ (\textup{\textsc{Bypass}} if $V_{\text{pre}}^\star > 0$; \textup{\textsc{Keep}} if $V_{\text{pre}}^\star=0$).
+\end{proposition}
+
+Extending~\citet{dekoninck2025} to residual deferral over a frozen multi-step orchestrator with explicit fee $c_{\text{ver}}^{\text{tot}}$, Prop.~\ref{prop:voi} directly justifies our \texttt{Hybrid} rule (Eqs.~\ref{eq:bypass}--\ref{eq:voi}).
+
+\begin{theorem}[Anytime-Valid Multi-Round Non-Regression]
+\label{thm:nonreg}
+Across rounds $t = 1, \dots, T$, let $g_t$ and span $S_t = 1 + \lambda\Delta C_{\max, t}$ be fixed before i.i.d.\ disjoint stream $\{x_{t,i}\}_{i \ge 1}$. Let $d_{t,i} = U_\lambda(x_{t,i}, g_t) - U_\lambda(x_{t,i}, \hat g_{t-1}) \in [-S_t, S_t]$ have mean $\mu_t$, $z_{t,i} = (d_{t,i} + S_t)/(2S_t) \in [0, 1]$, and $V_{t,i-1} := \frac{1}{4} + \sum_{j=1}^{i-1}(z_{t,j} - \hat\mu_{t,j})^2$ with $\hat\mu_{t,j} := (\frac{1}{2} + \sum_{r=1}^{j} z_{t,r})/(j+1)$. Define the one-sided betting supermartingale~\citep[][Thm.~3]{waudbysmith2024}:
+\begin{equation}
+\begin{aligned}
+  M_{t,n}(\tfrac{1}{2}) &= \prod_{i=1}^{n}\!\Big(1 + \eta_{t,i}\big(z_{t,i} - \tfrac{1}{2}\big)\Big), \\
+  \eta_{t,i} &= \min\!\left(2c_{\text{cap}}, \sqrt{\frac{2\ln(2/\delta_t)}{V_{t,i-1}\ln(1+i)}}\right),
+\end{aligned}
+\label{eq:betting_martingale}
+\end{equation}
+with $c_{\text{cap}}=0.5$. With $\delta_t = \delta / (t(t+1))$, promoting $\hat g_t \leftarrow g_t$ iff $M_{t,n}(\tfrac{1}{2}) \ge 1/\delta_t$ at some finite $n_{\text{stop}, t}$ (else $\hat g_t \leftarrow \hat g_{t-1}$) guarantees, \emph{regardless of detector/head misspecification},
+\begin{equation}
+\begin{aligned}
+  &\Pr\!\left[\exists\, t \le T : \hat g_t \text{ promoted and } J_\lambda(\hat g_t) < J_\lambda(\hat g_{t-1})\right] \\
+  &\qquad \le\; \sum_{t=1}^{T}\frac{\delta}{t(t+1)} \;<\; \delta.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+Inverting $M_{t,n}(m)$ gives lower bound $\mathrm{LB}_{t,n} := S_t(2m_{t,n}^\star - 1)$ with $m_{t,n}^\star := \sup\{m \in (0,1] : \prod_{i=1}^{n}(1 + \min(\eta_{t,i}, c_{\text{cap}}/m)(z_{t,i}-m)) > 1/\delta_t\}$ ($\sup\emptyset:=0$). Positive-gain rounds ($\mu_t > 0$, var.\ $v_t$) cross in $\tilde O((v_t + S_t\mu_t)\ln(1/\delta_t)/\mu_t^2)$ samples~\citep{waudbysmith2024}.
+
+\begin{corollary}[Disagreement-Conditioned Asymmetric ONS Betting]
+\label{cor:dcons}
+Let $E_{t,i}$ be the event that $g_t$ and $\hat g_{t-1}$ differ in action or verification set on $x_{t,i}$ (so $d_{t,i} \equiv 0$ on $E_{t,i}^c$), and let $[L_t, U_t]$ ($L_t = -(1+\lambda\Delta C_{\max,t}^+) < 0 < U_t = 1+\lambda\Delta C_{\max,t}^-$) be pre-committed asymmetric bounds. Updating an Online Newton Step (ONS) wealth $W_{t,n} = \prod_{i=1}^{n}(1 + \beta_{t,i} d_{t,i}/|L_t|)$ with predictable $\beta_{t,i} \in [0, c_{\text{cap}}]$ strictly on $E_{t,i}$ (factor $1$ on $E_{t,i}^c$, skipping duplicate shadow calls) preserves FWER $< \delta$ and admits a monotone lower bound on $\mathbb{E}[d_{t,i}\mid E_{t,i}]$ (Appendix~\ref{app:proofs}).
+\end{corollary}
+
+Empirically, \texttt{DC-ONS-Betting} reduces $+.02$ 80\%-power sample sizes by 12--31\% on skewed streams (\S\ref{sec:exp_safety}; Appendix~\ref{app:audit}).

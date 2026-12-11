@@ -1,0 +1,7 @@
+{
+  "completed": true,
+  "optimizer_steps": 60,
+  "policy_checkpoint": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/s60-d3tOuELQ/update/policy-step-60",
+  "gradient_verification": false,
+  "weight_sync": "cuda_ipc"
+}

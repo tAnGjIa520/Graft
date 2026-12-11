@@ -1,0 +1,227 @@
+\begin{thebibliography}{31}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2024)Agarwal, Vieillard, Zhou, Stanczyk, Ramos, Geist,
+  and Bachem]{opd}
+Agarwal, R., Vieillard, N., Zhou, Y., Stanczyk, P., Ramos, S., Geist, M., and
+  Bachem, O.
+\newblock On-policy distillation of language models: Learning from
+  self-generated mistakes.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Aggarwal et~al.(2024)Aggarwal, Madaan, Anand, Potharaju, Mishra, Zhou,
+  Gupta, Rajagopal, Kappaganthu, Yang, Upadhyay, Mausam, and Faruqui]{automix}
+Aggarwal, P., Madaan, A., Anand, A., Potharaju, S.~P., Mishra, S., Zhou, P.,
+  Gupta, A., Rajagopal, D., Kappaganthu, K., Yang, Y., Upadhyay, S., Mausam,
+  and Faruqui, M.
+\newblock {AutoMix}: Automatically mixing language models.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+
+\bibitem[Ahmadian et~al.(2024)Ahmadian, Cremer, Gall\'{e}, Fadaee, Kreutzer,
+  Pietquin, \"{U}st\"{u}n, and Hooker]{rloo}
+Ahmadian, A., Cremer, C., Gall\'{e}, M., Fadaee, M., Kreutzer, J., Pietquin,
+  O., \"{U}st\"{u}n, A., and Hooker, S.
+\newblock Back to basics: Revisiting {REINFORCE}-style optimization for
+  learning from human feedback in {LLMs}.
+\newblock In \emph{Association for Computational Linguistics (ACL)}, 2024.
+
+\bibitem[Bell et~al.(2026)Bell, Carf\`{i}, Gramaglia, and
+  Lomonaco]{bell2026carve}
+Bell, J., Carf\`{i}, G., Gramaglia, G., and Lomonaco, V.
+\newblock Continual model routing in evolving model hubs.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
+
+\bibitem[Chen et~al.(2024)Chen, Zaharia, and Zou]{frugalgpt}
+Chen, L., Zaharia, M., and Zou, J.
+\newblock {FrugalGPT}: How to use large language models while reducing cost and
+  improving performance.
+\newblock \emph{Transactions on Machine Learning Research (TMLR)}, 2024.
+
+\bibitem[Cutkosky \& Orabona(2018)Cutkosky and Orabona]{cutkosky2018}
+Cutkosky, A. and Orabona, F.
+\newblock Black-box reductions for parameter-free online learning in {Banach}
+  spaces.
+\newblock In \emph{Conference on Learning Theory (COLT)}, 2018.
+
+\bibitem[Dekoninck et~al.(2025)Dekoninck, Baader, and Vechev]{dekoninck2025}
+Dekoninck, J., Baader, M., and Vechev, M.
+\newblock A unified approach to routing and cascading for {LLMs}.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+
+\bibitem[Feng et~al.(2025)Feng, Shen, and You]{graphrouter}
+Feng, T., Shen, Y., and You, J.
+\newblock {GraphRouter}: A graph-based router for {LLM} selections.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+
+\bibitem[Hu et~al.(2024)Hu, Bieker, Li, Jiang, Keigwin, Ranganath, Keutzer, and
+  Upadhyay]{routerbench}
+Hu, Q.~J., Bieker, J., Li, X., Jiang, N., Keigwin, B., Ranganath, G., Keutzer,
+  K., and Upadhyay, S.
+\newblock {RouterBench}: A benchmark for multi-{LLM} routing system.
+\newblock arXiv:2403.12031, 2024.
+
+\bibitem[Kadavath et~al.(2022)Kadavath, Conerly, Askell, Henighan, Drain,
+  Perez, Schiefer, Hatfield-Dodds, DasSarma, Tran-Johnson, Johnston, El-Showk,
+  Jones, Elhage, Hume, Chen, Bai, Bowman, Fort, Ganguli, Hernandez, Jacobson,
+  Kernion, Kravec, Lovitt, Ndousse, Olsson, Ringer, Amodei, Brown, Clark,
+  Joseph, Mann, McCandlish, Olah, and Kaplan]{ptrue}
+Kadavath, S., Conerly, T., Askell, A., Henighan, T., Drain, D., Perez, E.,
+  Schiefer, N., Hatfield-Dodds, Z., DasSarma, N., Tran-Johnson, E., Johnston,
+  S., El-Showk, S., Jones, A., Elhage, N., Hume, T., Chen, A., Bai, Y., Bowman,
+  S., Fort, S., Ganguli, D., Hernandez, D., Jacobson, J., Kernion, J., Kravec,
+  S., Lovitt, L., Ndousse, K., Olsson, C., Ringer, S., Amodei, D., Brown, T.,
+  Clark, J., Joseph, N., Mann, B., McCandlish, S., Olah, C., and Kaplan, J.
+\newblock Language models (mostly) know what they know.
+\newblock arXiv:2207.05221, 2022.
+
+\bibitem[Laroche et~al.(2019)Laroche, Trichelair, and des Combes]{safe}
+Laroche, R., Trichelair, P., and des Combes, R.~T.
+\newblock Safe policy improvement with baseline bootstrapping.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2019.
+
+\bibitem[Li et~al.(2023)Li, Fu, Zhang, Huang, Sun, Lyu, Liu, Jin, and Li]{taco}
+Li, R., Fu, J., Zhang, B.-W., Huang, T., Sun, Z., Lyu, C., Liu, G., Jin, Z.,
+  and Li, G.
+\newblock {TACO}: Topics in algorithmic {COde} generation dataset.
+\newblock arXiv:2312.14852, 2023.
+
+\bibitem[Liu et~al.(2020)Liu, Cui, Liu, Huang, Wang, and Zhang]{logiqa}
+Liu, J., Cui, L., Liu, H., Huang, D., Wang, Y., and Zhang, Y.
+\newblock {LogiQA}: A challenge dataset for machine reading comprehension with
+  logical reasoning.
+\newblock In \emph{International Joint Conference on Artificial Intelligence
+  (IJCAI)}, 2020.
+
+\bibitem[Liu et~al.(2025)Liu, Chen, Li, Qi, Pang, Du, Lee, and Lin]{drgrpo}
+Liu, Z., Chen, C., Li, W., Qi, P., Pang, T., Du, C., Lee, W.~S., and Lin, M.
+\newblock Understanding {R1}-zero-like training: A critical perspective.
+\newblock arXiv:2503.20783, 2025.
+
+\bibitem[Mao et~al.(2023)Mao, Mohri, Mohri, and Zhong]{multiple}
+Mao, A., Mohri, C., Mohri, M., and Zhong, Y.
+\newblock Two-stage learning to defer with multiple experts.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+
+\bibitem[Maurer \& Pontil(2009)Maurer and Pontil]{bernstein}
+Maurer, A. and Pontil, M.
+\newblock Empirical {Bernstein} bounds and sample variance penalization.
+\newblock In \emph{Conference on Learning Theory (COLT)}, 2009.
+
+\bibitem[Mei et~al.(2020)Mei, Xiao, Szepesv\'{a}ri, and Schuurmans]{mei2020}
+Mei, J., Xiao, C., Szepesv\'{a}ri, C., and Schuurmans, D.
+\newblock On the global convergence rates of softmax policy gradient methods.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2020.
+
+\bibitem[Narasimhan et~al.(2022)Narasimhan, Jitkrittum, Menon, Rawat, and
+  Kumar]{defer}
+Narasimhan, H., Jitkrittum, W., Menon, A.~K., Rawat, A., and Kumar, S.
+\newblock Post-hoc estimators for learning to defer to an expert.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2022.
+
+\bibitem[Nielsen et~al.(2025)Nielsen, Cetin, Schwendeman, Sun, Xu, and
+  Tang]{conductor}
+Nielsen, S., Cetin, E., Schwendeman, P., Sun, Q., Xu, J., and Tang, Y.
+\newblock Learning to orchestrate agents in natural language with the
+  {Conductor}.
+\newblock arXiv:2512.04388, 2025.
+
+\bibitem[Ong et~al.(2025)Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous, and
+  Stoica]{routellm}
+Ong, I., Almahairi, A., Wu, V., Chiang, W.-L., Wu, T., Gonzalez, J.~E., Kadous,
+  M.~W., and Stoica, I.
+\newblock {RouteLLM}: Learning to route {LLMs} with preference data.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+
+\bibitem[Panickssery et~al.(2024)Panickssery, Bowman, and
+  Feng]{panickssery2024}
+Panickssery, A., Bowman, S.~R., and Feng, S.
+\newblock {LLM} evaluators recognize and favor their own generations.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+
+\bibitem[Shao et~al.(2024)Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu,
+  and Guo]{grpo}
+Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M.,
+  Li, Y.~K., Wu, Y., and Guo, D.
+\newblock {DeepSeekMath}: Pushing the limits of mathematical reasoning in open
+  language models.
+\newblock arXiv:2402.03300, 2024.
+
+\bibitem[Silver et~al.(2018)Silver, Allen, Tenenbaum, and Kaelbling]{residual}
+Silver, T., Allen, K., Tenenbaum, J., and Kaelbling, L.
+\newblock Residual policy learning.
+\newblock arXiv:1812.06298, 2018.
+
+\bibitem[Tang et~al.(2026)Tang, Cetin, Xu, Sun, Nielsen, Richard, Goda,
+  Tymchenko, Nguyen, Lee, Ashiga, Kotyan, Kuroki, and Clanuwat]{fugu}
+Tang, Y., Cetin, E., Xu, J., Sun, Q., Nielsen, S., Richard, V., Goda, H.,
+  Tymchenko, I., Nguyen, N., Lee, H., Ashiga, M., Kotyan, S., Kuroki, S., and
+  Clanuwat, T.
+\newblock {Sakana Fugu} technical report.
+\newblock arXiv:2606.21228, 2026.
+
+\bibitem[Trivedi et~al.(2022)Trivedi, Balasubramanian, Khot, and
+  Sabharwal]{musique}
+Trivedi, H., Balasubramanian, N., Khot, T., and Sabharwal, A.
+\newblock {MuSiQue}: Multihop questions via single-hop question composition.
+\newblock \emph{Transactions of the Association for Computational Linguistics
+  (TACL)}, 10:\penalty0 539--554, 2022.
+
+\bibitem[Wang et~al.(2026)Wang, Li, Zhang, Chen, Chen, Jian, Zhang, and
+  Hu]{iclrouter}
+Wang, C., Li, H., Zhang, Y., Chen, L., Chen, J., Jian, P., Zhang, Q., and Hu,
+  S.
+\newblock {ICL-Router}: In-context learned model representations for {LLM}
+  routing.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence (AAAI)}, 2026.
+
+\bibitem[Waudby-Smith \& Ramdas(2024)Waudby-Smith and Ramdas]{waudbysmith2024}
+Waudby-Smith, I. and Ramdas, A.
+\newblock Estimating means of bounded random variables by betting.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical
+  Methodology}, 86\penalty0 (1):\penalty0 1--27, 2024.
+
+\bibitem[Wu \& Lu(2026)Wu and Lu]{deorch}
+Wu, X. and Lu, Y.
+\newblock Decoupled multi-agent orchestration.
+\newblock arXiv:2610.07556, 2026.
+
+\bibitem[Yan et~al.(2026)Yan, Zhang, Ning, Xu, Tao, Zhang, Yin, and
+  Zhang]{yan2026zerorouter}
+Yan, C., Zhang, W., Ning, Z., Xu, F., Tao, Z., Zhang, L., Yin, B., and Zhang,
+  Y.
+\newblock Breaking model lock-in: Cost-efficient zero-shot {LLM} routing via a
+  universal latent space.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence (AAAI)}, 2026.
+
+\bibitem[Yu et~al.(2025)Yu, Zhang, Zhu, Yuan, Zuo, Yue, Fan, Liu, Liu, Liu,
+  Lin, Lin, Ma, Sheng, Tong, Zhang, Zhang, Zhang, Zhu, Zhu, Chen, Chen, Wang,
+  Yu, Dai, Song, Wei, Zhou, Liu, Ma, Zhang, Yan, Qiao, Wu, and Wang]{dapo}
+Yu, Q., Zhang, Z., Zhu, R., Yuan, Y., Zuo, X., Yue, Y., Fan, T., Liu, G., Liu,
+  L., Liu, X., Lin, H., Lin, Z., Ma, B., Sheng, G., Tong, Y., Zhang, C., Zhang,
+  M., Zhang, W., Zhu, H., Zhu, J., Chen, J., Chen, J., Wang, C., Yu, H., Dai,
+  W., Song, Y., Wei, X., Zhou, H., Liu, J., Ma, W.-Y., Zhang, Y.-Q., Yan, L.,
+  Qiao, M., Wu, Y., and Wang, M.
+\newblock {DAPO}: An open-source {LLM} reinforcement learning system at scale.
+\newblock arXiv:2503.14476, 2025.
+
+\bibitem[Zhang et~al.(2025)Zhang, Feng, and You]{routerr1}
+Zhang, H., Feng, T., and You, J.
+\newblock {Router-R1}: Teaching {LLMs} multi-round routing and aggregation via
+  reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2025.
+
+\end{thebibliography}

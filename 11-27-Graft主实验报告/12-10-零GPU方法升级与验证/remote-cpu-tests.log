@@ -1,0 +1,18 @@
+test_all_ons_and_filtered_ons_are_calendar_equivalent (test_phase2.BettingTests.test_all_ons_and_filtered_ons_are_calendar_equivalent) ... ok
+test_filter_and_calendar_index (test_phase2.BettingTests.test_filter_and_calendar_index) ... ok
+test_invariants (test_phase2.BettingTests.test_invariants) ... ok
+test_predictability_and_nested_inversion (test_phase2.BettingTests.test_predictability_and_nested_inversion) ... ok
+test_stress_range (test_phase2.BettingTests.test_stress_range) ... ok
+test_tilt (test_phase2.BettingTests.test_tilt) ... ok
+test_anchored_typed_grading (test_phase2.ProbeTests.test_anchored_typed_grading) ... ok
+test_dag (test_phase2.ProbeTests.test_dag) ... ok
+test_final_tags (test_phase2.ProbeTests.test_final_tags) ... ok
+test_months_years (test_phase2.ProbeTests.test_months_years) ... ok
+test_length_fold_excludes_holdout_targets (test_phase2.RoutingTests.test_length_fold_excludes_holdout_targets) ... ok
+test_role_and_ridge (test_phase2.RoutingTests.test_role_and_ridge) ... ok
+test_signed_evoi_and_sunk_cost (test_phase2.RoutingTests.test_signed_evoi_and_sunk_cost) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.938s
+
+OK

@@ -1,0 +1,10 @@
+{
+  "heldout_wall_seconds": 1067.0,
+  "worker_receipts": 3066,
+  "legacy_glm_finished": 4926,
+  "legacy_glm_mean_seconds": 2.3321323176007227,
+  "legacy_glm_median_seconds": 1.253097414970398,
+  "legacy_glm_p90_seconds": 3.9538976669311525,
+  "historical_v1_glm_concurrency": 2,
+  "controls_proposed_glm_concurrency": 8
+}

@@ -1,0 +1,88 @@
+\documentclass{article}
+
+% Recommended ICML packages
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Unmodified official ICML review style (latest official kit; ICML 2027 kit not yet issued)
+\usepackage{icml2026}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Custom figure palette
+\definecolor{graftBlue}{HTML}{1B5E9E}
+\definecolor{graftTeal}{HTML}{0E8A78}
+\definecolor{graftOrange}{HTML}{D96B27}
+\definecolor{graftRed}{HTML}{C0392B}
+\definecolor{graftPurple}{HTML}{6C4AB6}
+\definecolor{graftGray}{HTML}{5C6670}
+\definecolor{graftLight}{HTML}{EEF4FA}
+\definecolor{graftTint}{HTML}{EAF6F3}
+\definecolor{graftWarn}{HTML}{FDF2EE}
+
+\icmltitlerunning{Graft: Adapting Trained LLM Orchestrators to Evolving Model Pools without Regression}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Graft: Adapting Trained LLM Orchestrators to Evolving Model Pools without Regression}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Author}{anon@example.com}
+  \icmlkeywords{LLM Orchestration, Model Routing, Cascading, Anytime-Valid Certification}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Reasoning systems advance via stronger single models and RL-trained multi-model orchestrators. In deployment, these fronts collide: RL orchestrators such as Conductor encode workers via anonymous IDs, causing severe \emph{selection lock-in} when pools evolve (6.97\% adoption over 3,200 GRPO rollouts), whereas pre-execution routers---static grafting, regularized classifiers, and decoupled matchers (DeOrch)---commit without runtime error visibility.
+We introduce \textbf{Graft}, extending \textsc{Keep}/\textsc{Bypass}/\textsc{Cascade} routing to residual terminal-step deferral over a frozen multi-step orchestrator, coupled with \emph{execution-time local verification} and \emph{anytime-valid certification}. Without new local models or verifier training, Graft fuses zero-call telemetry with 1-token prefill $\mathrm{P}(\text{Yes})$ peer checks from non-author incumbents ($c_{\text{ver}}=0.0302$ local calls), injecting orthogonal signal ($p < 5\times 10^{-10}$) that lifts failure AUROC ($0.7305 \to 0.7623$--$0.7688, p \le 0.022$) and improves Cascade Routing plug-and-play ($p_{\text{Holm}} \le 0.032$ vs.\ telemetry-only at $\lambda=0.002, \theta=0.10$; unadjusted $p \le 0.037$ vs.\ self-verification at $\theta\in\{0.06, 0.10\}$). Pairing hybrid deferral with \texttt{BettingLowerCS} and disagreement-conditioned asymmetric ONS betting (12--31\% fewer 80\%-power samples at FWER $\le 2.54\%$), Graft certifies non-regression across sequential upgrades.
+On a 5-seed historical benchmark, a SHA-256-sealed 1,360-task benchmark (760 blind tasks), and 5 resplits, locked Graft yields significant equal-pricing frontier gains ($p \le 0.038$ vs.\ DeOrch matchers and PCA-regularized pre-exec), wins 5/5 historical points (vs.\ DeOrch and Cascade Routing) and 12/14 fixed-tariff resplit cells (\#1 at $\lambda=0.01$ on hetero and equal), preserves multi-step prefixes ($+6.62$~pp prefix, $+0.35$~pp routing on $K\ge 2$; cost $-15.1\%/-20.7\%$ vs.\ \texttt{Single}/\texttt{Last-glm-5.4}), holds traps at \textbf{0.00\%}, and blocks silent degradation in 200/200 permutations.
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_method}
+\input{sections/04_theory}
+\input{sections/05_experiments}
+\input{sections/06_discussion}
+
+\section*{Impact Statement}
+This work enables organizations to adapt trained multi-LLM orchestrators to evolving model pools without repeating compute-intensive RL training, while providing anytime-valid statistical protection against deploying degraded or misconfigured endpoints prior to promotion. Potential risks mirror general LLM routing systems---notably dependence on programmatic reward signals during certification (where proxy-grader misalignment could diverge from human preferences) and the need for ongoing post-promotion canary monitoring against later endpoint drift. Our conservative safety gate mitigates unintended harm by defaulting to the audited incumbent orchestrator whenever certified improvement is absent. All code, prompt templates, lock files, and non-proprietary evaluation logs will be released upon publication.
+
+\bibliography{references}
+\bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/appendix}
+
+\end{document}

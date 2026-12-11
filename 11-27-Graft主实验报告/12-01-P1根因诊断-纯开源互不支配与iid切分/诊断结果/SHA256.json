@@ -1,0 +1,22 @@
+{
+  "12-01-P1纯开源互不支配与iid切分诊断报告.md": "9c115da69b4917bcad997b856b2b9b4b0b7044ef0860903994a2920d97295426",
+  "Pool-B历史同工作点对照.csv": "39fca67e128a75d737a088ebabfb8339e54dfa92de51c47a1b177030a49e91ab",
+  "certified-replay.json": "14b111b1635f5096278f66e956111b5f57b44cf4960b05376d668bf0498054d4",
+  "certified-replay.log": "bcdb3bdfb3e7e937da46cac1903030d805e6f0763dfff3a2259d84d49ff38b6a",
+  "certified_counterfactual_replay.py": "b9f20848f990f2edf7cd67cf6a8d3a4b56fc55e1335c242c813b19bc0a693594",
+  "diag-iid.json": "a867e37155259ba09b767dbc44434a5f5b4eb740e0cfc428648e0113b86dab3b",
+  "formal.log": "f139b7e8ac19c0cf9ec15f6173e94a09148f2175c82e0af81a3a8cc44df3e0de",
+  "seed-11.json": "dcb0bcafe0fe8c71339a6ef1cd812c48f036dc4cfdbb38c8817cecd40ef7ef65",
+  "seed-22.json": "38648cc5528395b2d1f952edda756ccb95d0ce8f2a590f9858f935526992eef6",
+  "seed-33.json": "ee7ea32c9a7d8d39c3321e3782f1190b51a9551fee10f0befbddf633a682a62f",
+  "seed-44.json": "bca8cd0f984c1de7a6c1c6c50f6fa55e3b5f0374de843e2ef0cfd7fa66a81d89",
+  "seed-55.json": "6ab5bcb1ae9750ad5f0036edb8c6a3312995c2b960ae6b347537aab910d98c91",
+  "主点成本准确率与历史偏移.png": "41f62a62c3d39050814bb8a8fa3b712693453f73d43cc4c27e869103be511a0a",
+  "五种子工作点与策略.csv": "2bc09cd3908da922641f0fdc15188e39894b300b2825511144ee39c0d5477b00",
+  "五种子逐项配对与认证.csv": "fab69f5ce6c070c385832d40fd10200eabd3ec2e37f14cfb2e9b706ad308f0c4",
+  "五种子配对汇总.csv": "9d60a2c1599322e731e537ac44ab642dfaf4ed4b834c943c0356525bff4bfe0d",
+  "四域数据与分层切分.png": "874a85fedfdaf88258b7a7a1ab2b8e04c1eeed252b5414f0512ccc2f142d822a",
+  "消融因子效用差.png": "0cec61498cfbe3bb4ebe1020036651d9c3d0d5682fb1b1cd6762eba559911323",
+  "纯Trap与混合Trap路由.csv": "875d79fcbf3ad813b17ecfc5028a7f6ce137cebf5c322a07153a72b91a1126e5",
+  "重训与消融流程.png": "657ac7dc4456d326775a8847bb16cee3a46b54fa12353b7db1900afbe85f1136"
+}

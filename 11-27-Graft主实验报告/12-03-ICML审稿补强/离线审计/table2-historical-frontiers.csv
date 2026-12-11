@@ -1,0 +1,61 @@
+﻿seed,kappa,arm,nAUACC
+11,5,Cascade Routing (Tier1+2),0.5427101744409437
+11,5,Cascade Routing + Fusion-1Peer (15d),0.5395846066237365
+11,5,Cascade Routing + Fusion-2Peer (15d),0.544970803372458
+11,5,Cascade Routing + Fusion-2Peer (18d),0.5416351271286569
+11,10,Cascade Routing (Tier1+2),0.5395687645687646
+11,10,Cascade Routing + Fusion-1Peer (15d),0.5420298706102792
+11,10,Cascade Routing + Fusion-2Peer (15d),0.5405792326939175
+11,10,Cascade Routing + Fusion-2Peer (18d),0.5433873509077096
+11,20,Cascade Routing (Tier1+2),0.5401760183136701
+11,20,Cascade Routing + Fusion-1Peer (15d),0.5423438228147434
+11,20,Cascade Routing + Fusion-2Peer (15d),0.540408925836024
+11,20,Cascade Routing + Fusion-2Peer (18d),0.5428164524153819
+22,5,Cascade Routing (Tier1+2),0.5337722093857062
+22,5,Cascade Routing + Fusion-1Peer (15d),0.5365205835617058
+22,5,Cascade Routing + Fusion-2Peer (15d),0.5353774013949618
+22,5,Cascade Routing + Fusion-2Peer (18d),0.5359419953741589
+22,10,Cascade Routing (Tier1+2),0.5337208633220903
+22,10,Cascade Routing + Fusion-1Peer (15d),0.5381853250453271
+22,10,Cascade Routing + Fusion-2Peer (15d),0.5383862875293859
+22,10,Cascade Routing + Fusion-2Peer (18d),0.537249646672034
+22,20,Cascade Routing (Tier1+2),0.5316982500870133
+22,20,Cascade Routing + Fusion-1Peer (15d),0.5369693550929998
+22,20,Cascade Routing + Fusion-2Peer (15d),0.5382549078417993
+22,20,Cascade Routing + Fusion-2Peer (18d),0.5396974370224119
+33,5,Cascade Routing (Tier1+2),0.5479566575633141
+33,5,Cascade Routing + Fusion-1Peer (15d),0.5506893027289315
+33,5,Cascade Routing + Fusion-2Peer (15d),0.5527850680129002
+33,5,Cascade Routing + Fusion-2Peer (18d),0.5537209198011537
+33,10,Cascade Routing (Tier1+2),0.5496436157555673
+33,10,Cascade Routing + Fusion-1Peer (15d),0.5526537617989745
+33,10,Cascade Routing + Fusion-2Peer (15d),0.5527922928634499
+33,10,Cascade Routing + Fusion-2Peer (18d),0.5553133264085808
+33,20,Cascade Routing (Tier1+2),0.5475916789636034
+33,20,Cascade Routing + Fusion-1Peer (15d),0.5530636914308759
+33,20,Cascade Routing + Fusion-2Peer (15d),0.5523585528596965
+33,20,Cascade Routing + Fusion-2Peer (18d),0.5557005265163995
+44,5,Cascade Routing (Tier1+2),0.549527438436934
+44,5,Cascade Routing + Fusion-1Peer (15d),0.5451300711471238
+44,5,Cascade Routing + Fusion-2Peer (15d),0.5459301915341088
+44,5,Cascade Routing + Fusion-2Peer (18d),0.5458737523756056
+44,10,Cascade Routing (Tier1+2),0.5491935034961741
+44,10,Cascade Routing + Fusion-1Peer (15d),0.546635997267337
+44,10,Cascade Routing + Fusion-2Peer (15d),0.547007478836647
+44,10,Cascade Routing + Fusion-2Peer (18d),0.5453631669471302
+44,20,Cascade Routing (Tier1+2),0.5489576720327931
+44,20,Cascade Routing + Fusion-1Peer (15d),0.5466009526093036
+44,20,Cascade Routing + Fusion-2Peer (15d),0.5474781632294633
+44,20,Cascade Routing + Fusion-2Peer (18d),0.5472651283794839
+55,5,Cascade Routing (Tier1+2),0.5361898395721925
+55,5,Cascade Routing + Fusion-1Peer (15d),0.5425163413106816
+55,5,Cascade Routing + Fusion-2Peer (15d),0.5386490937942153
+55,5,Cascade Routing + Fusion-2Peer (18d),0.5407808815637777
+55,10,Cascade Routing (Tier1+2),0.5366685765215177
+55,10,Cascade Routing + Fusion-1Peer (15d),0.53703743323954
+55,10,Cascade Routing + Fusion-2Peer (15d),0.5388414100671527
+55,10,Cascade Routing + Fusion-2Peer (18d),0.5410452179725472
+55,20,Cascade Routing (Tier1+2),0.5375713682602228
+55,20,Cascade Routing + Fusion-1Peer (15d),0.5414049430154446
+55,20,Cascade Routing + Fusion-2Peer (15d),0.5423566875782774
+55,20,Cascade Routing + Fusion-2Peer (18d),0.54382244227818

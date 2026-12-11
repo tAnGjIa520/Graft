@@ -1,0 +1,15 @@
+checking file exp1_7b/balanced_eval.py
+checking file exp1_7b/heldout_baselines.py
+checking file exp1_7b/p05.py
+checking file exp1_7b/probe_cpu_reference.py
+checking file exp1_7b/rollout.py
+checking file exp1_7b/run_p05_60.sh
+checking file exp1_7b/test_p05.py
+checking file exp1_7b/train.py
+checking file graft_logiqa/adapt.py
+checking file graft_logiqa/evaluate.py
+checking file graft_logiqa/p05_replay.py
+checking file graft_logiqa/test_p05.py
+checking file src/fugu_ultra_repro/graft/features.py
+checking file src/fugu_ultra_repro/graft/head.py
+checking file src/fugu_ultra_repro/graft/utility.py

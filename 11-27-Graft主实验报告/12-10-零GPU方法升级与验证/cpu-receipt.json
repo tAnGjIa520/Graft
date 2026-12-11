@@ -1,0 +1,195 @@
+{
+  "completed_at_utc": "2026-12-10T06:00:48.254479+00:00",
+  "cuda_visible_devices": "",
+  "project_gpu_compute_jobs_started": 0,
+  "gpu_processes_modified_or_terminated": 0,
+  "new_vllm_requests": 0,
+  "new_commercial_api_calls": 0,
+  "encoder_device": "cpu",
+  "source_policy_lock_sha256": "689f160f855cfa1bda517ef2b5539e7ed4babbfd31792dfa6516f034c030bb48",
+  "remote_run_directory": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/icml2027-cpu-method-v2",
+  "isolation": {
+    "local": {
+      "cuda_visible_devices": "",
+      "loopback_bind_denied": true,
+      "errno": 1,
+      "platform": "darwin"
+    },
+    "sequential": {
+      "cuda_visible_devices": "",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_up": false,
+      "namespace": "net:[4026533199]",
+      "python_socket_guard": true
+    },
+    "routing": {
+      "routing/cpu-env-44.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026533298]",
+        "python_socket_guard": true
+      },
+      "routing/cpu-env-frozen.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026532803]",
+        "python_socket_guard": true
+      },
+      "routing/cpu-env-104.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026532803]",
+        "python_socket_guard": true
+      },
+      "routing/cpu-env-55.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026533397]",
+        "python_socket_guard": true
+      },
+      "routing/cpu-env-105.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026533199]",
+        "python_socket_guard": true
+      },
+      "routing/cpu-env-all-historical.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026532902]",
+        "python_socket_guard": true
+      },
+      "routing/cpu-env-11.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026532902]",
+        "python_socket_guard": true
+      },
+      "routing/cpu-env-all-prospective.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026533100]",
+        "python_socket_guard": true
+      },
+      "routing/cpu-env-all-traps.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026533001]",
+        "python_socket_guard": true
+      },
+      "raw-token/cpu-env-104.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026532902]",
+        "python_socket_guard": true
+      },
+      "raw-token/cpu-env-105.json": {
+        "cuda_visible_devices": "",
+        "interfaces": [
+          "lo"
+        ],
+        "loopback_up": false,
+        "namespace": "net:[4026532803]",
+        "python_socket_guard": true
+      }
+    },
+    "exp1-paired": {
+      "cuda_visible_devices": "",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_up": false,
+      "namespace": "net:[4026533001]",
+      "python_socket_guard": true
+    },
+    "lengths": {
+      "cuda_visible_devices": "",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_up": false,
+      "namespace": "net:[4026532803]",
+      "python_socket_guard": true
+    }
+  },
+  "runtime": {
+    "local": {
+      "python": "3.12.16",
+      "packages": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "sympy": "1.14.0",
+        "pylatexenc": "2.11",
+        "matplotlib": "3.11.2"
+      }
+    },
+    "remote": {
+      "python": "3.11.15",
+      "packages": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "torch": "2.10.0",
+        "transformers": "5.10.4"
+      }
+    }
+  },
+  "completed_benchmarks": {
+    "prospective": [
+      "101",
+      "102",
+      "103",
+      "104",
+      "105"
+    ],
+    "historical": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "frozen": true,
+    "trap": [
+      "S2",
+      "S3"
+    ]
+  },
+  "verification": {
+    "local_new_tests": 13,
+    "remote_new_tests": 13,
+    "remote_archived_regression_tests": 12,
+    "archive": "archive-verification.log"
+  }
+}

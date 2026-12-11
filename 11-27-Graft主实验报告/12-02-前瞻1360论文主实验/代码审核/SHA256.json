@@ -1,0 +1,13 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "12-02-前瞻1360论文主实验代码审核说明.md": "11cfaf03985ba465ca476703bb5a1f595780e4faac47ca27e33008efaeae46c1",
+    "build_prospective_panel.py": "9fde8abfa110cf11186a02ffb2178a0f72af62354e8ddd9a9e539b311eaf02c3",
+    "collect_prospective_base.py": "a6e8f6c68baddd2fc48dea140e149d3bd71ff6d71bb14730e2376ec16ae8f1f2",
+    "collect_prospective_commercial.py": "3cd27675100004fdb99425f07d341acb6d4439f30d9a9b8388f4a17a80a27e26",
+    "eval_prospective_paper.py": "791a3649375ebe89d0ad197afbffe539a3821fe8978d95ea1b8f260326167fa3",
+    "panel-audit-only.log": "8181a7e4a21f1db9729144371486f01fa63c4c3190a0d286dd43e9ca80749af0",
+    "test_prospective_paper.py": "c65b5ca3d232e4aeaddc6a46150677dc062b20b357bfd3d6614120b50efe9f9e",
+    "unit-tests.log": "55eb7b345a8878cb11f2093c0db75fafe95c37603ba9b9879c20882bdf81de00"
+  }
+}

@@ -1,0 +1,350 @@
+diff --git a/step2/continued.py b/step2/continued.py
+index fe124ee..4d07a0f 100644
+--- a/step2/continued.py
++++ b/step2/continued.py
+@@ -34,7 +34,6 @@ class RLWorkers(Transport):
+     def __init__(self,op,emit,cache,ceiling):
+         super().__init__(op,cache)
+         self.emit=emit;self.engine=Engine(self);self.ceiling=ceiling;self.diversity_reward=False
+-        self.limits={**self.limits,3:8}
+ 
+     def execute(self,step,idx,row,plan,stream):
+         try:steps=parse_workflow(plan,range(4))
+diff --git a/step2/driver.py b/step2/driver.py
+index 58a6daa..94c4249 100644
+--- a/step2/driver.py
++++ b/step2/driver.py
+@@ -92,12 +92,32 @@ def budget_audit():
+                 preflight='Global and stage balances must both cover the symbolic locked union before the first blind paid request.')
+ 
+ 
++INTERRUPTED_LOCK_SHA='247fe7e250a9b17ac595705f12b4550e96910d0d8675f1578cd674fb79b059f5'
++
++
++def interrupted_continued(run,ledger):
++    from heldout_table import sha
++    lock=run/'locked.json'
++    if sha(lock)!=INTERRUPTED_LOCK_SHA or sha(run/'policies.pt')!=json.loads(lock.read_text())['policy_hash']:
++        raise ValueError('frozen lock or policy digest changed')
++    steps=[json.loads(line) for line in (run/'continued/steps.jsonl').read_text().splitlines()]
++    paid=ledger.count('continued')
++    if ([r['step'] for r in steps]!=list(range(1,13)) or paid!=601 or (run/'continued-budget.json').exists()
++            or any(r['policy_before']==r['policy_after'] or r['master_before']==r['master_after'] for r in steps)):
++        raise ValueError('unexpected interrupted Continued state')
++    return dict(steps_completed=len(steps),paid_attempts=paid)
++
++
+ def main():
+     p=argparse.ArgumentParser()
+     p.add_argument('action',choices=['audit','plans','adapt','blind-plans','blind'])
+     p.add_argument('--run',type=Path,required=True);p.add_argument('--max-api-calls',type=int,required=True)
+     p.add_argument('--stage-cap',action='append',default=[],metavar='STAGE=N')
+-    a=p.parse_args();run=a.run.resolve();run.mkdir(exist_ok=True,parents=True)
++    p.add_argument('--allow-missing-continued',action='store_true')
++    a=p.parse_args()
++    if a.allow_missing_continued and a.action not in ('blind-plans','blind'):p.error('missing-arm mode is for blind evaluation')
++    missing=None
++    run=a.run.resolve();run.mkdir(exist_ok=True,parents=True)
+     limits=LIMITS.copy()
+     for entry in a.stage_cap:
+         name,sep,value=entry.partition('=')
+@@ -128,13 +148,16 @@ def main():
+             if sha(path)!=expected:raise ValueError('audited adaptation data changed')
+             parts[name]=[json.loads(l) for l in path.read_text().splitlines()]
+     else:
+-        if not (run/'locked.json').exists() or not (run/'continued-budget.json').exists():
+-            raise RuntimeError('missing validation or matched-training receipt')
+-        from continued import verified_receipt
+         ledger=Responses(run/'responses',a.max_api_calls,limits)
+-        ceiling=json.loads((run/'locked.json').read_text())['matched_calls']
+-        actual=verified_receipt(run,ledger.count('continued'),ceiling)
+-        if actual!=json.loads((run/'continued-budget.json').read_text()):raise ValueError('continued receipt mismatch')
++        if a.allow_missing_continued:
++            missing=interrupted_continued(run,ledger)
++        else:
++            if not (run/'locked.json').exists() or not (run/'continued-budget.json').exists():
++                raise RuntimeError('missing validation or matched-training receipt')
++            from continued import verified_receipt
++            ceiling=json.loads((run/'locked.json').read_text())['matched_calls']
++            actual=verified_receipt(run,ledger.count('continued'),ceiling)
++            if actual!=json.loads((run/'continued-budget.json').read_text()):raise ValueError('continued receipt mismatch')
+         if sha(FROZEN/'test.jsonl.gz')!=manifest['test_sha']:raise ValueError('test panel changed')
+         parts['blind']=read_rows(FROZEN/'test.jsonl.gz')
+     if a.action=='plans':
+@@ -146,11 +169,13 @@ def main():
+         return
+     if a.action=='blind-plans':
+         if not (run/'locked.json').exists():raise RuntimeError('missing validation lock')
++        base=checkpoint(BASE)
++        if missing is not None:
++            generate(parts['blind'],BASE,False,run/'plans/blind',base['fingerprint'])
++            return
+         status=json.loads((run/'continued/status.json').read_text())
+         ck=Path(status['policy_checkpoint'])
+-        from heldout_table import sha
+         if not status['completed'] or not ck.is_dir():raise ValueError('missing continued checkpoint')
+-        base=checkpoint(BASE)
+         generate(parts['blind'],BASE,False,run/'plans/blind',base['fingerprint'])
+         signature={p.name:sha(p) for p in sorted(ck.glob('*.safetensors'))}
+         if not signature:raise ValueError('missing continued weights')
+@@ -178,7 +203,8 @@ def main():
+             adapt(run,engine,data('graft_train'),data('graft_val'),encoder,cache)
+         else:
+             if (run/'blind-results.json').exists():raise FileExistsError('blind results already committed')
+-            blind(run,engine,data('blind'),data('blind','continued',True),load_locked(run,encoder),cache)
++            cont=None if missing is not None else data('blind','continued',True)
++            blind(run,engine,data('blind'),cont,load_locked(run,encoder),cache,missing_summary=missing)
+     finally:transport.close()
+ 
+ 
+diff --git a/step2/executor.py b/step2/executor.py
+index 34477de..b12d294 100644
+--- a/step2/executor.py
++++ b/step2/executor.py
+@@ -44,7 +44,8 @@ class Transport(Workers):
+             trust_env=False,timeout=300,transport=httpx.HTTPTransport(retries=0))
+         for local_role in (0,1,2):
+             self.http_clients[local_role].event_hooks['response'].append(self.check_local_response)
+-        self.gates[3]=threading.BoundedSemaphore(8)
++        self.limits[3]=4
++        self.gates[3]=threading.BoundedSemaphore(self.limits[3])
+         self.cache=cache
+ 
+     @staticmethod
+@@ -62,9 +63,9 @@ class Transport(Workers):
+                       for msg in messages]
+         if role==3:
+             payload=dict(model=model,messages=messages,temperature=.2,max_tokens=self.max_tokens[domain],reasoning_effort='low')
+-            def send_paid():
+-                with self.gates[role]:return self._request_raw_buffered(role,payload,300)
+-            return self.cache.request(stage,task['id'],index,payload,True,send_paid,ceiling)[0]
++            def send_paid(reserve_retry):
++                with self.gates[role]:return self._request_raw_buffered(role,payload,300,reserve_retry=reserve_retry)
++            return self.cache.request(stage,task['id'],index,payload,True,send_paid,ceiling,retryable=True)[0]
+         guard=domain!='taco'
+         request=dict(model=model,messages=messages,**options(model).get('extra_body',{}))
+         budget=self.max_tokens[domain]
+@@ -84,9 +85,14 @@ class Transport(Workers):
+                 return self._request_raw_buffered(role,payload,300)
+         return self.cache.request(stage,task['id'],index,key,False,send,ceiling)[0]
+ 
+-    def _request_raw_buffered(self,role,payload,timeout):
++    def _request_raw_buffered(self,role,payload,timeout,*,reserve_retry=None):
+         if role!=3:return super()._request_raw_buffered(role,payload,timeout)
+-        response=self.http_clients[role].post('/v1/chat/completions',json=payload,timeout=timeout)
++        for delay in (5,15,30,60,None):
++            response=self.http_clients[role].post('/v1/chat/completions',json=payload,timeout=timeout)
++            if response.status_code not in (429,502,503,504) or delay is None or reserve_retry is None:
++                break
++            time.sleep(delay)
++            reserve_retry(response.status_code)
+         if response.status_code!=200:
+             if response.status_code==400:
+                 try:body=response.json()
+diff --git a/step2/experiment.py b/step2/experiment.py
+index 732820b..57f7e31 100644
+--- a/step2/experiment.py
++++ b/step2/experiment.py
+@@ -127,8 +127,9 @@ def unique_calls(data,tables,continued,*,include_direct=True):
+     return len(paid)
+ 
+ 
+-def blind(run,engine,data,continued,states,cache):
+-    if len(continued)!=len(data) or any(a['task']['id']!=b['task']['id'] for a,b in zip(data,continued)):
++def blind(run,engine,data,continued,states,cache,*,missing_summary=None):
++    if (continued is None)!=(missing_summary is not None):raise ValueError('missing Continued requires explicit interruption summary')
++    if continued is not None and (len(continued)!=len(data) or any(a['task']['id']!=b['task']['id'] for a,b in zip(data,continued))):
+         raise ValueError('continued policy blind IDs differ')
+     models,choices,actions=states
+     grid={(a,k):routes(data,models,choices,actions,a,k) for a,k in itertools.product(ALPHAS,KAPPAS)}
+@@ -136,20 +137,26 @@ def blind(run,engine,data,continued,states,cache):
+     nominal=unique_calls(data,{p:v for p,v in grid.items() if p[1]==5},continued)
+     marker=dict(upper=bound,ids=[r['task']['id'] for r in data],
+                 lock_sha256=hashlib.sha256((run/'locked.json').read_bytes()).hexdigest())
++    metadata={}
++    if missing_summary is not None:
++        metadata=dict(continued_arm='missing_interrupted_step13_http429',continued_training=missing_summary)
++        marker.update(metadata)
+     if not (run/'blind-start.json').exists():
+         available=min(cache.maximum-cache.count(),cache.limits['blind']-cache.count('blind'))
+         save(run/'blind-budget-preflight.json',dict(global_remaining=cache.maximum-cache.count(),
+              stage_remaining=cache.limits['blind']-cache.count('blind'),upper=bound,k5_upper=nominal,
+-             k10_only_symbolic_keys=bound-nominal,sufficient=bound<=available))
++             k10_only_symbolic_keys=bound-nominal,sufficient=bound<=available,**metadata))
+         if bound>available:raise RuntimeError(f'blind preflight requires at most {bound} attempts, only {available} available; no blind calls dispatched')
+         save(run/'blind-start.json',marker)
+     elif json.loads((run/'blind-start.json').read_text())!=marker:
+         raise ValueError('blind lock or panel changed')
+     def acquire(item):
+         i,row=item
+-        c=continued[i]
+         direct=engine.direct(row['task'],row['seed'],'blind')
+-        cont=engine.branch(c['task'],c['steps'],c['old'],c['seed'],'blind')
++        cont=None
++        if continued is not None:
++            c=continued[i]
++            cont=engine.branch(c['task'],c['steps'],c['old'],c['seed'],'blind')
+         wanted={tuple(seqs[i]) for arms in grid.values() for seqs in arms.values()}
+         unique={route:branch(engine,row,list(route),'blind') for route in sorted(wanted)}
+         return direct,cont,unique
+@@ -158,7 +165,8 @@ def blind(run,engine,data,continued,states,cache):
+     outputs={}
+     after_acquisition=cache.count()
+     for (alpha,k),arms in grid.items():
+-        u=Utility(alpha,k);rows_by_arm={'Single-API':direct,'Continued-DrGRPO':cont}
++        u=Utility(alpha,k);rows_by_arm={'Single-API':direct}
++        if continued is not None:rows_by_arm['Continued-DrGRPO']=cont
+         for name,seqs in arms.items():
+             values=[]
+             for i,(r,a) in enumerate(zip(data,seqs)):
+@@ -179,5 +187,5 @@ def blind(run,engine,data,continued,states,cache):
+     if cache.count()!=after_acquisition:raise RuntimeError('paid call during offline sensitivity analysis')
+     save(run/'blind-results.json',dict(points=outputs,primary='a0.15-k5/rloo',order=order.tolist(),
+               certificate_scope='pointwise per prelocked policy; primary prespecified',budget=cache.audit(),
+-              sensitivity_relabel_paid_attempts=cache.count()-after_acquisition))
++              sensitivity_relabel_paid_attempts=cache.count()-after_acquisition,**metadata))
+     return outputs
+diff --git a/step2/responses.py b/step2/responses.py
+index 39f14ef..d7c0da1 100644
+--- a/step2/responses.py
++++ b/step2/responses.py
+@@ -36,6 +36,7 @@ class Responses:
+             con.execute('create index if not exists stage_idx on attempts(stage)')
+             con.execute('create table if not exists hits(stage text primary key, n integer not null)')
+             con.execute('create table if not exists refusals(stage text, task text, source text)')
++            con.execute('create table if not exists retries(stage text, key text, status integer)')
+             self.replay_key=None
+             receipt=self.root.parent/'probe-replay-79.json'
+             if receipt.exists():
+@@ -69,6 +70,7 @@ class Responses:
+     def audit(self):
+         with self.connection() as con:
+             attempts=dict(con.execute('select stage,count(*) from attempts group by stage'))
++            retries=dict(con.execute('select status,count(*) from retries group by status'))
+             hits=dict(con.execute('select stage,n from hits'))
+             counts={stage:dict(occurrences=n,distinct_tasks=tasks,live=live,cache_hits=hit,from_replay_receipt=restored)
+                     for stage,n,tasks,live,hit,restored in con.execute(
+@@ -77,10 +79,11 @@ class Responses:
+             for stage in self.limits:
+                 counts.setdefault(stage,dict(occurrences=0,distinct_tasks=0,live=0,cache_hits=0,from_replay_receipt=0))
+         return dict(global_limit=self.maximum,total_attempts=sum(attempts.values()),content_filter_1301=counts,
++                    rate_limit_retries=retries.get(429,0),retry_attempts_by_status=retries,
+                     stages={s:dict(limit=v,paid_attempts=attempts.get(s,0),cache_hits=hits.get(s,0))
+                             for s,v in self.limits.items()})
+ 
+-    def reserve(self,stage,key,ceiling):
++    def reserve(self,stage,key,ceiling,*,retry_status=None):
+         with self.connection() as con:
+             con.execute('begin immediate')
+             total,n=con.execute('select count(*),count(case when stage=? then 1 end) from attempts',(stage,)).fetchone()
+@@ -88,8 +91,10 @@ class Responses:
+             if ceiling is not None:limit=min(ceiling,limit)
+             if total>=self.maximum or n>=limit:raise BudgetExceeded(f'{stage} {n}/{limit}, global {total}/{self.maximum}')
+             con.execute('insert into attempts values(?,?)',(stage,key))
++            if retry_status is not None:
++                con.execute('insert into retries values(?,?,?)',(stage,key,retry_status))
+ 
+-    def request(self,stage,task,idx,payload,paid,invoke,ceiling=None):
++    def request(self,stage,task,idx,payload,paid,invoke,ceiling=None,*,retryable=False):
+         if stage not in self.limits:raise KeyError(stage)
+         model=payload['model']
+         if (model=='glm-5.3-flash')!=paid:raise ValueError('inconsistent paid model flag')
+@@ -112,7 +117,7 @@ class Responses:
+                 result=REFUSAL_1301
+             else:
+                 if paid:self.reserve(stage,key,ceiling)
+-                result=invoke()
++                result=invoke(lambda status:self.reserve(stage,key,ceiling,retry_status=status)) if retryable else invoke()
+             with tempfile.NamedTemporaryFile(dir=folder,delete=False) as f:
+                 f.write(canonical(dict(request=spec,reply=result)));f.flush();os.fsync(f.fileno())
+             os.replace(f.name,data)
+diff --git a/step2/test_step2.py b/step2/test_step2.py
+index a87e22a..4e9230a 100644
+--- a/step2/test_step2.py
++++ b/step2/test_step2.py
+@@ -274,6 +274,85 @@ class Step2Tests(unittest.TestCase):
+         self.assertAlmostEqual(rl_reward(dict(valid=False,calls=[3],correct=0)),-.25)
+         self.assertLess(rl_reward(dict(valid=True,calls=[3],correct=0)),0)
+ 
++    def test_paid_backoff_is_bounded_and_accounted(self):
++        import threading
++        worker=Transport.__new__(Transport)
++        worker.models={3:'glm-5.3-flash'};worker.gates={3:threading.BoundedSemaphore(4)}
++        worker.max_tokens={'logiqa':4096};task=dict(id='q1',domain='logiqa',question='q')
++        with tempfile.TemporaryDirectory() as tmp:
++            for case,statuses,wanted_delays,expected in [
++                ('recover',[429,429,200],[5,15],None),('bad',[400],[],RuntimeError),
++                ('exhaust',[503]*5,[5,15,30,60],RuntimeError),('cap',[429],[5],BudgetExceeded)]:
++                with self.subTest(case=case):
++                    store=Responses(Path(tmp)/case,1 if case=='cap' else 5,{'blind':5})
++                    worker.cache=store;sent=[]
++                    def handler(request):
++                        code=statuses[len(sent)];sent.append(json.loads(request.content))
++                        body={'error':{'code':'1302' if code==429 else '1210'}} if code!=200 else {
++                            'choices':[{'finish_reason':'stop','message':{'content':'answer'}}]}
++                        return httpx.Response(code,json=body)
++                    with httpx.Client(base_url='https://fixture.invalid',transport=httpx.MockTransport(handler)) as client, patch('executor.time.sleep') as sleep:
++                        worker.http_clients={3:client}
++                        def run():return worker.call(task,0,3,DIRECT_TASK,[],7,'blind',None)
++                        if expected:
++                            with self.assertRaises(expected):run()
++                        else:
++                            self.assertEqual(run(),'answer')
++                            self.assertEqual(run(),'answer')
++                        self.assertEqual([c.args[0] for c in sleep.call_args_list],wanted_delays)
++                    self.assertEqual(len(sent),len(statuses))
++                    self.assertTrue(all(v==sent[0] for v in sent))
++                    self.assertEqual(store.count(),len(sent))
++                    self.assertEqual(store.audit()['rate_limit_retries'],2 if case=='recover' else 0)
++                    self.assertEqual(sum(store.audit()['retry_attempts_by_status'].values()),len(sent)-1)
++
++    def test_explicit_missing_arm_blind_cli(self):
++        import gzip,sys,driver
++        from contextlib import ExitStack
++        from heldout_table import sha
++        from protocol import save
++        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
++            root=Path(tmp);cache=Responses(root/'responses',5000,LIMITS);eng=Engine(Fake(cache))
++            train=dataset(*fixture(0,32),eng,'base');val=dataset(*fixture(32,12),eng,'base')
++            adapt(root,eng,train,val,Encoder(),cache,rloo_cap=2)
++            tasks,plans=fixture(44,12)
++            with gzip.open(root/'test.jsonl.gz','wt') as f:
++                for row in tasks:f.write(json.dumps(row)+'\n')
++            save(root/'preflight/split-audit.json',dict(test_sha=sha(root/'test.jsonl.gz')))
++            (root/'continued').mkdir()
++            (root/'continued/steps.jsonl').write_text(''.join(json.dumps(dict(step=i,policy_before='a',policy_after='b',
++                master_before='a',master_after='b'))+'\n' for i in range(1,13)))
++            with cache.connection() as con:
++                con.executemany('insert into attempts values(?,?)',[('continued','fixture')]*601)
++            transport=Fake(cache);transport.close=lambda:None
++            for name,value in [('FROZEN',root),('Transport',lambda *_:transport),('FrozenEncoder',lambda *_:Encoder()),
++                               ('INTERRUPTED_LOCK_SHA',sha(root/'locked.json')),('checkpoint',lambda *_:{'fingerprint':'base'})]:
++                stack.enter_context(patch.object(driver,name,value))
++            def invoke(stage,*args):
++                with patch.object(sys,'argv',['driver',stage,'--run',str(root),'--max-api-calls','5000',*args]):driver.main()
++            with self.assertRaisesRegex(RuntimeError,'missing validation or matched-training receipt'):invoke('blind')
++            with patch.object(driver,'generate') as gen:
++                invoke('blind-plans','--allow-missing-continued')
++                gen.assert_called_once_with(tasks,driver.BASE,False,root/'plans/blind','base')
++            with patch.object(driver,'load_plans',return_value=plans) as loader:
++                invoke('blind','--allow-missing-continued')
++                loader.assert_called_once_with(tasks,root/'plans/blind')
++            report=json.loads((root/'blind-results.json').read_text())
++            pf=json.loads((root/'blind-budget-preflight.json').read_text())
++            self.assertTrue(pf['sufficient'])
++            self.assertGreaterEqual(pf['upper'],cache.count('blind'))
++            self.assertEqual(report['continued_arm'],'missing_interrupted_step13_http429')
++            self.assertEqual(report['continued_training'],dict(steps_completed=12,paid_attempts=601))
++            self.assertEqual(len(report['points']),8)
++            for point,v in report['points'].items():
++                names={'Base','Single-API','last-API','all-API','Domain-Bandit','Rate-Matched','struct-only','frozen-pca-16','val-selected'}
++                if point in ('a0-k5','a0.15-k5'):names.update(('rloo','Rate-Matched-RLOO'))
++                self.assertEqual(set(v['paired']),names)
++                self.assertTrue(all(len(rows)==len(tasks) for rows in v['paired'].values()))
++            self.assertEqual(report['sensitivity_relabel_paid_attempts'],0)
++            with patch.object(driver,'INTERRUPTED_LOCK_SHA','bad'),self.assertRaisesRegex(ValueError,'digest'):
++                invoke('blind-plans','--allow-missing-continued')
++
+     def test_full_fixture(self):
+         with tempfile.TemporaryDirectory() as tmp:
+             root=Path(tmp);cache=Responses(root/'cache',5000,LIMITS)

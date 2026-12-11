@@ -1,0 +1,11 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "12-02-前瞻1360商业采集与锁参复核.md": "0323084bf13c908c6ed478ad86937e075d718db3c5641fd55b5febd166208b8f",
+    "12-02-前瞻1360阶段一采集与锁参.md": "2b4bf0bb5386b5a129fa2f91af9a616cb02a5ce2e4d58cfbf00c5e14412576f0",
+    "12-02-前瞻1360阶段一采集记录.md": "8d6e2f9523c5d9d8bf66687b7f44e37ecb65daebed5c2313cf254268fc317705",
+    "phase1-blocked-summary.json": "5fba52213edcd17273627f56a4808d1534c75e03fe0df842d22fcb2928d4b8a3",
+    "phase1-lock-failed-summary.json": "06ec832259683cf4e9c0bc36245ee72250daa48c3dd26ae6c97b8bc60d67fa78",
+    "phase1-lock-summary.json": "bd6561ac6e5e298771903eace8e8254f0f5caf9b5978b03624a7abdf70f208b5"
+  }
+}

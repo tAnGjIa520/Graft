@@ -1,0 +1,20 @@
+{
+  "12-01-P1预盲测修订摘要.md": "4c17cc7b67ff473c31fc89ac7e3df3630c227862ec0c8f32d77f08622ff22be3",
+  "31点验证锁定修订.csv": "6b65a59131353102df6dc4003684887683ba62fe99ea93dbeba2db8569a404ff",
+  "evidence/cache-reuse.json": "dbcd31a2eadb33b3552512b8b5582861c52f37d8b4a3882b54ce830cdc8fe7cf",
+  "evidence/cpu-tests.log": "6232175ae1ba29671c87e1ebe4607e03b4b5033647c53af7039e5909830d18e1",
+  "evidence/p1-lock.json": "41bca6ff5b50a428684a0941549b46fb01a21c38ad942a6beaf8abe912a5c6b5",
+  "evidence/refit-end.utc": "fb8e5c5019ac2f4b713f1ab268c0d3ba31f3525868175328111b2003ccac935a",
+  "evidence/refit-start.utc": "36aef466027ee37b48a719ba89e9d861c675e360b9088092f194dc94a97102e8",
+  "evidence/refit.log": "f3e2cb7716d95f2f3cff06100919fef5d37ef11743e9ac90a6fd23a15d3888d9",
+  "evidence/review-receipt.json": "b0bef9e812ac48e735f427e5030ef2b2936f6ce92d9d13385b97caf91fedcbac",
+  "evidence/val-routing-review.json": "eedb34bd1a0c3fecaa671a51a4d3ff94bc980973b758d312b4a41822eccbf261",
+  "source/collect_specialists.py": "0f3cda12d421e7e6484d0dd1b144ebf5dd83a7f6ec3ced6cac1be43b5bdca2e5",
+  "source/multi_graft.py": "dd7d404062e2b760dc39a824f17e6360d04cbbaea79adc72cb62b854546aced5",
+  "source/run_p1_multi.py": "48c2bc0610cf0bd4ba2bd944e40d43002be361cb14b342f698cb625eb2314b85",
+  "source/sitecustomize.py": "946535f00f65ba4dac7a7a309713ec184ee8cc9fd5c32ea18bc56321b3aa0391",
+  "source/test_multi_graft.py": "02ff33621dd5052e9fbb54794514fd095f19cd1957892dde5581a558897b6926",
+  "执行期模型折外选择.csv": "7fa0d36a857b18e353e9e28c487c6f3ef6aca4298d41c4b3c037c068b61a3ed7",
+  "条件模型折外选择.csv": "608cd15887c93f33b1211ef5a03e3db9551a79df1750f24837212de7a449065e",
+  "边际模型折外指标.csv": "b6b737f16a1850b9f34561d8d3ada31a3f0f9eb743a3043be9e224a6f7beffda"
+}

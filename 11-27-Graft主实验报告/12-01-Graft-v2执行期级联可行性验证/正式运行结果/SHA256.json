@@ -1,0 +1,20 @@
+{
+  "12-01-Graft-v2执行期级联可行性验证报告.md": "9b3e5e48277d52ca853f3210af53436cf39f17f8de7a42ff24219840abda5135",
+  "blind-telemetry.json": "44ae850d3bc015d4ffe803af27bc82657933cde8f34d2e3122d035e2250b6e3e",
+  "cascade-blind.json": "aad0fa3144293f0ba06601a31315346073b00f292723b92a31235b59b61175d6",
+  "cascade-lock.json": "b7c223d970df907c2bb04d853b38e3519c1e0833acb5948be4d4abc0ec04df6c",
+  "graft_train-telemetry.json": "ab98316231632e524927b9f462687626b0e2903384539fe236406bbf0ea61943",
+  "graft_val-telemetry.json": "a248b3fb608c16040a0d9db2548e8eb6af99e35718442e13c80c1f4980fbfb59",
+  "reviewed-run-first-attempt.log": "d7752c8ff5fa2d19b3ec89a7c54515a1c8e730b60da09f53a6fc52c4c691685c",
+  "reviewed-run.log": "2b24895a643220da314f444cb4ed9abd4081747fa26f22de2faa2975ccd53673",
+  "八工作点总体与四域表现.csv": "e9b409bd32f85eba44912eee41beaa81ae85bab7969cb64d8efa4fe74ee2bad3",
+  "四域数据与判分.png": "d7bb3c30c98b6f7b6d36bf6685bbacf2c12171e4d3cb2ac7c7164cad0fefe52a",
+  "复现实测审计.json": "9bdadf730ef45572351f164b337f89d2f353c608a23770654eb17903960eed3c",
+  "执行期级联流程.png": "0776755a0ab446ba87d65717c86a5ea76e3c1bb2a915f729bd8f43734853305a",
+  "检测器总体与四域指标.csv": "077ff7f84c702fb334e83c3438252085f527c7cd76ca21cc1a55d7f5ef315de2",
+  "独立验证集选阈.csv": "2863c5eabc55c743ea49953a66bf16e60effe16098a495fb6c49f86f4787eabd",
+  "盲测门限扫描包络.png": "d19cf8845812d69dd4215acc639fa1b371f4734884ad65c481a0aaf0949e2d4b",
+  "盲测门限扫描诊断.csv": "5590fa367ac28fbe75b3d7908dc214ad3bcf81ad6dd7175d593c292769538b91",
+  "配对认证与McNemar.csv": "52b5ef8eacd0d49db602e4d3968695b454c74bc6d119a1e3a5abf37187c17a4c",
+  "验证锁定策略的准确率与成本.png": "76f7278778834a4bfb985085989060c85274a567d7f4af14d962ab21d27f521a"
+}

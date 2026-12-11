@@ -1,0 +1,52 @@
+{
+  "at": "2026-11-30T21:00:58+08:00",
+  "run": "formal-l8PjuQHI",
+  "paid": {
+    "bandit": 370,
+    "probe": 558,
+    "validation": 61
+  },
+  "hits": {
+    "base": 1065,
+    "probe": 106,
+    "aa": 42,
+    "bandit": 745
+  },
+  "refusals": [
+    [
+      "bandit",
+      "cache",
+      10,
+      6
+    ],
+    [
+      "bandit",
+      "live",
+      12,
+      5
+    ],
+    [
+      "probe",
+      "live",
+      10,
+      6
+    ],
+    [
+      "probe",
+      "receipt",
+      1,
+      1
+    ]
+  ],
+  "cap": 5000,
+  "plans": {
+    "graft_train": 400,
+    "graft_val": 200
+  },
+  "receipts": {
+    "locked.json": false,
+    "continued-budget.json": false,
+    "blind-budget-preflight.json": false,
+    "blind-results.json": false
+  }
+}

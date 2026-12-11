@@ -1,0 +1,20 @@
+test_cost_uses_realized_actions_and_selective_check (test_hybrid.Tests.test_cost_uses_realized_actions_and_selective_check) ... ok
+test_cutoff_matches_direct_gain_and_cost_saturation (test_hybrid.Tests.test_cutoff_matches_direct_gain_and_cost_saturation) ... ok
+test_cv_uses_shrunk_prior_when_positive_support_is_sparse (test_hybrid.Tests.test_cv_uses_shrunk_prior_when_positive_support_is_sparse) ... ok
+test_fit_entry_never_requests_blind_split (test_hybrid.Tests.test_fit_entry_never_requests_blind_split) ... ok
+test_informative_execution_prefers_cascade (test_hybrid.Tests.test_informative_execution_prefers_cascade) ... ok
+test_low_local_probability_prefers_bypass (test_hybrid.Tests.test_low_local_probability_prefers_bypass) ... ok
+test_low_rescue_prefers_keep (test_hybrid.Tests.test_low_rescue_prefers_keep) ... ok
+test_models_store_separate_bases_stacks_and_shared_subgroup_folds (test_hybrid.Tests.test_models_store_separate_bases_stacks_and_shared_subgroup_folds) ... ok
+test_nested_features_ignore_outer_holdout_labels (test_hybrid.Tests.test_nested_features_ignore_outer_holdout_labels) ... ok
+test_network_socket_is_blocked (test_hybrid.Tests.test_network_socket_is_blocked) ... ok
+test_pca_train_only_and_is_unchanged_by_projection (test_hybrid.Tests.test_pca_train_only_and_is_unchanged_by_projection) ... ok
+test_pre_features_exclude_domain_correctness_and_runtime (test_hybrid.Tests.test_pre_features_exclude_domain_correctness_and_runtime) ... ok
+test_selective_voi_matches_enumerated_scenarios_and_charges_theta_once (test_hybrid.Tests.test_selective_voi_matches_enumerated_scenarios_and_charges_theta_once) ... ok
+test_v2_replay_agrees_with_original_executor (test_hybrid.Tests.test_v2_replay_agrees_with_original_executor) ... ok
+test_verification_probability_depends_on_pre_score (test_hybrid.Tests.test_verification_probability_depends_on_pre_score) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.954s
+
+OK

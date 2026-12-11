@@ -1,0 +1,105 @@
+{
+  "run": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1",
+  "v2_results_directory_exists": false,
+  "scores": {
+    "base": {
+      "correct": 377,
+      "n": 600
+    },
+    "graft-1024": {
+      "correct": 422,
+      "n": 600
+    },
+    "graft-2048": {
+      "correct": 420,
+      "n": 600
+    },
+    "graft-4096": {
+      "correct": 417,
+      "n": 600
+    },
+    "graft-8192": {
+      "correct": 412,
+      "n": 600
+    },
+    "grpo-2048": {
+      "correct": 368,
+      "n": 600
+    },
+    "grpo-0": {
+      "correct": 370,
+      "n": 600
+    },
+    "grpo-1024": {
+      "correct": 367,
+      "n": 600
+    },
+    "grpo-4096": {
+      "correct": 375,
+      "n": 600
+    },
+    "grpo-8192": {
+      "correct": 381,
+      "n": 600
+    },
+    "last-glm": {
+      "correct": 451,
+      "n": 600
+    },
+    "rate-matched": {
+      "correct": 422,
+      "n": 600
+    }
+  },
+  "candidate": "graft-1024",
+  "controls_vs_graft2048": {
+    "last-glm": {
+      "wins": 38,
+      "losses": 69
+    },
+    "rate-matched": {
+      "wins": 52,
+      "losses": 54
+    }
+  },
+  "controls_vs_graft1024": {
+    "last-glm": {
+      "n": 600,
+      "wins": 41,
+      "losses": 70,
+      "accuracy": 0.7033333333333334,
+      "gain": -0.04833333333333333,
+      "p": 0.9979022329073026,
+      "p_holm": 1.0
+    },
+    "rate-matched": {
+      "n": 600,
+      "wins": 53,
+      "losses": 53,
+      "accuracy": 0.7033333333333334,
+      "gain": 0.0,
+      "p": 0.5386574202793621,
+      "p_holm": 1.0
+    }
+  },
+  "data_sha256": {
+    "blind-paired.json": "6294c7ec47fb10a2fc8908987ed039227de498e9046144660859a148b99cdc1f",
+    "blind-comparison-2048.json": "b8f451b45a5726b76dfa647a2feb4cef964378c6d4bc7eb3a077cfb3993e276a",
+    "results.json": "03fea9ffa92668b8ded97f17662951194bfa4114c94220581dc824e65f514aba",
+    "lock.json": "38e74e477a97450da922279a5f1edefcb21efd2b5d054fc64cc4ad1c6fab9c81"
+  },
+  "glm_per_question": {
+    "graft-1024": 2.27,
+    "graft-2048": 2.465,
+    "graft-4096": 2.1883333333333335,
+    "graft-8192": 2.3666666666666667,
+    "grpo-2048": 0.0016666666666666668,
+    "grpo-0": 0.0016666666666666668,
+    "grpo-1024": 0.0033333333333333335,
+    "grpo-4096": 0.0033333333333333335,
+    "grpo-8192": 0.0,
+    "last-glm": 0.9916666666666667,
+    "rate-matched": 2.27
+  },
+  "ids_verified": 600
+}

@@ -1,0 +1,64 @@
+{
+  "musique": {
+    "positive_passed": 960,
+    "negative_rejected": 960
+  },
+  "dapo": {
+    "positive_passed": 960,
+    "negative_rejected": 960
+  },
+  "logiqa": {
+    "positive_passed": 960,
+    "negative_rejected": 960
+  },
+  "taco": [
+    {
+      "id": "BAAI/TACO:train:7:704",
+      "difficulty": "EASY",
+      "reference_index": 0,
+      "tests": 1,
+      "positive": 1,
+      "negative": 0
+    },
+    {
+      "id": "BAAI/TACO:train:5:41",
+      "difficulty": "HARD",
+      "reference_index": 0,
+      "tests": 1,
+      "positive": 1,
+      "negative": 0
+    },
+    {
+      "id": "BAAI/TACO:train:0:1261",
+      "difficulty": "MEDIUM",
+      "reference_index": 0,
+      "tests": 1,
+      "positive": 1,
+      "negative": 0
+    },
+    {
+      "id": "BAAI/TACO:train:3:624",
+      "difficulty": "MEDIUM_HARD",
+      "reference_index": 0,
+      "tests": 1,
+      "positive": 1,
+      "negative": 0
+    },
+    {
+      "id": "BAAI/TACO:train:8:603",
+      "difficulty": "UNKNOWN_DIFFICULTY",
+      "reference_index": 0,
+      "tests": 1,
+      "positive": 1,
+      "negative": 0
+    },
+    {
+      "id": "BAAI/TACO:train:0:2009",
+      "difficulty": "VERY_HARD",
+      "reference_index": 0,
+      "tests": 1,
+      "positive": 1,
+      "negative": 0
+    }
+  ]
+}

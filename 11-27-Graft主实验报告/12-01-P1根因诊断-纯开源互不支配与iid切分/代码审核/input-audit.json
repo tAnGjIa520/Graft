@@ -1,0 +1,198 @@
+{
+  "isolation": {
+    "namespace": "net:[4026548526]",
+    "interfaces": [
+      "lo"
+    ],
+    "loopback_up": false,
+    "python_socket_guard": true,
+    "cuda_visible_devices": ""
+  },
+  "cache": {
+    "combined": {
+      "n": 985,
+      "valid_base": 980,
+      "single": {
+        "3": 764,
+        "4": 985,
+        "5": 985,
+        "6": 985
+      },
+      "last": {
+        "3": 980,
+        "4": 980,
+        "5": 980,
+        "6": 980
+      }
+    },
+    "original_splits": {
+      "graft_train": {
+        "n": 400,
+        "valid_base": 398,
+        "single": {
+          "3": 250,
+          "4": 400,
+          "5": 400,
+          "6": 400
+        },
+        "last": {
+          "3": 398,
+          "4": 398,
+          "5": 398,
+          "6": 398
+        }
+      },
+      "graft_val": {
+        "n": 200,
+        "valid_base": 200,
+        "single": {
+          "3": 129,
+          "4": 200,
+          "5": 200,
+          "6": 200
+        },
+        "last": {
+          "3": 200,
+          "4": 200,
+          "5": 200,
+          "6": 200
+        }
+      },
+      "blind": {
+        "n": 385,
+        "valid_base": 382,
+        "single": {
+          "3": 385,
+          "4": 385,
+          "5": 385,
+          "6": 385
+        },
+        "last": {
+          "3": 382,
+          "4": 382,
+          "5": 382,
+          "6": 382
+        }
+      }
+    },
+    "sha256": {
+      "graft_train.json": "6ea13c2f6a979e613a28a336871886ebc0149bdf2e59bfbacb06b33dd0eb0251",
+      "graft_train-telemetry.json": "dc08794139fa0beee071430a4384c40405f2bafe5e00e08aa229a225fe1cf9b4",
+      "graft_val.json": "7e99b8e12fd4808055c5becaafb64cc1985d3c9d4b3fe69235708b687736c5fb",
+      "graft_val-telemetry.json": "26efb674f8dbd09c5b7013faf4ba3382111806e12f391df6e4b5a0a515bb94db",
+      "blind.json": "3f4509233d78abc871df0af69d80eabb9be7af23e302ee135799ecb030381fc0",
+      "blind-telemetry.json": "674d51742081327dbdb70718250e2fc21dc83de819185cb2370a0d6ab1c43804",
+      "specialists/graft_train-r4.json": "5ab3202e8df87376528b5604131efecb40315072e641297ad4cb373876d09c16",
+      "specialists/graft_train-r5.json": "1117a9061d7b220af861c6c09738faabf85d99444ea6d0e191753dbc0dfad166",
+      "specialists/graft_train-r6.json": "a59e4e525f99611306497ac0ade7c1172ab8560ed14146934b566ce08b96d8f4",
+      "specialists/graft_val-r4.json": "60ca07a431a0fcb07ed6a32b65c1758f492b706ea6cf3c0f948b02cc96d077a1",
+      "specialists/graft_val-r5.json": "35a08bcfd756e0697921c2033fed79f578b13c98b188c0461c2d7c798e94aef5",
+      "specialists/graft_val-r6.json": "ca5d249b9ebb636c1d5154353af45c664628e9a7c573ad1583b64647477adb36",
+      "specialists/blind-r4.json": "89c4ae589b20e3b1ad623ac5141cbe03208608e8b267dd73b5adefa595e06f5d",
+      "specialists/blind-r5.json": "490cfa5a82468b15503cbf2993859f03868ae9ea8954f065c7c13e9f2f147ceb",
+      "specialists/blind-r6.json": "21e34f4d6521c09bb95af75ef30aec9832af4aadce1c29f0505dfd78eca53326"
+    }
+  },
+  "partition_sizes": {
+    "11": {
+      "train": {
+        "dapo": 100,
+        "logiqa": 100,
+        "taco": 100,
+        "musique": 100
+      },
+      "val": {
+        "logiqa": 50,
+        "musique": 50,
+        "taco": 50,
+        "dapo": 50
+      },
+      "test": {
+        "musique": 97,
+        "logiqa": 96,
+        "dapo": 96,
+        "taco": 96
+      }
+    },
+    "22": {
+      "train": {
+        "musique": 100,
+        "logiqa": 100,
+        "taco": 100,
+        "dapo": 100
+      },
+      "val": {
+        "dapo": 50,
+        "taco": 50,
+        "logiqa": 50,
+        "musique": 50
+      },
+      "test": {
+        "logiqa": 96,
+        "musique": 97,
+        "taco": 96,
+        "dapo": 96
+      }
+    },
+    "33": {
+      "train": {
+        "logiqa": 100,
+        "dapo": 100,
+        "musique": 100,
+        "taco": 100
+      },
+      "val": {
+        "musique": 50,
+        "logiqa": 50,
+        "taco": 50,
+        "dapo": 50
+      },
+      "test": {
+        "taco": 96,
+        "logiqa": 96,
+        "dapo": 96,
+        "musique": 97
+      }
+    },
+    "44": {
+      "train": {
+        "logiqa": 100,
+        "musique": 100,
+        "taco": 100,
+        "dapo": 100
+      },
+      "val": {
+        "dapo": 50,
+        "taco": 50,
+        "musique": 50,
+        "logiqa": 50
+      },
+      "test": {
+        "logiqa": 96,
+        "dapo": 96,
+        "musique": 97,
+        "taco": 96
+      }
+    },
+    "55": {
+      "train": {
+        "dapo": 100,
+        "taco": 100,
+        "logiqa": 100,
+        "musique": 100
+      },
+      "val": {
+        "taco": 50,
+        "logiqa": 50,
+        "musique": 50,
+        "dapo": 50
+      },
+      "test": {
+        "musique": 97,
+        "logiqa": 96,
+        "dapo": 96,
+        "taco": 96
+      }
+    }
+  }
+}

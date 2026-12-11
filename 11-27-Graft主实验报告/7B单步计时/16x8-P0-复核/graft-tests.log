@@ -1,0 +1,12 @@
+test_budget_cache_effort (test_protocol.Protocol.test_budget_cache_effort) ... ok
+test_head_roundtrip (test_protocol.Protocol.test_head_roundtrip) ... ok
+test_local_stop_policy_and_legacy_cache (test_protocol.Protocol.test_local_stop_policy_and_legacy_cache) ... ok
+test_paired (test_protocol.Protocol.test_paired) ... ok
+test_splits (test_protocol.Protocol.test_splits) ... ok
+test_stages (test_stages.EndToEnd.test_stages) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.152s
+
+OK
+{"graft": 48, "grpo": 140}

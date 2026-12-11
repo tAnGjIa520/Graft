@@ -1,0 +1,42 @@
+{
+  "run": "formal-l8PjuQHI",
+  "phase": "continued",
+  "status": "interrupted",
+  "http_status": 429,
+  "provider_code": "1302",
+  "stop_cause": "account rate limit",
+  "completed_updates": 12,
+  "verified_nonzero_updates": 12,
+  "incomplete_step": 13,
+  "missing_candidates": {
+    "40": "2hop__161581_917"
+  },
+  "continued_uncached_keys": [
+    "f008203a2519e86817eca64d05d303d888ac147669af508ea7d9ac94a4ccb814"
+  ],
+  "stage_attempts": {
+    "bandit": 370,
+    "continued": 601,
+    "probe": 558,
+    "rloo-main": 60,
+    "rloo-zero": 122,
+    "validation": 499
+  },
+  "total_attempts": 2210,
+  "prior_continued_attempts": 72,
+  "clean_run_added": 529,
+  "continued_remaining": 17,
+  "global_remaining": 2790,
+  "checkpoint_present": false,
+  "blind_preflight": false,
+  "blind_result": false,
+  "sha256": {
+    "trajectories.jsonl": "b0bd85a4e1dd2312bd12842c06898687ad9f4bfc77b013252acae15c791d358f",
+    "sampled-plans.jsonl": "b669fa89a4c187f8701d9fd1f5ab19d3dbfb4fc99a95b26a254eea6c4ff80365",
+    "microbatches.jsonl": "b50b261fad89cb6096c64bc52335fbd6bd71d116530963b742309a90f32d759e",
+    "steps.jsonl": "e323fc8092a48cd3bda8b7dd69acd89778c5795d0132d458a0f57699f7334fe2",
+    "groups.jsonl": "1f183d2fc7713bca379d638214a78cbe5791f88b5dca4223c08f8783f059d74c",
+    "config.json": "7e2b5db314b4a21875b348ad73f7feb353a3db0356b12fa747c614846a6f8a8a",
+    "continued-onpolicy-20261130-172720Z.log": "d1d60332105db1e55c17f11c13f651d91cf392060405658f2398c0a8c6985e40"
+  }
+}

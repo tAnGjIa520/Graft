@@ -1,0 +1,10 @@
+test_cost_bounds_and_monitor (test_p05.Trial.test_cost_bounds_and_monitor) ... ok
+test_cpu_trl_zero_advantage_and_reference_gradient (test_p05.Trial.test_cpu_trl_zero_advantage_and_reference_gradient) ... Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1180.50it/s]
+Loading weights:   0%|          | 0/16 [00:00<?, ?it/s]Loading weights: 100%|██████████| 16/16 [00:00<00:00, 12811.93it/s]
+ok
+test_examples (test_p05.Trial.test_examples) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.306s
+
+OK

@@ -1,0 +1,38 @@
+[
+  {
+    "loss": 0.0,
+    "grad_norm": 0.0,
+    "learning_rate": 1e-06,
+    "num_tokens": 17517.0,
+    "completions/mean_length": 239.875,
+    "completions/min_length": 83.0,
+    "completions/max_length": 1024.0,
+    "completions/clipped_ratio": 0.125,
+    "completions/mean_terminated_length": 127.85714721679688,
+    "completions/min_terminated_length": 83.0,
+    "completions/max_terminated_length": 208.0,
+    "rewards/reward/mean": 0.5,
+    "rewards/reward/std": 0.5345224738121033,
+    "reward": 0.5,
+    "reward_std": 0.5345224738121033,
+    "frac_reward_zero_std": 1.0,
+    "entropy": 0.4257132299244404,
+    "clip_ratio/low_mean": 0.0,
+    "clip_ratio/low_min": 0.0,
+    "clip_ratio/high_mean": 0.0,
+    "clip_ratio/high_max": 0.0,
+    "clip_ratio/region_mean": 0.0,
+    "step_time": 120.36206322163343,
+    "epoch": 1.0,
+    "step": 1
+  },
+  {
+    "train_runtime": 121.067,
+    "train_samples_per_second": 0.066,
+    "train_steps_per_second": 0.008,
+    "total_flos": 0.0,
+    "train_loss": 0.0,
+    "epoch": 1.0,
+    "step": 1
+  }
+]

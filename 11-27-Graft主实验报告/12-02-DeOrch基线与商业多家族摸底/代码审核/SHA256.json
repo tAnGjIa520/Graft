@@ -1,0 +1,11 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "12-02-DeOrch与商业多家族摸底代码审核说明.md": "f33817fd9ae417d7469d8f4531adbbcb3b725488f1165eff3b9912ba07d970d6",
+    "commercial_pool_probe.py": "82faab6c7015ec6ac2c6cd6dabfd1955e765dc361595b1237cf6d755abefd93c",
+    "eval_deorch_baseline.py": "abaff14f859b5dbe94cef4b854c69b3d57dd7d4cab4c89d28340297e2475e371",
+    "test_commercial_pool_probe.py": "ab3ede897fcf1c32b25bea16e5657f34261a6422c56f56097f116cad1a20ba10",
+    "test_eval_deorch_baseline.py": "c4fe0dcc394af8107ddeb7e3c0b41a4ae6b18ec045b8ecede8d9e51be42ad94e",
+    "unit-tests.log": "bdd1a8d06a04808e943c2b164f0da1e6ce8527452ef490e417afab47dbedf163"
+  }
+}

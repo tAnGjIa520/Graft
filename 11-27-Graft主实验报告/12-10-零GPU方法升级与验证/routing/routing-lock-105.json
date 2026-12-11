@@ -1,0 +1,3060 @@
+{
+  "effective_oof": 398,
+  "merged_sources_sha256": {
+    "fixed_pricing_base": "e459031d272795039ff44295a397b125708a0e5e58a89dbb528d88bb4e7a27cc",
+    "fixed_pricing_lock": "30358613a9780063dabcb6cafd472b1076d103fd6489e46fce670887bd4f7a55",
+    "raw_token": "f7dd632ff6bebcc80b63f3c9981cc3f732bb2283d4cf60cdfb031f494653f7c3",
+    "raw_token_lock": "70c28b1908f4429d9ee386409024b868ccd9829df60701b8075bb0fd05e91b09"
+  },
+  "partition": {
+    "test": "db25620d2bdcd246db50aa7eaaea2ea9538a016c6b9d8bee75616e2af68deac6",
+    "train": "1ae871b34507ecdabdfadeb7b3d32e6f41315891518863d9673fd34d10dab550",
+    "val": "8bb361084f043b1d88c0f1441e9b84ecaaa9253f1e27358d36fc1c185b917ff0"
+  },
+  "peer_evidence": {
+    "Orthogonal-1Peer": {
+      "0": {
+        "1": 0.22598140085878268,
+        "2": 0.2206038963826757
+      },
+      "1": {
+        "0": 0.1725538644607028,
+        "2": 0.1630931691653089
+      },
+      "2": {
+        "0": 0.20045384076240017,
+        "1": 0.204511095987438
+      }
+    },
+    "Partial-1Peer": {
+      "0": {
+        "1": -0.254897201024977,
+        "2": -0.25819831633149143
+      },
+      "1": {
+        "0": -0.26403772590257113,
+        "2": -0.37879905717832896
+      },
+      "2": {
+        "0": -0.2318774916776354,
+        "1": -0.16665880988963605
+      }
+    }
+  },
+  "peer_selection": {
+    "Orthogonal-1Peer": {
+      "0": 2,
+      "1": 2,
+      "2": 0
+    },
+    "Partial-1Peer": {
+      "0": 2,
+      "1": 2,
+      "2": 0
+    }
+  },
+  "qualification": "independent re-split",
+  "seed": "105",
+  "settings": [
+    {
+      "best_last": "glm-5.4",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.005,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Cascade)",
+        0.1,
+        null
+      ],
+      "price": "heterogeneous/empirical_rtt/0"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "cascade",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.002"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.06,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "bypass",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0302,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.005"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.06,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.04,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0302,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.01"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.06,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0302,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.015"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.06,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0302,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.02"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.02,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.04,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.02,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.01,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.01,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.01,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.02,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.005,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.01,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.02,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.03"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.005,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "equal",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Cascade)",
+        0.1,
+        null
+      ],
+      "price": "equal/empirical_rtt/0"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 1.0,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.005,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "equal",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "equal/empirical_rtt/0.002"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 10.0,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "equal",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "equal/empirical_rtt/0.005"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 1.0,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.04,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "equal",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "equal/empirical_rtt/0.01"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 1.0,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.06,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.02,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "equal",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "equal/empirical_rtt/0.015"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 1.0,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.04,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.04,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.04,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.06,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.04,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "equal",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.04,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "equal/empirical_rtt/0.02"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.005,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.02,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "equal",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "equal/empirical_rtt/0.03"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.005,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0093,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Cascade)",
+        0.1,
+        null
+      ],
+      "price": "heterogeneous/empirical_rtt/0"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.005,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.2246,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Cascade)",
+        0.1,
+        null
+      ],
+      "price": "heterogeneous/empirical_rtt/0"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.005,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.4492,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Cascade)",
+        0.1,
+        null
+      ],
+      "price": "heterogeneous/empirical_rtt/0"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "cascade",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0093,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.002"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "cascade",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.2246,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.002"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "cascade",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.4492,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.002"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.06,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "bypass",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0093,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.005"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.06,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "bypass",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.2246,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.005"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.06,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "bypass",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.4492,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.005"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.06,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.04,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0093,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.01"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.06,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.04,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.2246,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.01"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.06,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.04,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.4492,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.01"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.06,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0093,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.015"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.06,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.2246,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.015"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.06,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.4492,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Hybrid)",
+        0.1,
+        null
+      ],
+      "price": "heterogeneous/empirical_rtt/0.015"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.06,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0093,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.02"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.06,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.2246,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.02"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.06,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.06,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.06,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.4492,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.06,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.02"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.02,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.04,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.02,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.01,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.01,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.01,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.02,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.005,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.01,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.0093,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.02,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.03"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.02,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.04,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.02,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.01,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.01,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.01,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.02,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "cascade",
+          0.02,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.01,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.2246,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.02,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.03"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "keep",
+          0.0,
+          "Tier1+2",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.04,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.02,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "keep",
+          0.0,
+          "Tier1+2",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.01,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.01,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "keep",
+          0.0,
+          "Tier1+2",
+          null
+        ],
+        "Graft v2": [
+          "cascade",
+          0.02,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.01,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "heterogeneous",
+      "fee": 0.4492,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.02,
+        [
+          0.35,
+          0.65
+        ]
+      ],
+      "price": "heterogeneous/empirical_rtt/0.03"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.1,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.005,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "selective",
+          0.0,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "token",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Cascade)",
+        0.1,
+        null
+      ],
+      "price": "token/empirical_rtt/0"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.4"
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "token",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "token/empirical_rtt/0.002"
+    },
+    {
+      "best_last": "glm-5.4",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.4"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "token",
+      "fee": 0.0302,
+      "h": 0.1,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "token/empirical_rtt/0.005"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.06,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.06,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "token",
+      "fee": 0.0302,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "token/empirical_rtt/0.01"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.04,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.04,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "token",
+      "fee": 0.0302,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "token/empirical_rtt/0.015"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.1,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.0,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.02,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "cascade",
+          0.02,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "token",
+      "fee": 0.0302,
+      "h": 0.2,
+      "old": [
+        "Graft v3-Multi (Selective-Verify)",
+        0.1,
+        [
+          0.25,
+          0.75
+        ]
+      ],
+      "price": "token/empirical_rtt/0.02"
+    },
+    {
+      "best_last": "glm-5.3-flash",
+      "c": 0.01,
+      "configs": {
+        "Cascade + 2-Peer (15d)": [
+          "verified",
+          0.06,
+          "Fusion-2Peer",
+          null
+        ],
+        "Cascade + 2-Peer (18d)": [
+          "verified",
+          0.1,
+          "2-Peer-18d",
+          null
+        ],
+        "Cascade + Ordered-1Peer": [
+          "verified",
+          0.1,
+          "Fusion-1Peer",
+          null
+        ],
+        "Cascade + Partial-1Peer": [
+          "verified",
+          0.1,
+          "Partial-1Peer",
+          null
+        ],
+        "Cascade + Self-Verify": [
+          "verified",
+          0.1,
+          "Fusion-SelfVerify",
+          null
+        ],
+        "Cascade Routing (Tier1+2)": [
+          "cascade",
+          0.1,
+          "Tier1+2",
+          null
+        ],
+        "Cascade Routing + Orthogonal-1Peer": [
+          "verified",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ],
+        "Graft v2": [
+          "constant",
+          0.0,
+          "Tier1+2",
+          "glm-5.3-flash"
+        ],
+        "Graft v2 (Val-only)": [
+          "selective",
+          0.1,
+          "Orthogonal-1Peer",
+          null
+        ]
+      },
+      "family": "token",
+      "fee": 0.0302,
+      "h": 0.02,
+      "old": [
+        "Graft v3-Multi (Cascade)",
+        null,
+        null
+      ],
+      "price": "token/empirical_rtt/0.03"
+    }
+  ]
+}

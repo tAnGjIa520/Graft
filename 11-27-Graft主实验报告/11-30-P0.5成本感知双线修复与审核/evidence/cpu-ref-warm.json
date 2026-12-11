@@ -1,0 +1,1 @@
+{"threads": 16, "measurements": [{"input": 1560, "completion": 445, "seconds": 11.004022540524602}, {"input": 3726, "completion": 411, "seconds": 19.514808548614383}, {"input": 1560, "completion": 445, "seconds": 6.8760620430111885}, {"input": 3726, "completion": 411, "seconds": 20.108158877119422}], "device": "cpu"}

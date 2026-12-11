@@ -1,0 +1,295 @@
+W1203 14:38:48.313000 1423915 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1203 14:38:48.314000 1423915 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1203 14:38:48.314000 1423915 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py:24: DeprecationWarning: `vllm.entrypoints.openai.api_server` is deprecated and will likely beunsupported in a future version. Use the corresponding function from `vllm.entrypoints.launchers` instead.
+  warnings.warn(
+/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py:51: DeprecationWarning: The `python -m vllm.entrypoints.openai.api_server` command is deprecated and may be removed in a future release. Please use `vllm server` instead.
+  warnings.warn(
+(APIServer pid=1423915) INFO 12-03 14:38:54 [startup.py:38] 
+(APIServer pid=1423915) INFO 12-03 14:38:54 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=1423915) INFO 12-03 14:38:54 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.33.0
+(APIServer pid=1423915) INFO 12-03 14:38:54 [startup.py:38]   █▄█▀ █     █     █     █  model   /mnt/shared-storage-user/gpfs2-shared-public/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/3f1971b7b5f7a528c9c4ef6212c8785298a8c24a
+(APIServer pid=1423915) INFO 12-03 14:38:54 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1423915) INFO 12-03 14:38:54 [startup.py:38] 
+(APIServer pid=1423915) INFO 12-03 14:38:54 [startup.py:96] non-default args: {'uds': '/tmp/icml-r3-dev-gvnsf11c/glm-5.3-flash.sock', 'model': '/mnt/shared-storage-user/gpfs2-shared-public/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/3f1971b7b5f7a528c9c4ef6212c8785298a8c24a', 'max_model_len': 12288, 'enforce_eager': True, 'served_model_name': ['glm-5.3-flash'], 'generation_config': 'vllm', 'tensor_parallel_size': 4, 'gpu_memory_utilization': 0.85, 'max_num_seqs': 8}
+(APIServer pid=1423915) INFO 12-03 14:39:05 [model.py:744] Resolved architecture: Glm5NextForConditionalGeneration
+(APIServer pid=1423915) INFO 12-03 14:39:05 [model.py:2170] Using max model len 12288
+(APIServer pid=1423915) INFO 12-03 14:39:08 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(APIServer pid=1423915) INFO 12-03 14:39:08 [config.py:766] Mamba cache mode is set to 'align' for Glm5NextForConditionalGeneration by default when prefix caching is enabled
+(APIServer pid=1423915) WARNING 12-03 14:39:08 [vllm.py:1778] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(APIServer pid=1423915) INFO 12-03 14:39:08 [vllm.py:848] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(APIServer pid=1423915) INFO 12-03 14:39:08 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=1423915) INFO 12-03 14:39:08 [vllm.py:2005] Cudagraph is disabled under eager mode
+(APIServer pid=1423915) INFO 12-03 14:39:09 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant, allreduce_rms
+[transformers] The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+W1203 14:39:18.276000 1425821 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1203 14:39:18.277000 1425821 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1203 14:39:18.277000 1425821 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(EngineCore pid=1425821) INFO 12-03 14:39:24 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/mnt/shared-storage-user/gpfs2-shared-public/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/3f1971b7b5f7a528c9c4ef6212c8785298a8c24a', speculative_config=None, tokenizer='/mnt/shared-storage-user/gpfs2-shared-public/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/3f1971b7b5f7a528c9c4ef6212c8785298a8c24a', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=12288, download_dir=None, load_format=auto, tensor_parallel_size=4, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=fp8, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=glm-5.3-flash, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['+quant_fp8', 'all', '+quant_fp8'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [256, 8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': True, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=1425821) INFO 12-03 14:39:24 [multiproc_executor.py:167] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=100.100.88.117 (local), world_size=4, local_world_size=4
+W1203 14:39:27.702000 1426467 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1203 14:39:27.703000 1426467 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1203 14:39:27.703000 1426467 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1203 14:39:27.707000 1426465 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1203 14:39:27.707000 1426465 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1203 14:39:27.707000 1426465 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1203 14:39:27.760000 1426468 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1203 14:39:27.761000 1426468 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1203 14:39:27.761000 1426468 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1203 14:39:27.845000 1426466 site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1203 14:39:27.845000 1426466 site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1203 14:39:27.846000 1426466 site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(APIServer pid=1423915) INFO 12-03 14:39:33 [base.py:283] Multi-modal warmup completed in 9.887s
+(Worker pid=1426467) INFO 12-03 14:39:34 [parallel_state.py:1929] world_size=4 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_98bfef03ab7f41358e7f888bfcf9cc2a backend=nccl
+(Worker pid=1426465) INFO 12-03 14:39:35 [parallel_state.py:1929] world_size=4 rank=2 local_rank=2 distributed_init_method=file:///tmp/vllm_dist_98bfef03ab7f41358e7f888bfcf9cc2a backend=nccl
+(Worker pid=1426466) INFO 12-03 14:39:35 [parallel_state.py:1929] world_size=4 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_98bfef03ab7f41358e7f888bfcf9cc2a backend=nccl
+(Worker pid=1426468) INFO 12-03 14:39:35 [parallel_state.py:1929] world_size=4 rank=3 local_rank=3 distributed_init_method=file:///tmp/vllm_dist_98bfef03ab7f41358e7f888bfcf9cc2a backend=nccl
+(Worker pid=1426467) INFO 12-03 14:39:36 [pynccl.py:148] vLLM is using nccl==2.30.7
+(Worker pid=1426467) INFO 12-03 14:39:37 [cuda_communicator.py:353] Using ['FLASHINFER', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=1426467) INFO 12-03 14:39:38 [cuda_communicator.py:353] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=1426467) INFO 12-03 14:39:38 [parallel_state.py:2385] rank 0 in world size 4 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(Worker pid=1426467) INFO 12-03 14:39:38 [gpu_worker.py:513] Using V2 Model Runner
+(Worker pid=1426467) WARNING 12-03 14:39:38 [flashinfer.py:143] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.2.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:38 [model_runner.py:399] Loading model from scratch...
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:38 [cuda.py:567] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:38 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:39 [__init__.py:778] Selected FlashInferFp8DeepGEMMDynamicBlockScaledKernel for Fp8LinearMethod
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:39 [deep_gemm.py:200] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:39 [deep_gemm.py:227] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:39 [deep_gemm.py:139] DeepGEMM E8M0 enabled on current platform.
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:39 [cuda.py:508] Using FLASHINFER_MLA_SPARSE_SM90 attention backend out of potential backends: ['FLASHINFER_MLA_SPARSE_SM90', 'FLASH_ATTN_MLA_SPARSE', 'FLASHMLA_SPARSE'].
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:39 [selector.py:131] Using FLASH_ATTN MLA prefill backend.
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:39 [fp8.py:536] Using TRITON Fp8 MoE backend out of potential backends: ['TRITON', 'AITER', 'FLASHINFER_TRTLLM', 'FLASHINFER_CUTLASS', 'DEEPGEMM', 'HUMMING', 'MARLIN', 'BATCHED_DEEPGEMM', 'BATCHED_TRITON', 'XPU', 'CPU_W8A8', 'CPU', 'HPC'].
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:40 [base_loader.py:82] Initializing model took 1.612761 seconds
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:40 [weight_utils.py:1144] Filesystem type for checkpoints: GPFS. Checkpoint size: 305.79 GiB. Available RAM: 373.26 GiB.
+(Worker_TP0 pid=1426467) INFO 12-03 14:39:40 [weight_utils.py:1167] Auto-prefetch is disabled because the filesystem (GPFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/62 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:   2% Completed | 1/62 [00:01<02:00,  1.98s/it]
+Loading safetensors checkpoint shards:   3% Completed | 2/62 [00:02<01:18,  1.31s/it]
+Loading safetensors checkpoint shards:   5% Completed | 3/62 [00:09<03:53,  3.95s/it]
+Loading safetensors checkpoint shards:   6% Completed | 4/62 [00:21<06:34,  6.80s/it]
+Loading safetensors checkpoint shards:   8% Completed | 5/62 [00:32<08:00,  8.43s/it]
+Loading safetensors checkpoint shards:  10% Completed | 6/62 [00:41<08:12,  8.80s/it]
+Loading safetensors checkpoint shards:  11% Completed | 7/62 [00:52<08:35,  9.37s/it]
+Loading safetensors checkpoint shards:  13% Completed | 8/62 [01:03<08:52,  9.86s/it]
+Loading safetensors checkpoint shards:  15% Completed | 9/62 [01:14<09:02, 10.24s/it]
+Loading safetensors checkpoint shards:  16% Completed | 10/62 [01:24<08:52, 10.24s/it]
+Loading safetensors checkpoint shards:  18% Completed | 11/62 [01:37<09:24, 11.07s/it]
+Loading safetensors checkpoint shards:  19% Completed | 12/62 [01:49<09:18, 11.17s/it]
+Loading safetensors checkpoint shards:  21% Completed | 13/62 [01:59<08:57, 10.96s/it]
+Loading safetensors checkpoint shards:  23% Completed | 14/62 [02:11<09:00, 11.26s/it]
+Loading safetensors checkpoint shards:  24% Completed | 15/62 [02:23<08:58, 11.47s/it]
+Loading safetensors checkpoint shards:  26% Completed | 16/62 [02:32<08:20, 10.89s/it]
+Loading safetensors checkpoint shards:  27% Completed | 17/62 [02:45<08:30, 11.35s/it]
+Loading safetensors checkpoint shards:  29% Completed | 18/62 [02:55<08:07, 11.08s/it]
+Loading safetensors checkpoint shards:  31% Completed | 19/62 [03:06<07:57, 11.10s/it]
+Loading safetensors checkpoint shards:  32% Completed | 20/62 [03:17<07:39, 10.93s/it]
+Loading safetensors checkpoint shards:  34% Completed | 21/62 [03:29<07:36, 11.13s/it]
+Loading safetensors checkpoint shards:  35% Completed | 22/62 [03:41<07:45, 11.65s/it]
+Loading safetensors checkpoint shards:  37% Completed | 23/62 [03:52<07:15, 11.17s/it]
+Loading safetensors checkpoint shards:  39% Completed | 24/62 [04:02<06:56, 10.95s/it]
+Loading safetensors checkpoint shards:  40% Completed | 25/62 [04:13<06:49, 11.07s/it]
+Loading safetensors checkpoint shards:  42% Completed | 26/62 [04:24<06:31, 10.88s/it]
+Loading safetensors checkpoint shards:  44% Completed | 27/62 [04:35<06:25, 11.02s/it]
+Loading safetensors checkpoint shards:  45% Completed | 28/62 [04:48<06:29, 11.45s/it]
+Loading safetensors checkpoint shards:  47% Completed | 29/62 [04:59<06:19, 11.51s/it]
+Loading safetensors checkpoint shards:  48% Completed | 30/62 [05:10<05:56, 11.15s/it]
+Loading safetensors checkpoint shards:  50% Completed | 31/62 [05:21<05:47, 11.22s/it]
+Loading safetensors checkpoint shards:  52% Completed | 32/62 [05:34<05:55, 11.85s/it]
+Loading safetensors checkpoint shards:  53% Completed | 33/62 [05:46<05:39, 11.71s/it]
+Loading safetensors checkpoint shards:  55% Completed | 34/62 [05:56<05:14, 11.25s/it]
+Loading safetensors checkpoint shards:  56% Completed | 35/62 [06:09<05:18, 11.78s/it]
+Loading safetensors checkpoint shards:  58% Completed | 36/62 [06:19<04:55, 11.38s/it]
+Loading safetensors checkpoint shards:  60% Completed | 37/62 [06:29<04:36, 11.04s/it]
+Loading safetensors checkpoint shards:  61% Completed | 38/62 [06:41<04:25, 11.08s/it]
+Loading safetensors checkpoint shards:  63% Completed | 39/62 [06:52<04:17, 11.18s/it]
+Loading safetensors checkpoint shards:  65% Completed | 40/62 [07:05<04:15, 11.63s/it]
+Loading safetensors checkpoint shards:  66% Completed | 41/62 [07:15<03:58, 11.36s/it]
+Loading safetensors checkpoint shards:  68% Completed | 42/62 [07:27<03:45, 11.30s/it]
+Loading safetensors checkpoint shards:  69% Completed | 43/62 [07:37<03:26, 10.88s/it]
+Loading safetensors checkpoint shards:  71% Completed | 44/62 [07:45<03:04, 10.24s/it]
+Loading safetensors checkpoint shards:  73% Completed | 45/62 [07:57<02:59, 10.54s/it]
+Loading safetensors checkpoint shards:  74% Completed | 46/62 [08:08<02:55, 10.94s/it]
+Loading safetensors checkpoint shards:  76% Completed | 47/62 [08:19<02:43, 10.93s/it]
+Loading safetensors checkpoint shards:  77% Completed | 48/62 [08:29<02:28, 10.59s/it]
+Loading safetensors checkpoint shards:  79% Completed | 49/62 [08:40<02:19, 10.71s/it]
+Loading safetensors checkpoint shards:  81% Completed | 50/62 [08:51<02:07, 10.62s/it]
+Loading safetensors checkpoint shards:  82% Completed | 51/62 [09:00<01:53, 10.30s/it]
+Loading safetensors checkpoint shards:  84% Completed | 52/62 [09:10<01:42, 10.29s/it]
+Loading safetensors checkpoint shards:  85% Completed | 53/62 [09:22<01:36, 10.69s/it]
+Loading safetensors checkpoint shards:  87% Completed | 54/62 [09:33<01:26, 10.77s/it]
+Loading safetensors checkpoint shards:  89% Completed | 55/62 [09:43<01:13, 10.49s/it]
+Loading safetensors checkpoint shards:  90% Completed | 56/62 [09:53<01:02, 10.50s/it]
+Loading safetensors checkpoint shards:  92% Completed | 57/62 [10:04<00:52, 10.42s/it]
+Loading safetensors checkpoint shards:  94% Completed | 58/62 [10:14<00:41, 10.37s/it]
+Loading safetensors checkpoint shards:  95% Completed | 59/62 [10:26<00:32, 10.97s/it]
+Loading safetensors checkpoint shards:  97% Completed | 60/62 [10:37<00:22, 11.04s/it]
+Loading safetensors checkpoint shards:  98% Completed | 61/62 [10:48<00:11, 11.04s/it]
+Loading safetensors checkpoint shards: 100% Completed | 62/62 [10:50<00:00,  8.27s/it]
+Loading safetensors checkpoint shards: 100% Completed | 62/62 [10:50<00:00, 10.50s/it]
+
+(Worker_TP0 pid=1426467) INFO 12-03 14:50:31 [default_loader.py:506] Loading weights took 650.71 seconds
+(Worker_TP0 pid=1426467) INFO 12-03 14:50:40 [fp8.py:880] Using MoEPrepareAndFinalizeNoDPEPModular
+(Worker_TP3 pid=1426468) INFO 12-03 14:50:41 [model_runner.py:428] Model loading took 76.46 GiB memory and 663.286702 seconds
+(Worker_TP2 pid=1426465) INFO 12-03 14:50:41 [model_runner.py:428] Model loading took 76.46 GiB memory and 663.292125 seconds
+(Worker_TP0 pid=1426467) INFO 12-03 14:50:41 [model_runner.py:428] Model loading took 76.46 GiB memory and 663.241819 seconds
+(Worker_TP1 pid=1426466) INFO 12-03 14:50:41 [model_runner.py:428] Model loading took 76.46 GiB memory and 663.139159 seconds
+(Worker_TP3 pid=1426468) INFO 12-03 14:50:41 [interface.py:776] Setting kv cache block size to 128 for DEEPSEEK_V32_INDEXER/KPOOL_TAIL/FLASHINFER_MLA_SPARSE_SM90 backend(s).
+(Worker_TP3 pid=1426468) INFO 12-03 14:50:41 [interface.py:1108] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP3 pid=1426468) INFO 12-03 14:50:41 [interface.py:1132] Padding mamba page size by 8.68% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP0 pid=1426467) INFO 12-03 14:50:41 [topk_topp_sampler.py:149] Using FlashInfer for top-p & top-k sampling.
+(Worker_TP0 pid=1426467) INFO 12-03 14:50:41 [interface.py:776] Setting kv cache block size to 128 for DEEPSEEK_V32_INDEXER/KPOOL_TAIL/FLASHINFER_MLA_SPARSE_SM90 backend(s).
+(Worker_TP0 pid=1426467) INFO 12-03 14:50:41 [interface.py:1108] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP0 pid=1426467) INFO 12-03 14:50:41 [interface.py:1132] Padding mamba page size by 8.68% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP2 pid=1426465) INFO 12-03 14:50:41 [interface.py:776] Setting kv cache block size to 128 for DEEPSEEK_V32_INDEXER/KPOOL_TAIL/FLASHINFER_MLA_SPARSE_SM90 backend(s).
+(Worker_TP2 pid=1426465) INFO 12-03 14:50:41 [interface.py:1108] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP2 pid=1426465) INFO 12-03 14:50:41 [interface.py:1132] Padding mamba page size by 8.68% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP1 pid=1426466) INFO 12-03 14:50:41 [interface.py:776] Setting kv cache block size to 128 for DEEPSEEK_V32_INDEXER/KPOOL_TAIL/FLASHINFER_MLA_SPARSE_SM90 backend(s).
+(Worker_TP1 pid=1426466) INFO 12-03 14:50:41 [interface.py:1108] Setting attention block size to 1152 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP1 pid=1426466) INFO 12-03 14:50:41 [interface.py:1132] Padding mamba page size by 8.68% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=1425821) INFO 12-03 14:50:41 [utils.py:381] Using BLHNC KV cache layout.
+(Worker_TP0 pid=1426467) INFO 12-03 14:50:49 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 32242 tokens, and profiled with 1 video items of the maximum feature size.
+[14:51:06] : Warning: T.vectorized loop over `i_hci` with extent 4 is lowered as a serial loop because TileLang could not find a valid vectorization plan. Scalar accumulator updates inside the loop are a common cause; move reductions to T.unroll or T.serial if this is intended.
+[14:51:06] : Warning: T.vectorized loop over `i_hci` with extent 4 is lowered as a serial loop because TileLang could not find a valid vectorization plan. Scalar accumulator updates inside the loop are a common cause; move reductions to T.unroll or T.serial if this is intended.
+[14:51:06] : Warning: T.vectorized loop over `i_hci` with extent 4 is lowered as a serial loop because TileLang could not find a valid vectorization plan. Scalar accumulator updates inside the loop are a common cause; move reductions to T.unroll or T.serial if this is intended.
+[14:51:06] : Warning: T.vectorized loop over `i_hci` with extent 4 is lowered as a serial loop because TileLang could not find a valid vectorization plan. Scalar accumulator updates inside the loop are a common cause; move reductions to T.unroll or T.serial if this is intended.
+2026-12-03 14:50:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_pre_big_fuse_with_norm_tilelang` with `out_idx=None`
+2026-12-03 14:51:05  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_pre_big_fuse_with_norm_tilelang`
+2026-12-03 14:51:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_post_tilelang` with `out_idx=None`
+2026-12-03 14:51:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_post_tilelang`
+(Worker_TP0 pid=1426467) WARNING 12-03 14:51:20 [fused_moe.py:1165] Using default MoE config. Performance might be sub-optimal! Config file not found at /mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/configs/E=288,N=512,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128,128].json
+2026-12-03 14:50:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_pre_big_fuse_with_norm_tilelang` with `out_idx=None`
+2026-12-03 14:51:05  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_pre_big_fuse_with_norm_tilelang`
+2026-12-03 14:51:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_post_tilelang` with `out_idx=None`
+2026-12-03 14:51:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_post_tilelang`
+2026-12-03 14:50:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_pre_big_fuse_with_norm_tilelang` with `out_idx=None`
+2026-12-03 14:51:05  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_pre_big_fuse_with_norm_tilelang`
+2026-12-03 14:51:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_post_tilelang` with `out_idx=None`
+2026-12-03 14:51:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_post_tilelang`
+2026-12-03 14:50:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_pre_big_fuse_with_norm_tilelang` with `out_idx=None`
+2026-12-03 14:51:05  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_pre_big_fuse_with_norm_tilelang`
+2026-12-03 14:51:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:129): TileLang begins to compile kernel `mhc_post_tilelang` with `out_idx=None`
+2026-12-03 14:51:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang completes to compile kernel `mhc_post_tilelang`
+(Worker_TP0 pid=1426467) INFO 12-03 14:51:24 [gpu_worker.py:772] Available KV cache memory: 39.63 GiB
+(EngineCore pid=1425821) INFO 12-03 14:51:24 [kv_cache_utils.py:1147] GPU KV cache size: 1,623,552 tokens, Maximum concurrency for 12,288 tokens per request: 132.12x
+(EngineCore pid=1425821) INFO 12-03 14:51:24 [kv_cache_utils.py:865] kv cache group sizes (1152, 1152, 1152, 1152, 1152, 4)
+(EngineCore pid=1425821) INFO 12-03 14:51:24 [kv_cache_utils.py:866] kv lcm block sizes 1152
+(Worker_TP0 pid=1426467) INFO 12-03 14:51:24 [indexer.py:1035] DSA indexer decode path: use_flattening=False supports_varlen=False (next_n=1, use_fp4_cache=False)
+(Worker_TP1 pid=1426466) INFO 12-03 14:51:24 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(Worker_TP0 pid=1426467) INFO 12-03 14:51:24 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(Worker_TP3 pid=1426468) INFO 12-03 14:51:24 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(Worker_TP2 pid=1426465) INFO 12-03 14:51:24 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(Worker_TP0 pid=1426467) INFO 12-03 14:51:24 [kernel_warmup.py:100] Warming up ll_bf16 router GEMM kernels for shapes: ((4096, 288),).
+DeepGEMM warmup:   0%|          | 0/1052 [00:00<?, ?it/s]DeepGEMM warmup:   0%|          | 1/1052 [00:03<56:28,  3.22s/it]DeepGEMM warmup:   1%|          | 6/1052 [00:05<12:35,  1.38it/s]DeepGEMM warmup:   1%|          | 9/1052 [00:07<12:07,  1.43it/s]DeepGEMM warmup:   1%|▏         | 14/1052 [00:09<10:32,  1.64it/s]DeepGEMM warmup:   2%|▏         | 19/1052 [00:11<08:38,  1.99it/s]DeepGEMM warmup:   2%|▏         | 24/1052 [00:13<08:30,  2.02it/s]DeepGEMM warmup:   3%|▎         | 31/1052 [00:15<06:41,  2.54it/s]DeepGEMM warmup:   4%|▍         | 42/1052 [00:19<06:02,  2.79it/s]DeepGEMM warmup:   5%|▍         | 52/1052 [00:20<04:45,  3.51it/s]DeepGEMM warmup:   6%|▌         | 62/1052 [00:22<04:07,  4.00it/s]DeepGEMM warmup:   6%|▋         | 68/1052 [00:26<05:19,  3.08it/s]DeepGEMM warmup:  11%|█         | 111/1052 [00:28<02:05,  7.53it/s]DeepGEMM warmup:  28%|██▊       | 299/1052 [00:30<00:26, 28.78it/s]DeepGEMM warmup:  29%|██▉       | 304/1052 [00:32<00:31, 23.51it/s]DeepGEMM warmup:  29%|██▉       | 307/1052 [00:33<00:39, 18.70it/s]DeepGEMM warmup:  30%|██▉       | 311/1052 [00:35<00:50, 14.59it/s]DeepGEMM warmup:  30%|██▉       | 315/1052 [00:37<01:15,  9.79it/s]DeepGEMM warmup:  30%|███       | 319/1052 [00:39<01:34,  7.78it/s]DeepGEMM warmup:  31%|███       | 324/1052 [00:41<01:51,  6.52it/s]DeepGEMM warmup:  31%|███▏      | 329/1052 [00:43<02:29,  4.83it/s]DeepGEMM warmup:  32%|███▏      | 333/1052 [00:45<02:53,  4.14it/s]DeepGEMM warmup:  32%|███▏      | 338/1052 [00:47<03:10,  3.75it/s]DeepGEMM warmup:  33%|███▎      | 344/1052 [00:51<04:43,  2.50it/s]DeepGEMM warmup:  33%|███▎      | 350/1052 [00:55<05:19,  2.20it/s]DeepGEMM warmup:  34%|███▍      | 356/1052 [00:57<04:55,  2.36it/s](EngineCore pid=1425821) INFO 12-03 14:52:25 [shm_broadcast.py:878] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+DeepGEMM warmup:  35%|███▍      | 365/1052 [01:00<04:15,  2.69it/s]DeepGEMM warmup:  35%|███▌      | 372/1052 [01:01<03:52,  2.92it/s]DeepGEMM warmup:  36%|███▌      | 377/1052 [01:07<05:40,  1.98it/s]DeepGEMM warmup:  36%|███▋      | 383/1052 [01:10<05:57,  1.87it/s]DeepGEMM warmup:  37%|███▋      | 394/1052 [01:13<04:20,  2.52it/s]DeepGEMM warmup:  56%|█████▌    | 585/1052 [01:14<00:19, 23.62it/s]DeepGEMM warmup:  56%|█████▌    | 590/1052 [01:16<00:24, 19.08it/s]DeepGEMM warmup:  56%|█████▋    | 593/1052 [01:18<00:29, 15.36it/s]DeepGEMM warmup:  57%|█████▋    | 597/1052 [01:19<00:36, 12.40it/s]DeepGEMM warmup:  57%|█████▋    | 600/1052 [01:21<00:46,  9.65it/s]DeepGEMM warmup:  57%|█████▋    | 603/1052 [01:22<00:59,  7.51it/s]DeepGEMM warmup:  58%|█████▊    | 606/1052 [01:24<01:14,  5.99it/s]DeepGEMM warmup:  58%|█████▊    | 609/1052 [01:27<01:55,  3.84it/s]DeepGEMM warmup:  58%|█████▊    | 613/1052 [01:29<02:06,  3.48it/s]DeepGEMM warmup:  58%|█████▊    | 615/1052 [01:30<02:33,  2.85it/s]DeepGEMM warmup:  59%|█████▉    | 620/1052 [01:32<02:26,  2.95it/s]DeepGEMM warmup:  60%|█████▉    | 627/1052 [01:34<02:25,  2.91it/s]DeepGEMM warmup:  60%|██████    | 633/1052 [01:36<02:14,  3.11it/s]DeepGEMM warmup:  60%|██████    | 636/1052 [01:38<02:32,  2.73it/s]DeepGEMM warmup:  61%|██████▏   | 645/1052 [01:39<01:56,  3.48it/s]DeepGEMM warmup:  61%|██████▏   | 646/1052 [01:44<03:40,  1.84it/s]DeepGEMM warmup:  62%|██████▏   | 649/1052 [01:45<03:37,  1.85it/s]DeepGEMM warmup:  62%|██████▏   | 656/1052 [01:49<03:24,  1.94it/s]DeepGEMM warmup:  63%|██████▎   | 662/1052 [01:51<03:07,  2.08it/s]DeepGEMM warmup:  63%|██████▎   | 666/1052 [01:53<02:59,  2.15it/s]DeepGEMM warmup:  64%|██████▍   | 672/1052 [01:55<02:46,  2.28it/s]DeepGEMM warmup:  65%|██████▌   | 688/1052 [01:57<01:30,  4.01it/s](EngineCore pid=1425821) INFO 12-03 14:53:25 [shm_broadcast.py:878] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+DeepGEMM warmup:  66%|██████▌   | 690/1052 [02:01<02:35,  2.33it/s]DeepGEMM warmup:  66%|██████▋   | 699/1052 [02:04<02:24,  2.45it/s]DeepGEMM warmup:  68%|██████▊   | 718/1052 [02:09<01:47,  3.10it/s]DeepGEMM warmup:  69%|██████▉   | 729/1052 [02:11<01:32,  3.51it/s]DeepGEMM warmup:  73%|███████▎  | 767/1052 [02:14<00:42,  6.66it/s]DeepGEMM warmup:  73%|███████▎  | 772/1052 [02:15<00:45,  6.11it/s]DeepGEMM warmup:  74%|███████▎  | 774/1052 [02:16<00:53,  5.18it/s]DeepGEMM warmup:  74%|███████▍  | 779/1052 [02:18<00:56,  4.81it/s](EngineCore pid=1425821) INFO 12-03 14:53:44 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+DeepGEMM warmup:  74%|███████▍  | 782/1052 [02:20<00:48,  5.57it/s]
+(EngineCore pid=1425821) ERROR 12-03 14:53:47 [multiproc_executor.py:380] Worker proc VllmWorker-2 died unexpectedly (exit code: None), shutting down executor.
+(EngineCore pid=1425821) INFO 12-03 14:53:47 [multiproc_executor.py:580] [shutdown] Executor: waiting for worker exit count=4
+(EngineCore pid=1425821) INFO 12-03 14:53:48 [multiproc_executor.py:587] [shutdown] Executor: all workers exited gracefully
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584] EngineCore failed to start.
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584] Traceback (most recent call last):
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1555, in run_engine_core
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     return func(*args, **kwargs)
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1232, in __init__
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     super().__init__(
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 163, in __init__
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     return func(*args, **kwargs)
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 389, in _initialize_kv_caches
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     self.model_executor.compile_or_warm_up_model()
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 135, in compile_or_warm_up_model
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     compilation_times: list[CompilationTimes] = self.collective_rpc(
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]                                                 ^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 556, in collective_rpc
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     return future if non_block else future.result()
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]                                     ^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 113, in result
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     return super().result()
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]            ^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     return self.__get_result()
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     raise self._exception
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 117, in _wait_for_response
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     response = self.aggregate(self.get_response())
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]                               ^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 507, in get_response
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     status, result = mq.dequeue(timeout=dequeue_timeout)
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/distributed/device_communicators/shm_broadcast.py", line 990, in dequeue
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     with self.acquire_read(timeout, indefinite) as buf:
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/contextlib.py", line 137, in __enter__
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     return next(self.gen)
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]            ^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/distributed/device_communicators/shm_broadcast.py", line 893, in acquire_read
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     if not self._wait_until_readable(metadata_buffer, read_timeout):
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]   File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/distributed/device_communicators/shm_broadcast.py", line 874, in _wait_until_readable
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584]     raise RuntimeError("cancelled")
+(EngineCore pid=1425821) ERROR 12-03 14:53:48 [core.py:1584] RuntimeError: cancelled
+Process EngineCore:
+Traceback (most recent call last):
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1588, in run_engine_core
+    raise e
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1555, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1232, in __init__
+    super().__init__(
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 163, in __init__
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 389, in _initialize_kv_caches
+    self.model_executor.compile_or_warm_up_model()
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 135, in compile_or_warm_up_model
+    compilation_times: list[CompilationTimes] = self.collective_rpc(
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 556, in collective_rpc
+    return future if non_block else future.result()
+                                    ^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 113, in result
+    return super().result()
+           ^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 117, in _wait_for_response
+    response = self.aggregate(self.get_response())
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/v1/executor/multiproc_executor.py", line 507, in get_response
+    status, result = mq.dequeue(timeout=dequeue_timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/distributed/device_communicators/shm_broadcast.py", line 990, in dequeue
+    with self.acquire_read(timeout, indefinite) as buf:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/distributed/device_communicators/shm_broadcast.py", line 893, in acquire_read
+    if not self._wait_until_readable(metadata_buffer, read_timeout):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/lib/python3.12/site-packages/vllm/distributed/device_communicators/shm_broadcast.py", line 874, in _wait_until_readable
+    raise RuntimeError("cancelled")
+RuntimeError: cancelled

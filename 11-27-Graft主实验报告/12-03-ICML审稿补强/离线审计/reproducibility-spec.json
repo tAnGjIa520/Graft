@@ -1,0 +1,44 @@
+{
+  "protocol": "icml-r3-review-reproducibility-v1",
+  "original_policy_lock_sha256": "689f160f855cfa1bda517ef2b5539e7ed4babbfd31792dfa6516f034c030bb48",
+  "x_pre": {
+    "dimension": 390,
+    "embedding_dimension": 384,
+    "plan_features": ["planned_steps", "question_log_length", "role_0", "role_1", "role_2", "planner_role_logprob"]
+  },
+  "phi_cap": {
+    "dimension": 15,
+    "structure": ["planned_steps", "question_log_length", "role_0", "role_1", "role_2"],
+    "logits": ["z_pre_glm", "z_pre_base", "base_logit", "delta_logit"],
+    "cluster_affinity": ["cluster_0", "cluster_1", "cluster_2", "cluster_3", "cluster_4", "cluster_5"],
+    "symmetric_dimension": 15,
+    "additional_features_for_18d": ["peer_cal_mean", "peer_cal_min", "peer_cal_max"]
+  },
+  "one_peer": {"choice": "first frozen non-author role", "role_order": [0, 1, 2]},
+  "selective_without_check": {
+    "checks": 0,
+    "execution_detector": "Tier1+2",
+    "capability_head": "independent compact 15d head",
+    "peer_context_required": false
+  },
+  "oof": {
+    "nested": true,
+    "original_token_length_estimator": "training median completion tokens per model",
+    "original_voi": "48 nearest OOF neighbors of one-dimensional p0",
+    "original_post_lock_9d_len_pred_features": null,
+    "original_post_lock_10d_hybrid_voi_features": null,
+    "draft_track3_length_features": ["planned_steps", "question_log_length", "role_0", "role_1", "role_2",
+                                     "minilm_pca_0", "minilm_pca_1", "minilm_pca_2", "pre_base_probability"]
+  },
+  "invalid_base_plans": {
+    "n": 4,
+    "Base": "incorrect, zero worker cost",
+    "Last": "keep Base, zero worker cost",
+    "Graft": "keep Base, zero verifier checks",
+    "Single": "independent logged generation, actual reward and cost"
+  },
+  "commercial_service_receipts": "archived-commercial-windows.json",
+  "gateway_config_sha256": "1309fe447d5e18939e37e7f816f2ef0de90a7529db3e991257e59657235e51bd",
+  "vendor_weight_revision_ids": null,
+  "original_paper_bootstrap_gap_reproducer": null
+}

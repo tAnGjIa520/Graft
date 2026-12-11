@@ -1,0 +1,17 @@
+{
+  "12-01-Graft-v2.1混合VOI嫁接验证报告.md": "ec10829e5c14052d0a92b3ac667b069c20e3812190c93093987fddff04dce952",
+  "blind-finish.utc": "a0c1e058a4087f4bfb84dcd45b9c6c8df65546aba17e549b36bb3750944a8f2c",
+  "blind-run.log": "d58df556481e71b79b67c0261cb023e21e4bf5398ac44253402631a2ad70c8db",
+  "blind-start.utc": "9813b3396ba4bb32ae3224b5fbff30d2a12660c9a6e46edcc45204d65bdc9107",
+  "hybrid-blind.json": "fa6fc0499580e54a3a9627c3bc0264e5b7b7e50dce89f8f62727756c8616e362",
+  "hybrid-lock.json": "27d8b61da4e94e6a83809c6fd8717250ce623bc3ef5864be36087f0d6b46c3f8",
+  "三动作与成本流程.png": "674709bbb117da84c11abdfd731512e29609a475518cc5a4f2e8eb1431ae05fa",
+  "主工作点准确率与成本.png": "3a803cc6b2e07b4edfcb4ab612d9912e37669feef6ae16a909d0702275f55d3b",
+  "十五点事后阈值前沿.png": "8c107d20f9fa574843b3993b3631d193a9a22fd4130c26a85c0b9c45a94dc47c",
+  "十五点事后阈值扫描.csv": "7f9f540ebd4b243fcc16fa685c3dce45625da0e1e4ef934ebe46d028e8f3961b",
+  "十五点总体与四域盲测主表.csv": "7bae9a0d7114c0162adc743f74d3ac6db54bf99043908af5e15a8b088128097c",
+  "十五点配对认证与McNemar.csv": "cf77f3375c12c2a6efe7d6e320a6a1fdf47aeec4c26bbded8d249fe9945d7a2c",
+  "四域数据与判分.png": "d7bb3c30c98b6f7b6d36bf6685bbacf2c12171e4d3cb2ac7c7164cad0fefe52a",
+  "四域条件救回与损伤校准.csv": "165d8d4c4fc13723fdef35ebb0f6bb72a2bd3a58e4e48bdf79673a245f2294da",
+  "盲测审计回执.json": "114ae6f32476860cae3b27aefe1352a3a8028f7699ef806bf5a2931ecd8d58e3"
+}

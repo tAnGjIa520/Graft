@@ -1,0 +1,30 @@
+{
+  "0": {
+    "uuid": "GPU-e0590286-9b14-5f03-3e9d-cc294aaa4d9d",
+    "memory_mib": 130059,
+    "utilization_pct": 99,
+    "original_pid": 1354587,
+    "restored_pid": 1365504,
+    "cwd": "/mnt/shared-storage-user/tangjia",
+    "executable": "/mnt/shared-storage-user/tangjia/miniconda3/envs/bagel/bin/python3.10",
+    "argv": [
+      "python",
+      "train_yinlian_debug.py",
+      "0"
+    ]
+  },
+  "1": {
+    "uuid": "GPU-9ebab666-9032-fae0-f21b-1cbb3072a5e3",
+    "memory_mib": 130059,
+    "utilization_pct": 99,
+    "original_pid": 1354588,
+    "restored_pid": 1365505,
+    "cwd": "/mnt/shared-storage-user/tangjia",
+    "executable": "/mnt/shared-storage-user/tangjia/miniconda3/envs/bagel/bin/python3.10",
+    "argv": [
+      "python",
+      "train_yinlian_debug.py",
+      "1"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "plans": 980,
+  "total": 985,
+  "protocol": "graft-v3-yes-no-top20-v2",
+  "context": {
+    "by_worker": {
+      "0": {
+        "estimated_longest_original_prompt_tokens": 7583,
+        "estimated_longest_sent_prompt_tokens": 7583,
+        "truncated": 0,
+        "unfit": 0,
+        "max_model_len": 32768
+      },
+      "1": {
+        "estimated_longest_original_prompt_tokens": 7670,
+        "estimated_longest_sent_prompt_tokens": 7670,
+        "truncated": 0,
+        "unfit": 0,
+        "max_model_len": 32768
+      },
+      "2": {
+        "estimated_longest_original_prompt_tokens": 7166,
+        "estimated_longest_sent_prompt_tokens": 7166,
+        "truncated": 0,
+        "unfit": 0,
+        "max_model_len": 32768
+      }
+    },
+    "longest_question_chars": 18095,
+    "longest_answer_chars": 30326,
+    "logical_plans": 980
+  }
+}

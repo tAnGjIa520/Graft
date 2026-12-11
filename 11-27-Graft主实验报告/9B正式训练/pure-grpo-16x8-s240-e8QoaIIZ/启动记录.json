@@ -1,0 +1,47 @@
+{
+  "observed_at_utc": "2026-11-28T14:14:49+00:00",
+  "trainer_started_at_utc": "2026-11-28T14:06:46Z",
+  "run_directory": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-pure-grpo-16x8-s240-e8QoaIIZ",
+  "paired_diversity_run": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS",
+  "model": "Qwen/Qwen3.5-9B",
+  "model_path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/models/Qwen3.5-9B-text-bf16",
+  "reward": "1 if correct else 0",
+  "diversity_reward": false,
+  "dataset_sha256": "192b8b7f0953ecf2ea97c77faa4e01a30c822b56442c1dd27569487f8b68781b",
+  "data_seed": 7,
+  "training_questions": 3840,
+  "planned_updates": 240,
+  "completed_updates": 2,
+  "total_candidates_scored": 345,
+  "correct_multi_worker_candidates_scored": 80,
+  "candidate_counts_for_latest_steps": {
+    "2": 128,
+    "3": 89
+  },
+  "initially_identical_policy_and_master": true,
+  "first_nonzero_verified_update": 2,
+  "train_log": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-pure-grpo-16x8-s240-e8QoaIIZ/train.log",
+  "live_steps_file": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-pure-grpo-16x8-s240-e8QoaIIZ/update/steps.jsonl",
+  "last_completed_update": {
+    "step": 2,
+    "correct": 47,
+    "valid": 97,
+    "histogram": {
+      "0.0": 81,
+      "1.0": 47
+    },
+    "learning_rate": 1.25e-07,
+    "seconds": 165.203080708161
+  },
+  "nonreward_training_config_matches_reference": true,
+  "trainer_pid": 4083224,
+  "first_batch_comparison": {
+    "matched_task_ids": 128,
+    "matched_planner_token_ids": 128,
+    "matched_binary_worker_grades": 121,
+    "correct_pure_reward": 43,
+    "correct_diversity_reward": 44,
+    "correct_using_multiple_workers_pure": 29,
+    "zero_diversity_bonus_in_pure": 128
+  }
+}

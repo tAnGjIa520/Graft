@@ -1,0 +1,1747 @@
+--- /dev/null
++++ b/exp1_7b/heldout_baselines.py
+@@ -0,0 +1,196 @@
++"""P0.1. Audit the frozen panel, generate step-0 plans, execute controls, or summarize."""
++import argparse
++import csv
++import fcntl
++import json
++import sys
++import threading
++import time
++import uuid
++from concurrent.futures import ThreadPoolExecutor
++from pathlib import Path
++
++from heldout_table import (HISTORICAL, NEW, SINGLES, historical, ids_hash, make_table,
++                           panel, read_outcomes, sha)
++
++DIRECT_TASK='Solve the original question directly and give the final answer.'
++STEP0_SHA256='c53a0ec77d6e0508dabf06b05837a5afb1b936f270755917185a278028ea26d9'
++
++
++def direct_plan(role):
++    return f'model_id = [{role}]\nsubtasks = {[DIRECT_TASK]!r}\naccess_list = [[]]'
++
++
++def atomic(path,value):
++    path.parent.mkdir(parents=True,exist_ok=True)
++    temp=path.with_suffix('.'+uuid.uuid4().hex+'.tmp')
++    temp.write_text(json.dumps(value,ensure_ascii=False,allow_nan=False)+'\n');temp.replace(path)
++
++
++def verify_sources(root):
++    for line in (root/'source-sha256.txt').read_text().splitlines():
++        expected,name=line.split(maxsplit=1)
++        if sha(root/name)!=expected:raise ValueError(f'production source changed: {name}')
++
++
++def step0_checkpoint(root,protocol,verify_weights=True):
++    reference=Path(protocol['checkpoints']['pure'])
++    source=json.loads((reference.parent/'config.json').read_text())
++    checkpoint=Path(source['model']).resolve()
++    if not checkpoint.is_dir() or source['dataset_sha256']!=protocol['train_sha256']:
++        raise ValueError('unverified step-0 initialization')
++    if verify_weights and sha(checkpoint/'model.safetensors')!=STEP0_SHA256:
++        raise ValueError('initial policy weights changed')
++    for name in ('tokenizer.json','chat_template.jinja'):
++        if sha(checkpoint/name)!=sha(reference/name):raise ValueError(f'changed tokenizer or template: {name}')
++    configs=[json.loads((d/'tokenizer_config.json').read_text()) for d in (checkpoint,reference)]
++    for c in configs:c.pop('pad_token',None)
++    if configs[0]!=configs[1]:raise ValueError('step-0 tokenizer differs beyond the padding alias')
++    return checkpoint
++
++
++def generate_one(client,tokenizer,ck,p,r):
++    body=dict(model='step-0',prompt=r['tokens'],n=1,temperature=p['planner_temperature'],
++              seed=r['planner_seed'],top_p=p['top_p'],top_k=p['top_k'],max_tokens=p['planner_max_new_tokens'],
++              stop_token_ids=p['planner_stop_token_ids'],return_token_ids=True,stream=False)
++    response=client.post('/v1/completions',json=body).raise_for_status().json()
++    ch,=response['choices'];ids=ch['token_ids']
++    if (response['model']!='step-0' or not ids or len(ids)!=response['usage']['completion_tokens']
++        or len(r['tokens'])!=response['usage']['prompt_tokens'] or ch['finish_reason'] not in ('length','stop')
++        or len(ids)>p['planner_max_new_tokens']):raise ValueError('inconsistent planner receipt')
++    return dict(arm='step-0',index=r['index'],task_id=r['id'],checkpoint=str(ck),checkpoint_sha256=STEP0_SHA256,test_sha256=p['test_sha256'],
++                prompt_sha256=r['prompt_sha256'],planner_seed=r['planner_seed'],token_ids=ids,plan_sha256=ids_hash(ids),
++                workflow=tokenizer.decode(ids,skip_special_tokens=True),finish_reason=ch['finish_reason'])
++
++
++def plan_at(output, p, r, ck):
++    record=json.loads((output/'step-0/plans'/f"{r['index']:03d}.json").read_text())
++    match=dict(index=r['index'],arm='step-0',task_id=r['id'],checkpoint=str(ck),checkpoint_sha256=STEP0_SHA256,test_sha256=p['test_sha256'],
++               prompt_sha256=r['prompt_sha256'],planner_seed=r['planner_seed'])
++    if any(record[k]!=v for k,v in match.items()) or ids_hash(record['token_ids'])!=record['plan_sha256']:
++        raise ValueError('incompatible step-0 plan')
++    return record
++
++
++def generate(output, p, prompts, ck, socket):
++    import httpx
++    from transformers import AutoTokenizer
++    # Training aliased PAD to EOS. Use the exact s240 decoder and already-packed
++    # per-question token IDs. Only the served policy weights come from step zero.
++    tokenizer=AutoTokenizer.from_pretrained(p['checkpoints']['pure'],local_files_only=True)
++    limits=httpx.Limits(max_connections=80,max_keepalive_connections=64)
++    transport=httpx.HTTPTransport(uds=str(socket),limits=limits)
++    with httpx.Client(transport=transport,base_url='http://localhost',timeout=360,trust_env=False) as client:
++        model,=client.get('/v1/models').raise_for_status().json()['data']
++        if model['id']!='step-0' or Path(model['root']).resolve()!=ck or model['max_model_len']!=8192:
++            raise ValueError('server is not the original 9B checkpoint with the frozen context window')
++        def one(r):
++            path=output/'step-0/plans'/f"{r['index']:03d}.json"
++            if path.exists():plan_at(output,p,r,ck)
++            else:atomic(path,generate_one(client,tokenizer,ck,p,r))
++        with ThreadPoolExecutor(max_workers=48) as pool:list(pool.map(one,prompts))
++
++
++def run_workers(root,output,p,tasks,prompts,ck,arms,concurrency):
++    # Use the exact rollout source and production grader that produced the s240 files.
++    sys.path.insert(0,str(root/'source'))
++    from rollout import Workers
++    context=threading.local();log_lock=threading.Lock()
++    def emit(name,row):
++        if name=='trajectories':context.row=row;return
++        with log_lock,(output/(name+'.jsonl')).open('a') as f:
++            f.write(json.dumps(dict(row,arm=context.arm,task_id=context.id,attempt=context.attempt))+'\n')
++    plans={}
++    if 'step-0' in arms:
++        plans={r['index']:plan_at(output,p,r,ck) for r in prompts}
++    w=Workers(root.parent,emit,loop_guard=True,taco_max_tokens=p['worker_max_tokens']['taco'],diversity_reward=False)
++    try:
++        if ({str(k):v for k,v in w.models.items()}!=p['workers'] or
++            {str(k):v for k,v in w.context_windows.items()}!=p['worker_context_windows'] or
++            w.max_tokens!=p['worker_max_tokens']):raise ValueError('worker pool differs from frozen protocol')
++        def one(job):
++            arm,i=job;t=tasks[i];r=prompts[i]
++            text=plans[i]['workflow'] if arm=='step-0' else direct_plan(SINGLES[arm])
++            marker=dict(index=i,arm=arm,task_id=t['id'],domain=t['domain'],test_sha256=p['test_sha256'],
++                        worker_seed=r['worker_seed'],workflow=text)
++            path=output/arm/'outcomes'/f'{i:03d}.json'
++            if path.exists():
++                cached=json.loads(path.read_text())
++                if any(cached[k]!=v for k,v in marker.items()):raise ValueError('stale worker outcome')
++                return
++            context.arm,context.id,context.attempt,context.row=arm,t['id'],uuid.uuid4().hex,None
++            start=time.time()
++            result,_=w.execute(0,i,t,text,False,worker_seed=r['worker_seed'])
++            row=context.row
++            if (row is None or row['task_id']!=t['id'] or row['workflow']!=text or
++                result['correct']!=row['correct'] or row['reward']!=float(row['correct'])):
++                raise ValueError('unmatched production result')
++            if arm in SINGLES and (not row['valid'] or [c['worker'] for c in row['calls']]!=[SINGLES[arm]]):
++                raise ValueError('single worker failed to execute exactly once')
++            atomic(path,dict(row,**marker,attempt=context.attempt,seconds=time.time()-start))
++        jobs=[(a,i) for i in range(len(tasks)) for a in (arms if i%2==0 else arms[::-1])]
++        with ThreadPoolExecutor(max_workers=concurrency) as pool:list(pool.map(one,jobs))
++    finally:w.close()
++
++
++def dry_run(root,p,tasks,prompts,refs):
++    verify_sources(root)
++    ck=step0_checkpoint(root,p)
++    sys.path[:0]=[str(root.parent/'code/src'),str(root.parent/'smoke-four-domains')]
++    from fugu_ultra_repro.conductor import parse_workflow
++    from score import grade
++    for role in SINGLES.values():
++        steps=parse_workflow(direct_plan(role),range(3))
++        if len(steps)!=1 or steps[0].worker!=role:raise ValueError('incorrect direct route')
++    controls=0
++    for row in tasks:
++        if row['domain']!='taco':
++            if not grade(row,'<answer>'+row['answer']+'</answer>') or grade(row,'<answer>INVALID_CONTROL_70691</answer>'):
++                raise ValueError('production text grader control failed')
++            controls+=1
++    taco=dict(domain='taco',tests=[['2\n','4'],['3\n','6']])
++    if not grade(taco,'print(int(input())*2)') or grade(taco,'print(4)'):
++        raise ValueError('production TACO multicase control failed')
++    return dict(aligned_ids=len(tasks),planner_token_hashes=len(prompts),domain_counts=p['counts'],step0=str(ck),step0_sha256=STEP0_SHA256,
++                verified_text_positive_negative=controls,taco_multicase_control=True,
++                historical_correct={a:sum(r['correct'] for r in refs[a]) for a in HISTORICAL})
++
++
++def main():
++    ap=argparse.ArgumentParser(description=__doc__)
++    ap.add_argument('action',choices=('audit','generate','execute','summarize'))
++    ap.add_argument('--frozen',required=True,type=Path);ap.add_argument('--output',required=True,type=Path)
++    ap.add_argument('--paired-csv',type=Path);ap.add_argument('--socket',type=Path)
++    ap.add_argument('--arms',choices=NEW,nargs='+',default=list(NEW));ap.add_argument('--concurrency',type=int,default=96)
++    a=ap.parse_args(); root=a.frozen.resolve();output=a.output.resolve()
++    if root==output or root in output.parents:ap.error('use a separate output directory')
++    if len(set(a.arms))!=len(a.arms) or not 1<=a.concurrency<=128:ap.error('invalid arms or concurrency')
++    p,tasks,prompts=panel(root);refs=historical(root,tasks,p,a.paired_csv)
++    if a.action=='audit':
++        print(json.dumps(dry_run(root,p,tasks,prompts,refs),indent=2));return
++    output.mkdir(parents=True,exist_ok=True)
++    with (output/'.baseline.lock').open('a') as lock:
++        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        if a.action=='summarize':
++            arms={**refs,**{name:read_outcomes(output,name,tasks,p['test_sha256']) for name in NEW}}
++            table=make_table(tasks,arms)
++            atomic(output/'comparison.json',dict(test_sha256=p['test_sha256'],rows=table))
++            flat=[]
++            for row in table:
++                v={k:n for k,n in row.items() if not isinstance(n,dict)}
++                for ref in HISTORICAL:
++                    for k,n in row['vs_'+ref].items():v[ref+'_'+k]=json.dumps(n) if isinstance(n,list) else n
++                v.update({'worker_'+k:x for k,x in row['worker_step_shares'].items()});flat.append(v)
++            temp=output/'comparison.csv.tmp'
++            with temp.open('w',newline='') as f:
++                writer=csv.DictWriter(f,fieldnames=list(flat[0]));writer.writeheader();writer.writerows(flat)
++            temp.replace(output/'comparison.csv');return
++        verify_sources(root)
++        ck=step0_checkpoint(root,p,verify_weights=(a.action=='generate'))
++        if a.action=='generate':
++            if a.socket is None:ap.error('--socket is required for step-0 generation')
++            generate(output,p,prompts,ck,a.socket)
++        else:run_workers(root,output,p,tasks,prompts,ck,a.arms,a.concurrency)
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ b/exp1_7b/heldout_table.py
+@@ -0,0 +1,132 @@
++"""Frozen-panel joins and paired comparisons for the four P0.1 control policies."""
++import csv
++import gzip
++import hashlib
++import json
++from collections import Counter
++from pathlib import Path
++
++import numpy as np
++from scipy.stats import binomtest
++
++HISTORICAL=('pure','diversity')
++SINGLES={'single-devstral':0,'single-gemma':1,'single-qwen3':2}
++NEW=('step-0',*SINGLES)
++PROTOCOL_SHA='fdc8354aa9ab2d57ffa867946d854a50492acff8c969f0cafd78b484f3ce8909'
++
++
++def sha(path):
++    digest=hashlib.sha256()
++    with Path(path).open('rb') as f:
++        for block in iter(lambda:f.read(4*1024**2),b''):
++            digest.update(block)
++    return digest.hexdigest()
++
++
++def ids_hash(ids):
++    return hashlib.sha256(json.dumps(ids,separators=(',',':')).encode()).hexdigest()
++
++
++def panel(root):
++    root=Path(root)
++    if sha(root/'protocol.json')!=PROTOCOL_SHA:raise ValueError('changed reference protocol')
++    p=json.loads((root/'protocol.json').read_text())
++    result=[]
++    for filename,key in [('test.jsonl.gz','test_sha256'),('prompts.jsonl.gz','prompts_sha256')]:
++        if sha(root/filename)!=p[key]:raise ValueError(f'changed {filename}')
++        with gzip.open(root/filename,'rt') as f:result.append([json.loads(l) for l in f])
++    tasks,prompts=result
++    if (len(tasks)!=p['questions'] or len(prompts)!=len(tasks) or
++        len({t['id'] for t in tasks})!=len(tasks) or Counter(t['domain'] for t in tasks)!=p['counts']):
++        raise ValueError('invalid frozen panel')
++    for i,(t,r) in enumerate(zip(tasks,prompts)):
++        if (r['id']!=t['id'] or r['index']!=i or r['domain']!=t['domain'] or
++            r['worker_seed']!=70000+10*i or r['planner_seed']!=7+i or ids_hash(r['tokens'])!=r['prompt_sha256']):
++            raise ValueError(f'prompt mismatch at {i}')
++    return p,tasks,prompts
++
++
++def read_outcomes(root,arm,tasks,test_hash):
++    folder=Path(root)/arm/'outcomes'
++    expected={f'{i:03d}.json' for i in range(len(tasks))}
++    if {p.name for p in folder.glob('*.json')}!=expected:raise ValueError(f'incomplete outcomes for {arm}')
++    metrics=[]
++    for i,t in enumerate(tasks):
++        r=json.loads((folder/f'{i:03d}.json').read_text())
++        if (r['index']!=i or r['arm']!=arm or r['domain']!=t['domain'] or r['task_id']!=t['id']
++            or r['test_sha256']!=test_hash or type(r['valid']) is not bool or type(r['correct']) is not bool
++            or (r['correct'] and not r['valid'])):raise ValueError(f'{arm} mismatched at {i}')
++        route=[c['worker'] for c in r['calls']]
++        metrics.append(dict(correct=int(r['correct']),valid=int(r['valid']),calls=len(route),route=route,
++                            service_seconds=sum(c['seconds'] for c in r['calls'])))
++    return metrics
++
++
++def historical(root,tasks,protocol,paired_csv=None):
++    path=Path(paired_csv) if paired_csv else Path(root)/'paired-results.csv'
++    if not path.exists() and paired_csv is None:
++        return {a:read_outcomes(root,a,tasks,protocol['test_sha256']) for a in HISTORICAL}
++    with path.open(newline='') as f: rows=list(csv.DictReader(f))
++    if len(rows)!=len(tasks):raise ValueError('incomplete reference CSV')
++    by_id={r['task_id']:r for r in rows}
++    if len(by_id)!=len(rows) or set(by_id)!={t['id'] for t in tasks}:raise ValueError('reference IDs do not match')
++    result={a:[] for a in HISTORICAL}
++    for i,t in enumerate(tasks):
++        r=by_id[t['id']]
++        if int(r['index'])!=i or r['domain']!=t['domain']:raise ValueError('reference index or domain mismatch')
++        for a in HISTORICAL:
++            correct,valid,calls=(int(r[a+'_'+k]) for k in ('correct','valid','calls'))
++            route=[int(x) for x in r[a+'_route'].split('-') if x]
++            if not 0<=correct<=valid<=1 or len(route)!=calls or any(x not in range(3) for x in route):
++                raise ValueError('invalid historical metric')
++            result[a].append(dict(correct=correct,valid=valid,calls=calls,route=route,service_seconds=None))
++    for a in HISTORICAL:
++        if (Path(root)/a/'outcomes').is_dir():
++            raw=read_outcomes(root,a,tasks,protocol['test_sha256'])
++            for x,y in zip(result[a],raw):
++                if any(x[k]!=y[k] for k in ('valid','correct','route','calls')):raise ValueError('reference CSV disagrees with raw')
++            result[a]=raw
++    return result
++
++
++def paired_stats(by_domain, macro=False):
++    """One bootstrap draw resamples whole question pairs within each domain."""
++    rng=np.random.default_rng(7); draws=np.zeros(10000); point=0.
++    size=sum(len(ds) for ds in by_domain)
++    wins=losses=0
++    for ds in by_domain:
++        n=len(ds); weight=1/len(by_domain) if macro else n/size
++        c=Counter(ds);w,l=c[1],c[-1];wins+=w;losses+=l
++        sim=rng.multinomial(n,[l/n,c[0]/n,w/n],size=len(draws))
++        draws+=weight*(sim[:,2]-sim[:,0])/n;point+=weight*(w-l)/n
++    # McNemar is always a question-weighted test; do not label it a macro test.
++    p=float(binomtest(wins,wins+losses,.5).pvalue) if wins+losses else 1.
++    return dict(delta=point,ci95=np.quantile(draws,[.025,.975]).tolist(),
++                wins=wins,losses=losses,question_mcnemar_p=p)
++
++
++def make_table(tasks, arms):
++    observed={t['domain'] for t in tasks}
++    domains=[d for d in ('taco','musique','dapo','logiqa') if d in observed]
++    if set(domains)!=observed:raise ValueError('unexpected evaluation domain')
++    groups={d:[i for i,t in enumerate(tasks) if t['domain']==d] for d in domains}
++    result=[]
++    for arm,values in arms.items():
++        if len(values)!=len(tasks):raise ValueError('incomplete comparison arm')
++        for domain in ('overall','macro',*domains):
++            strata=list(groups.values()) if domain in ('overall','macro') else [groups[domain]]
++            indices=[i for ix in strata for i in ix];macro=domain=='macro'
++            def avg(key):
++                if any(values[i][key] is None for i in indices):return None
++                if macro:return float(np.mean([np.mean([values[i][key] for i in ix]) for ix in strata]))
++                return float(np.mean([values[i][key] for i in indices]))
++            row=dict(arm=arm,domain=domain,n=len(indices),correct=sum(values[i]['correct'] for i in indices),
++                     accuracy=avg('correct'),valid_rate=avg('valid'),calls_per_question=avg('calls'),
++                     worker_service_seconds_per_question=avg('service_seconds'))
++            counts=Counter(w for i in indices for w in values[i]['route'])
++            row['worker_step_shares']={str(w):counts[w]/sum(counts.values()) if counts else 0 for w in range(3)}
++            for ref in HISTORICAL:
++                ds=[[values[i]['correct']-arms[ref][i]['correct'] for i in ix] for ix in strata]
++                row['vs_'+ref]=paired_stats(ds,macro)
++            result.append(row)
++    return result
+--- /dev/null
++++ b/exp1_7b/heldout_step0.sh
+@@ -0,0 +1,42 @@
++#!/usr/bin/env bash
++# Generate exactly one step-0 plan per frozen question using a private vLLM socket.
++# Usage: bash heldout_step0.sh FROZEN_DIR NEW_OUTPUT_DIR
++set -euo pipefail
++umask 077
++[[ $# = 2 ]] || { echo 'expected frozen directory and separate output directory' >&2; exit 2; }
++frozen=$(realpath "$1")
++output=$(realpath -m "$2")
++case "$output/" in "$frozen/"*) echo 'output must be outside the frozen run' >&2; exit 2;; esac
++script_dir=$(cd "$(dirname "$0")" && pwd)
++planner_py=${VLLM_PYTHON:-/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/bin/python}
++eval_py=${EVAL_PYTHON:-/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/bin/python}
++device=${PLANNER_GPU:-0}
++frozen_tokenizer=$("$eval_py" -c 'import json,sys;print(json.load(open(sys.argv[1]))["checkpoints"]["pure"])' "$frozen/protocol.json")
++step0=$("$eval_py" -c 'import json,sys;print(json.load(open(sys.argv[1]))["model"])' "$frozen_tokenizer/../config.json")
++mkdir -p "$output"
++exec 9>"$output/.planner-service.lock"
++flock -n 9 || { echo 'another sampler owns this output' >&2; exit 1; }
++occupied=$(nvidia-smi -i "$device" --query-compute-apps=pid --format=csv,noheader)
++if [[ -n "$occupied" ]]; then echo "GPU $device has a compute process" >&2; exit 1; fi
++private=$(mktemp -d /tmp/graft-step0.XXXXXXXX)
++pid=
++cleanup() {
++    if [[ -n "$pid" ]]; then kill -TERM "$pid" 2>/dev/null || true; wait "$pid" || true; fi
++    rm -f "$private/s.sock"
++    rmdir "$private" || true
++}
++trap cleanup EXIT
++trap 'exit 130' INT
++trap 'exit 143' TERM
++export CUDA_VISIBLE_DEVICES="$device" HF_HUB_OFFLINE=1 NO_PROXY='*' no_proxy='*'
++"$planner_py" -m vllm.entrypoints.openai.api_server --uds "$private/s.sock" \
++    --model "$step0" --tokenizer "$frozen_tokenizer" --served-model-name step-0 --dtype bfloat16 \
++    --max-model-len 8192 --max-num-seqs 128 --max-num-batched-tokens 8192 --gpu-memory-utilization .33 \
++    --enable-chunked-prefill --enable-prefix-caching --generation-config vllm --seed 7 \
++    --default-chat-template-kwargs '{"enable_thinking":false}' --no-enable-log-requests >"$output/step0-vllm.log" 2>&1 &
++pid=$!
++until curl -fsS --max-time 3 --unix-socket "$private/s.sock" http://localhost/health > /dev/null 2>&1; do
++    kill -0 "$pid" || { tail -10 "$output/step0-vllm.log" >&2; exit 1; }
++    sleep 2
++done
++"$eval_py" "$script_dir/heldout_baselines.py" generate --frozen "$frozen" --output "$output" --socket "$private/s.sock"
+--- /dev/null
++++ b/exp1_7b/test_heldout_baselines.py
+@@ -0,0 +1,103 @@
++"""Run the real parser/worker dispatch/grader with fake transports on CPU."""
++import contextlib
++import json
++import os
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++import heldout_baselines as run
++from heldout_table import HISTORICAL,NEW,SINGLES,historical,ids_hash,make_table,panel,read_outcomes
++
++
++class Heldout(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.root=Path(os.environ['HELDOUT_FROZEN']).resolve()
++        cls.proto,cls.real_tasks,cls.real_prompts=panel(cls.root)
++        sys.path.insert(0,str(cls.root/'source'))
++        import rollout
++        cls.rollout=rollout
++
++    def test_frozen_pair_alignment(self):
++        ref=historical(self.root,self.real_tasks,self.proto)
++        self.assertEqual([sum(x['correct'] for x in ref[a]) for a in HISTORICAL],[169,169])
++        table=make_table(self.real_tasks,ref)
++        overall=next(r for r in table if r['domain']=='overall' and r['arm']=='pure')
++        original=json.loads((self.root/'summary.json').read_text())['overall']
++        self.assertEqual(overall['vs_diversity']['question_mcnemar_p'],original['mcnemar_two_sided_exact'])
++        for actual,expected in zip(overall['vs_diversity']['ci95'],original['paired_bootstrap_95']):
++            self.assertAlmostEqual(actual,expected,places=12)
++        self.assertEqual(len(self.real_tasks),385)
++        import csv
++        with (self.root/'paired-results.csv').open() as f:rows=list(csv.DictReader(f))
++        with tempfile.TemporaryDirectory() as td:
++            path=Path(td)/'ref.csv'
++            def write(rs):
++                with path.open('w',newline='') as f:
++                    w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rs)
++            write(rows[::-1]);self.assertEqual(historical(self.root,self.real_tasks,self.proto,path),ref)
++            write([rows[0],*rows[:-1]])
++            with self.assertRaises(ValueError):historical(self.root,self.real_tasks,self.proto,path)
++
++    def test_real_dispatch_all_domains_and_arms(self):
++        tasks=[dict(id='l',domain='logiqa',question='choose A',answer='A'),
++               dict(id='m',domain='musique',question='where?',answer='Rome',aliases=[]),
++               dict(id='d',domain='dapo',question='sum?',answer='4'),
++               dict(id='t',domain='taco',question='double stdin',tests=[['1','2'],['3','6']])]
++        replies=dict(logiqa='<answer>A</answer>',musique='<answer>Rome</answer>',
++                     dapo='<answer>4</answer>',taco='print(int(input())*2)')
++        system={v:k for k,v in self.rollout.SYSTEM.items()}
++        class Reply:
++            def __init__(self,data):self.data=data
++            def raise_for_status(self):return self
++            def json(self):return self.data
++        class WorkerHTTP:
++            def __init__(obj,base_url,**kw):obj.role=int(base_url.rsplit(':',1)[1])-18101
++            def get(obj,_):return Reply({'data':[{'id':self.proto['workers'][str(obj.role)],'max_model_len':32768}]})
++            def post(obj,path,**kw):
++                self.assertEqual(path,'/tokenize');return Reply({'count':30})
++            def close(obj):pass
++        sent=[]
++        def dispatch(_w,role,payload,*args,**kw):
++            domain=system[payload['messages'][0]['content']]
++            sent.append((role,domain,payload['seed']))
++            self.assertEqual(payload['temperature'],.2)
++            if role==2:self.assertIs(payload['chat_template_kwargs']['enable_thinking'],False)
++            return replies[domain],'stop',{'prompt_tokens':30,'completion_tokens':10},None,'mock'
++        received=[]
++        class Sampler:
++            def post(obj,url,json):
++                received.append(json)
++                return Reply(dict(model='step-0',choices=[dict(token_ids=[12],finish_reason='stop')],
++                                  usage=dict(completion_tokens=1,prompt_tokens=1)))
++        from types import SimpleNamespace
++        tok=SimpleNamespace(decode=lambda ids,skip_special_tokens:run.direct_plan(1))
++        with tempfile.TemporaryDirectory() as td,contextlib.ExitStack() as stack:
++            output=Path(td);ck=output/'initial';prompts=[]
++            for i,t in enumerate(tasks):
++                pr=dict(index=i,id=t['id'],tokens=[i],prompt_sha256=ids_hash([i]),planner_seed=7+i,worker_seed=70000+10*i)
++                prompts.append(pr)
++                obj=run.generate_one(Sampler(),tok,ck,self.proto,pr)
++                run.atomic(output/'step-0/plans'/f'{i:03d}.json',obj)
++            self.assertEqual([r['seed'] for r in received],list(range(7,11)))
++            self.assertTrue(all(r['n']==1 and r['max_tokens']==1024 and r['temperature']==1. for r in received))
++            stack.enter_context(patch.object(self.rollout.httpx,'Client',WorkerHTTP))
++            for fn in ('_request_raw_stream','_request_raw_buffered'):
++                stack.enter_context(patch.object(self.rollout.Workers,fn,dispatch))
++            run.run_workers(self.root,output,self.proto,tasks,prompts,ck,list(NEW),4)
++            run.run_workers(self.root,output,self.proto,tasks,prompts,ck,list(NEW),4)
++            self.assertEqual(len(sent),16)
++            arms={a:read_outcomes(output,a,tasks,self.proto['test_sha256']) for a in NEW}
++            for a in NEW:self.assertTrue(all(r['correct']==r['valid']==r['calls']==1 for r in arms[a]))
++            table=make_table(tasks,dict(arms,pure=arms['step-0'],diversity=arms['single-gemma']))
++            self.assertEqual(len(table),6*6)
++            for row in table:
++                self.assertEqual(row['vs_pure']['ci95'],[0.,0.]);self.assertEqual(row['vs_diversity']['question_mcnemar_p'],1.)
++            path=output/'single-gemma/outcomes/000.json';r=json.loads(path.read_text());r['task_id']='wrong';run.atomic(path,r)
++            with self.assertRaises(ValueError):read_outcomes(output,'single-gemma',tasks,self.proto['test_sha256'])
++
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/graft_logiqa/strong_controls.py
+@@ -0,0 +1,100 @@
++"""Read or execute the two GLM-only controls for the frozen LogiQA blind panel."""
++import argparse
++import fcntl
++import hashlib
++from pathlib import Path
++
++from runtime import (CacheMiss, MODEL, RESPONSE_PROTOCOL, Workers, correct, json,
++                     parallel, parse_workflow, rows, save)
++from fugu_ultra_repro.workflow import Step
++
++
++def control_plan(name, steps):
++    if name=='single-glm':
++        return [Step('Answer the original question directly.',3,())],[3],'single-glm-direct'
++    if name!='all-glm':raise ValueError('unknown control')
++    assignment=[3]*len(steps)
++    return steps,assignment,'rewrite-'+''.join(map(str,assignment))
++
++
++def run(source, output, protocol='legacy-v1', *, execute=False):
++    source=Path(source).resolve();output=Path(output).resolve()
++    if source==output or source in output.parents:
++        raise ValueError('choose an appendix output directory outside the historical run')
++    if not execute:return _controls(source,output,protocol,False)
++    output.mkdir(parents=True,exist_ok=True)
++    with (output/'.controls.lock').open('a') as lock:
++        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        return _controls(source,output,protocol,True)
++
++
++def _controls(source,output,protocol,execute):
++    tasks=rows(source/'blind.jsonl')
++    paired=json.loads((source/'evaluation/blind-paired.json').read_text())
++    ids=[t['id'] for t in tasks]
++    if len(set(ids))!=600 or len(ids)!=600 or ids!=paired['ids']:
++        raise ValueError('expected the complete aligned 600-question blind panel')
++    archive=source/'evaluation/blind-comparison-2048.json'
++    frozen=Path(__file__).parent/'results/blind-comparison-2048.json'
++    same_legacy=archive.is_file() and archive.read_bytes()==frozen.read_bytes()
++    if same_legacy!=(protocol=='legacy-v1'):
++        raise ValueError('the chosen request protocol does not match the archived comparison')
++    if same_legacy:
++        reference=json.loads(archive.read_text())
++        if (reference['ids']!=ids or reference['base']!=paired['correct']['base'] or
++            reference['graft']!=paired['correct']['graft-2048']):
++            raise ValueError('reference predictions do not match the historical Graft comparison')
++    plans=[]; manifest=hashlib.sha256()
++    for t in tasks:
++        data=(source/'plans/base/blind'/(t['id']+'.json')).read_bytes()
++        manifest.update(hashlib.sha256(data).digest())
++        plan=json.loads(data)
++        plans.append(parse_workflow(plan['text'],range(3)) if plan['valid'] else [])
++    config=dict(protocol=protocol,model=MODEL,reasoning_effort='low',temperature=.2,
++                source=str(source),plans_sha256=manifest.hexdigest(),
++                blind_sha256=hashlib.sha256((source/'blind.jsonl').read_bytes()).hexdigest())
++    marker=output/'controls-protocol.json'
++    if marker.exists() and json.loads(marker.read_text())!=config:
++        raise ValueError('incompatible control cache')
++    if execute:save(marker,config)
++    w=Workers('eval-blind',output=output,roles=(3,),read_roots=(source/'eval-blind',),
++              protocol=protocol,cache_only=not execute)
++    result={}
++    for name in ('single-glm','all-glm'):
++        before_hits,before_success,before_starts=w.cache_hits,w.successful_calls,w.count
++        def one(item):
++            t,base_steps=item
++            steps,a,key=control_plan(name,base_steps)
++            if not steps:return dict(id=t['id'],valid=False,correct=0,steps=0)
++            try:
++                answers=w.branch(t,steps,a,key)
++            except CacheMiss as exc:
++                return dict(id=t['id'],valid=True,correct=None,steps=len(a),first_missing_step=exc.step)
++            return dict(id=t['id'],valid=True,correct=correct(t,answers),steps=len(a))
++        data=parallel(one,zip(tasks,plans))
++        missing=sum(r['correct'] is None for r in data)
++        nominal=sum(r['steps'] for r in data)
++        score=None if missing else sum(r['correct'] for r in data)
++        hits=w.cache_hits-before_hits; generated=w.successful_calls-before_success
++        result[name]=dict(n=len(data),valid=sum(r['valid'] for r in data),correct=score,
++            accuracy=score/len(data) if score is not None else None,cache_hits=hits,
++            generated_calls=generated,attempted_calls=w.count-before_starts,
++            missing_questions=missing,nominal_glm_calls=nominal,
++            missing_calls_upper_bound=nominal-hits-generated,rows=data)
++        if execute and missing:raise RuntimeError('unfinished blind outcomes')
++    info=dict(config=config,arms=result)
++    if execute:
++        from evaluate import paired as comparison
++        info['paired_vs_controls']={k:{name:comparison(paired['correct'][k],[x['correct'] for x in arm['rows']])
++                                    for name,arm in result.items()} for k in ('graft-1024','graft-2048')}
++        save(output/'strong-controls.json',info)
++    return info
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('source',type=Path);p.add_argument('output',type=Path)
++    p.add_argument('--protocol',choices=('legacy-v1',RESPONSE_PROTOCOL),default='legacy-v1')
++    p.add_argument('--execute',action='store_true',help='send missing worker requests')
++    a=p.parse_args(); result=run(a.source,a.output,a.protocol,execute=a.execute)
++    print(json.dumps({name:{k:v for k,v in arm.items() if k!='rows'} for name,arm in result['arms'].items()},indent=2))
+--- a/graft_logiqa/runtime.py
++++ b/graft_logiqa/runtime.py
+@@ -10,7 +10,13 @@
+ 
+ sys.path.insert(0,str(CODE/'src'))
+ import fugu_ultra_repro
+-fugu_ultra_repro.__path__.append(str(GRAFT/'src/fugu_ultra_repro'))
++fugu_ultra_repro.__path__=list(dict.fromkeys([str(CODE/'src/fugu_ultra_repro'),
++    *fugu_ultra_repro.__path__,str(GRAFT/'src/fugu_ultra_repro')]))
++from fugu_ultra_repro import graft as graft_package
++review_core = Path(__file__).resolve().parents[1]/'src/fugu_ultra_repro/graft'
++if review_core.is_dir():
++    graft_package.__path__=list(dict.fromkeys([str(review_core),*graft_package.__path__,
++                                               str(GRAFT/'src/fugu_ultra_repro/graft')]))
+ from fugu_ultra_repro.conductor import parse_workflow, worker_messages
+ from fugu_ultra_repro.workflow import InvalidWorkflow
+ from fugu_ultra_repro.gateway_workers import WORKERS, options
+@@ -41,24 +47,39 @@
+ class Exhausted(Exception):
+     pass
+ 
++class CacheMiss(Exception):
++    """First missing step in an otherwise reproducible cache replay."""
++    def __init__(self, step):
++        super().__init__(step)
++        self.step=step
++
+ class Workers:
+-    def __init__(self,arm):
+-        from openai import OpenAI
++    def __init__(self,arm,*,output=None,roles=None,read_roots=(),protocol=RESPONSE_PROTOCOL,cache_only=False):
++        if protocol not in ('legacy-v1',RESPONSE_PROTOCOL):raise ValueError('unknown response protocol')
+         self.arm=arm
+-        self.path=OUT/arm
+-        self.path.mkdir(parents=True,exist_ok=True)
++        self.path=(Path(output) if output is not None else OUT)/arm
++        self.protocol=protocol;self.cache_only=cache_only
++        self.read_roots=tuple(Path(p) for p in read_roots)
++        if not cache_only:self.path.mkdir(parents=True,exist_ok=True)
+         self.log=self.path/'requests.jsonl'
+         self.count=sum(1 for row in rows(self.log) if row['event']=='start') if self.log.exists() else 0
+         self.limit=8192 if arm in ('graft','grpo') else float('inf')
+         self.lock=threading.Lock()
++        self.cache_hits=0;self.successful_calls=0
+         local_caps=(32,64,32)
+         api_cap=int(os.environ.get('GRAFT_API_CONCURRENCY','8'))
+         self.gates=[threading.Semaphore(local_caps[i] if i<3 else api_cap) for i in range(4)]
+-        spec=json.loads((CODE/'configs/experiment-additional-worker.json').read_text())
+         self.models={**WORKERS,3:MODEL}
+-        local_key=(HOME/'services/h-vllm-0930/api_key').read_text().strip()
+-        self.clients=[OpenAI(base_url=(spec['base_url'] if i==3 else f'http://127.0.0.1:{18101+i}/v1'),api_key=(Path(spec['api_key_file']).read_text().strip() if i==3 else local_key),timeout=300,max_retries=0) for i in range(4)]
+-        for i,client in enumerate(self.clients):
++        if cache_only:return
++        from openai import OpenAI
++        selected=tuple(self.models) if roles is None else tuple(roles)
++        spec=json.loads((CODE/'configs/experiment-additional-worker.json').read_text()) if 3 in selected else {}
++        self.clients={}
++        for i in selected:
++            key=Path(spec['api_key_file']) if i==3 else HOME/'services/h-vllm-0930/api_key'
++            client=OpenAI(base_url=spec['base_url'] if i==3 else f'http://127.0.0.1:{18101+i}/v1',
++                          api_key=key.read_text().strip(),timeout=300,max_retries=0)
++            self.clients[i]=client
+             if self.models[i] not in {m.id for m in client.models.list().data}:
+                 raise RuntimeError('Missing worker '+self.models[i])
+     def log_row(self,r):
+@@ -70,7 +91,7 @@
+             params=dict(model=model,messages=msgs,temperature=.2,max_tokens=4096,**options(model))
+             if role==3:
+                 params['reasoning_effort']='low'
+-            else:
++            elif self.protocol==RESPONSE_PROTOCOL:
+                 params['stop']=LOCAL_STOPS
+             contract=[RESPONSE_PROTOCOL,task['id'],k,params]
+             signature=hashlib.sha256(json.dumps(contract,sort_keys=True).encode()).hexdigest()
+@@ -87,16 +108,32 @@
+                         continue
+                     ctx=[dict(step=j,subtask=steps[j].subtask,answer=cache[j]['answer']) for j in s.access]
+                     _,signature=request(assignment[k],task['question'],s.subtask,ctx,k)
+-                    if cache[k].get('request_signature')!=signature or cache[k].get('response_protocol')!=RESPONSE_PROTOCOL:
++                    if self.protocol==RESPONSE_PROTOCOL and (cache[k].get('request_signature')!=signature or cache[k].get('response_protocol')!=RESPONSE_PROTOCOL):
+                         rerun.add(k)
+ 
+         def call(role,q,s,ctx,k):
+-            from openai import APIConnectionError, APIStatusError
+             params,signature=request(role,q,s,ctx,k)
+             model=params['model']
+-            digest=hashlib.sha256(json.dumps([key,signature]).encode()).hexdigest()
+-            file=self.path/'responses'/RESPONSE_PROTOCOL/digest[:2]/(digest+'.json')
+-            if file.exists():return json.loads(file.read_text())
++            if self.protocol=='legacy-v1':
++                digest=hashlib.sha256(json.dumps([task['id'],key,k,params],sort_keys=True).encode()).hexdigest()
++                prefix=Path('responses')
++            else:
++                digest=hashlib.sha256(json.dumps([key,signature]).encode()).hexdigest()
++                prefix=Path('responses')/self.protocol
++            relative=prefix/digest[:2]/(digest+'.json')
++            file=self.path/relative
++            for directory in (self.path,*self.read_roots):
++                cached=directory/relative
++                if cached.is_file():
++                    row=json.loads(cached.read_text())
++                    if ('answer' not in row or not isinstance(row['answer'],str) or not row.get('finish_reason')
++                        or (self.protocol==RESPONSE_PROTOCOL and
++                            (row.get('request_signature')!=signature or row.get('response_protocol')!=self.protocol))):
++                        raise ValueError(f'incompatible cached response at {cached}')
++                    with self.lock:self.cache_hits+=1
++                    return row
++            if self.cache_only:raise CacheMiss(k)
++            from openai import APIConnectionError, APIStatusError
+             with self.gates[role]:
+                 for attempt in range(2):
+                     with self.lock:
+@@ -112,10 +149,12 @@
+                             raise RuntimeError('Incomplete worker response')
+                         content=msg.message.content or ''
+                         result=dict(answer=content, finish_reason='loop_guard' if guard_hit else msg.finish_reason,
+-                                    completion_tokens=usage.completion_tokens, response_protocol=RESPONSE_PROTOCOL,
++                                    completion_tokens=usage.completion_tokens, response_protocol=self.protocol,
+                                     request_signature=signature)
+                         save(file,result)
+-                        with self.lock:self.log_row(dict(event='finish',n=number,time=time.time(),usage=usage.model_dump()))
++                        with self.lock:
++                            self.successful_calls+=1
++                            self.log_row(dict(event='finish',n=number,time=time.time(),usage=usage.model_dump()))
+                         return result
+                     except Exception as exc:
+                         with self.lock:self.log_row(dict(event='error',n=number,time=time.time(),kind=type(exc).__name__))
+--- /dev/null
++++ b/graft_logiqa/certification_replay.py
+@@ -0,0 +1,55 @@
++"""CPU-only diagnostics. Historical blind data are not a fresh deployment certificate."""
++import argparse
++import json
++import sys
++from collections import Counter
++from pathlib import Path
++
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
++from fugu_ultra_repro.graft.certify import (
++    betting_sequential_certify, empirical_bernstein_hoeffding, exact_mcnemar_certify,
++)
++
++
++def replay(source, seed=7, permutations=100, delta=.05):
++    raw = json.loads(Path(source).read_text())
++    ids, base, graft = raw['ids'], raw['base'], raw['graft']
++    routes = raw['assignments']['graft-2048']
++    if len(set(ids)) != len(ids) or not len(ids) == len(base) == len(graft) == len(routes):
++        raise ValueError('unaligned blind records')
++    if any(x not in (0, 1) for x in base+graft):
++        raise ValueError('expected binary task correctness')
++    if any(x != y for x, y, a in zip(base, graft, routes) if 3 not in a):
++        raise ValueError('unchanged assignments must use the coupled baseline')
++    diffs = np.array([y-x for x, y, a in zip(base, graft, routes) if 3 in a])
++    def once(ds):
++        old = empirical_bernstein_hoeffding(ds, delta)
++        old.update(passed=old['deploy']=='graft', stop_n=len(ds))
++        return dict(legacy=old, exact=exact_mcnemar_certify(ds, delta),
++                    betting=betting_sequential_certify(ds, delta))
++    original = once(diffs)
++    rng = np.random.default_rng(seed)
++    runs = [once(rng.permutation(diffs)) for _ in range(permutations)]
++    aggregate = {}
++    for method in original:
++        decisions = [r[method] for r in runs]
++        used = [d['stop_n'] or len(diffs) for d in decisions]
++        aggregate[method] = dict(passed=sum(x['passed'] for x in decisions),
++            replicates=permutations, mean_used=float(np.mean(used)),
++            median_used=float(np.median(used)), min_used=min(used), max_used=max(used),
++            savings=1-float(np.mean(used))/len(diffs))
++    return dict(seed=seed, delta=delta, tasks=len(ids), swapped=len(diffs),
++                differences=dict(Counter(map(int,diffs))), original=original,
++                permutations=aggregate, permutation_stop_n=[r['betting']['stop_n'] for r in runs])
++
++
++if __name__ == '__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('source',type=Path)
++    p.add_argument('--output',type=Path)
++    args=p.parse_args()
++    output=json.dumps(replay(args.source),indent=2,allow_nan=False)+'\n'
++    if args.output: args.output.write_text(output)
++    else: print(output)
+--- /dev/null
++++ b/graft_logiqa/test_certification.py
+@@ -0,0 +1,80 @@
++"""CPU tests of fixed-horizon and anytime-valid certification, including size calibration."""
++import json
++import math
++import os
++import sys
++import unittest
++from functools import lru_cache
++from pathlib import Path
++
++import numpy as np
++from scipy.stats import binomtest
++
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
++from fugu_ultra_repro.graft.certify import (
++    BettingLowerCS, betting_sequential_certify, bounds, exact_mcnemar_certify, round_delta)
++
++
++class Certification(unittest.TestCase):
++    def test_edges(self):
++        for ds in ([],[0],[1],[-1],[0]*600,[-1]*600):
++            self.assertFalse(exact_mcnemar_certify(ds)['passed'])
++            self.assertFalse(betting_sequential_certify(ds)['passed'])
++        for f in (exact_mcnemar_certify,betting_sequential_certify):
++            self.assertTrue(f([1]*100)['passed'])
++            for invalid in ([float('nan')],[1.01],[-2]):
++                with self.assertRaises(ValueError):f(invalid)
++            with self.assertRaises(ValueError):f([],0)
++        with self.assertRaises(ValueError):exact_mcnemar_certify([.125])
++        self.assertTrue(betting_sequential_certify([.3]*300)['passed'])
++        self.assertFalse(betting_sequential_certify([-.01,.01]*80)['passed'])
++        self.assertIsNone(bounds([0])['lb'])
++        self.assertAlmostEqual(exact_mcnemar_certify([1]*5+[0]*10)['p'],1/32)
++
++    def test_stopping_consumes_only_observed_prefix(self):
++        ds=[.4]*150+[-1]*400
++        full=betting_sequential_certify(ds)
++        early=betting_sequential_certify(iter(ds),stop_early=True)
++        self.assertEqual(early['n_s'],full['stop_n'])
++        self.assertGreater(early['final_lb'],0)
++        self.assertLess(full['final_lb'],0)
++        stream=BettingLowerCS()
++        prefix=[]
++        for d in ds[:30]:
++            stream.update(d);prefix.append(stream.result()['final_lb'])
++        self.assertAlmostEqual(stream.result()['min_lb'],min(prefix),places=8)
++
++    def test_round_budget(self):
++        self.assertLess(sum(round_delta(.05,t) for t in range(1,1001)),.05)
++        self.assertAlmostEqual(sum(round_delta(.05,t,20) for t in range(1,21)),.05)
++        for t,total in [(0,None),(3,2),(1.2,3),(1,0)]:
++            with self.assertRaises(ValueError):round_delta(.05,t,total)
++
++    def test_type_i(self):
++        seed=20261129; reps=2000; n=300; delta=.05
++        rng=np.random.default_rng(seed); result={}
++        @lru_cache(None)
++        def fixed(w,l):
++            return exact_mcnemar_certify([1]*w+[-1]*l,delta)['passed']
++        for name in ('binary-null','binary-negative','continuous-null','continuous-negative'):
++            binary=name.startswith('binary');negative=name.endswith('negative')
++            datasets=(rng.choice([-1.,0.,1.],size=(reps,n),p=[.2,.61,.19] if negative else [.2,.6,.2])
++                      if binary else rng.uniform(-1,.96 if negative else 1,size=(reps,n)))
++            count={'betting':0}
++            if binary:count['exact']=0
++            for ds in datasets:
++                state=BettingLowerCS(delta)
++                count['betting']+=int(any(state.update(float(d)) for d in ds))
++                if binary:count['exact']+=int(fixed(int((ds==1).sum()),int((ds==-1).sum())))
++            result[name]={}
++            for method, false_accept in count.items():
++                rate=false_accept/reps
++                self.assertLessEqual(rate,delta,(name,method,rate))
++                upper=binomtest(false_accept,reps,alternative='less').proportion_ci(.95).high
++                result[name][method]=dict(false_accept=false_accept,rate=rate,mc_upper95=float(upper))
++        path=os.environ.get('GRAFT_CALIBRATION_JSON')
++        if path:Path(path).write_text(json.dumps(dict(seed=seed,repetitions=reps,horizon=n,delta=delta,
++            distributions=result),indent=2)+'\n')
++
++
++if __name__=='__main__':unittest.main()
+--- a/graft_logiqa/adapt.py
++++ b/graft_logiqa/adapt.py
+@@ -1,16 +1,17 @@
+ import copy
++import argparse
+ import numpy as np
+ import torch
+ from runtime import *
+-from fugu_ultra_repro.graft.features import HashedFeatures, Standardizer
++from fugu_ultra_repro.graft.features import HashedFeatures, Standardizer, FrozenEncoder, FrozenPCAFeatures, restore_features
+ from fugu_ultra_repro.graft.fork import eligible
+ from fugu_ultra_repro.graft.head import BayesianHead
+ from fugu_ultra_repro.graft.residual import Residual
+-from fugu_ultra_repro.graft.rl import update
++from fugu_ultra_repro.graft.rl import task_loss, apply_batch
+ 
+ features=HashedFeatures(range(3))
+ 
+-def read_plan(task,folder,wait=False):
++def read_plan(task,folder,wait=False,encoder=None):
+     file=folder/(task['id']+'.json')
+     deadline=time.monotonic()+3600
+     while wait and not file.exists() and time.monotonic()<deadline:time.sleep(2)
+@@ -18,12 +19,15 @@
+     if not p['valid']:return None
+     ids=range(4) if 'grpo-' in str(folder) else range(3)
+     steps=parse_workflow(p['text'],ids)
+-    x=np.stack([features(task['question'],steps,k,pr) for k,pr in enumerate(p['probs'])])
++    if len(p['probs'])!=len(steps):raise ValueError('step probabilities do not match workflow')
++    extract=encoder if encoder is not None else features
++    x=np.stack([extract(task['question'],steps,k,pr) for k,pr in enumerate(p['probs'])])
+     return steps,[s.worker for s in steps],x
+ 
+-def fit(labels):
++def fit(labels,encoder=None):
+     x=np.stack([r['x'] for r in labels])
+     scaler=Standardizer().fit(x)
++    scaler.features=encoder if encoder is not None else features
+     aa=[r['aa'] for r in labels if r['aa'] is not None]
+     noise=max(.001,float(np.var(aa,ddof=1)) if len(aa)>1 else .001)
+     head=BayesianHead(x.shape[1],noise).fit(scaler.transform(x),[r['gain'] for r in labels])
+@@ -31,22 +35,24 @@
+ 
+ def dump(path,scaler,head,model):
+     tmp=path.with_suffix('.tmp')
+-    torch.save(dict(mean=scaler.mean,scale=scaler.scale,head=head,model=model.state_dict()),tmp)
++    torch.save(dict(mean=scaler.mean,scale=scaler.scale,head=head,model=model.state_dict(),
++                    features=scaler.features.state()),tmp)
+     tmp.replace(path)
+ 
+-def load(path):
++def load(path,encoder=None):
+     d=torch.load(path,map_location='cpu',weights_only=False)
+     sc=Standardizer();sc.mean=d['mean'];sc.scale=d['scale']
++    sc.features=restore_features(d.get('features',features.state()),encoder=encoder)
+     m=Residual(len(sc.mean),(3,),.5,.1,{3:d['head']});m.load_state_dict(d['model'])
+     return sc,d['head'],m
+ 
+-def collect(workers,tasks,ceiling,previous):
++def collect(workers,tasks,ceiling,previous,encoder=None):
+     root=workers.path
+     folder=OUT/'plans/base/train'
+     sc,head=(previous[:2] if previous else (None,None))
+     def sample(job):
+         i,t=job
+-        plan=read_plan(t,folder,wait=True)
++        plan=read_plan(t,folder,wait=True,encoder=encoder)
+         if plan is None:return
+         steps,old,x=plan
+         paths=[root/'labels'/(t['id']+f'-{k}.json') for k in range(len(old))]
+@@ -76,44 +82,101 @@
+     labels=[json.loads(p.read_text()) for p in sorted((root/'labels').glob('*.json'))]
+     if workers.count<ceiling:raise RuntimeError('Insufficient eligible training positions')
+     save(root/f'collect-{ceiling}.json',dict(calls=workers.count,labels=len(labels),positive=sum(r['gain']>0 for r in labels),negative=sum(r['gain']<0 for r in labels)))
+-    state=fit(labels);dump(root/f'model-{ceiling}.pt',*state)
++    state=fit(labels,encoder);dump(root/f'model-{ceiling}.pt',*state)
+     return state
+ 
+-def main():
++def training_encoder(tasks, root, kind, path, dims, batch_size):
++    config_path=root/'training-config.json'
++    spec=dict(features=kind,encoder_path=str(Path(path).resolve()) if path else None,
++              dimensions=dims,batch_size=batch_size,advantage='paired_leave_one_out',
++              training_tasks_sha256=hashlib.sha256(json.dumps(tasks,sort_keys=True).encode()).hexdigest())
++    if config_path.exists() and json.loads(config_path.read_text())!=spec:
++        raise ValueError('incompatible training resume; use a separate run directory')
++    if not config_path.exists() and (any(root.glob('model-*.pt')) or (root/'labels').exists() or (root/'rl-state.pt').exists()):
++        raise ValueError('historical training state lacks this optimizer/feature protocol; use a fresh run directory')
++    save(config_path,spec)
++    if kind=='hashed':return HashedFeatures(range(3),dims)
++    if not path:raise ValueError('frozen PCA requires --encoder-path')
++    model=FrozenEncoder(path)
++    pca_file=root/'pca-train.pt'
++    if pca_file.exists():return restore_features(torch.load(pca_file,map_location='cpu',weights_only=False),encoder=model)
++    texts=[]
++    for t in tasks:
++        source=OUT/'plans/base/train'/(t['id']+'.json')
++        until=time.monotonic()+3600
++        while not source.is_file() and time.monotonic()<until:time.sleep(2)
++        p=json.loads(source.read_text())
++        texts.append(t['question'])
++        if p['valid']:texts.extend(s.subtask for s in parse_workflow(p['text'],range(3)))
++    extractor=FrozenPCAFeatures(model,range(3),dims).fit_train(texts,split='train')
++    tmp=pca_file.with_suffix('.tmp');torch.save(extractor.state(),tmp);tmp.replace(pca_file)
++    return extractor
++
++def main(feature_kind='hashed', encoder_path=None, dims=64, batch_size=8):
++    if batch_size<1 or dims<1:raise ValueError('positive batch size and feature dimensions required')
+     torch.set_num_threads(1);torch.manual_seed(7)
+     tasks=rows(OUT/'train.jsonl'); workers=Workers('graft');root=workers.path
++    encoder=training_encoder(tasks,root,feature_kind,encoder_path,dims,batch_size)
+     state=None
+     for level in LEVELS[:2]:
+         file=root/f'model-{level}.pt'
+-        state=load(file) if file.exists() else collect(workers,tasks,level,state)
++        state=load(file,getattr(encoder,'encoder',None)) if file.exists() else collect(workers,tasks,level,state,encoder)
+     scaler,head,model=state
+     reference=copy.deepcopy(model).requires_grad_(False)
+     optimizer=torch.optim.Adam(model.parameters(),lr=.001)
+     ids={p.name.rsplit('-',1)[0] for p in (root/'labels').glob('*.json')}
+     pool=[t for t in tasks if t['id'] in ids]
+-    rng=np.random.default_rng(7); resume=root/'rl-state.pt';iteration=0
++    rng=np.random.default_rng(7); resume=root/'rl-state.pt';iteration=0;pending_explore=None
+     if resume.exists():
+         d=torch.load(resume,map_location='cpu',weights_only=False)
+         model.load_state_dict(d['model']);optimizer.load_state_dict(d['optimizer'])
+         rng.bit_generator.state=d['rng'];torch.set_rng_state(d['torch']);iteration=d['iteration']
++        pending_explore=d.get('pending_explore')
++    def save_optimizer():
++        temp=resume.with_suffix('.tmp')
++        torch.save(dict(model=model.state_dict(),optimizer=optimizer.state_dict(),rng=rng.bit_generator.state,
++                        torch=torch.get_rng_state(),iteration=iteration,pending_explore=pending_explore),temp)
++        temp.replace(resume)
+     for level in LEVELS[2:]:
+         if (root/f'model-{level}.pt').exists():continue
+         workers.limit=level
+         while workers.count<level:
+-            t=pool[rng.integers(len(pool))]
+-            steps,old,x=read_plan(t,OUT/'plans/base/train')
+-            iteration+=1
+-            try:
+-                base=workers.branch(t,steps,old,'stay')
+-                branch_no=iter(range(4))
+-                def evaluate(a):
+-                    slot=next(branch_no)
+-                    return workers.branch(t,steps,a,f'rl-{iteration}-{slot}-'+''.join(map(str,a)),base)
+-                metrics=update(model,reference,optimizer,scaler.transform(x),old,correct(t,base),evaluate,4,.01,model.posterior_offset({3:head},rng) if workers.count<4096 else None,concurrency=4,score=lambda c:correct(t,c))
+-            except Exhausted:break
+-            with (root/'rl.jsonl').open('a') as f:f.write(json.dumps(dict(iteration=iteration,calls=workers.count,**metrics))+'\n')
+-            tmp=resume.with_suffix('.tmp')
+-            torch.save(dict(model=model.state_dict(),optimizer=optimizer.state_dict(),rng=rng.bit_generator.state,torch=torch.get_rng_state(),iteration=iteration),tmp);tmp.replace(resume)
++            if pending_explore is None:
++                pending_explore=workers.count<4096
++                save_optimizer()
++            before=(iteration,copy.deepcopy(rng.bit_generator.state),torch.get_rng_state())
++            losses=[]; completed=[]
++            for _ in range(batch_size):
++                t=pool[rng.integers(len(pool))]
++                steps,old,x=read_plan(t,OUT/'plans/base/train',encoder=encoder)
++                iteration+=1
++                try:
++                    base=workers.branch(t,steps,old,'stay')
++                    def evaluate(slot,a):
++                        return workers.branch(t,steps,a,f'rl-{iteration}-{slot}-'+''.join(map(str,a)),base)
++                    loss,metrics=task_loss(model,reference,scaler.transform(x),old,correct(t,base),evaluate,
++                        4,.01,model.posterior_offset({3:head},rng) if pending_explore else None,
++                        concurrency=4,score=lambda c:correct(t,c),indexed=True)
++                except Exhausted:break
++                losses.append(loss);completed.append(dict(iteration=iteration,task=t['id'],**metrics))
++            if len(losses)<batch_size:
++                # A call ceiling can cut through a task. Restore the sampling
++                # state and carry the whole on-policy minibatch across the
++                # budget boundary. Completed requests replay from stable keys.
++                iteration,rng.bit_generator.state,torch_before=before
++                torch.set_rng_state(torch_before)
++                break
++            apply_batch(optimizer,losses)
++            pending_explore=None
++            save_optimizer()
++            with (root/'rl.jsonl').open('a') as f:
++                f.write(json.dumps(dict(iteration=iteration,calls=workers.count,batch_tasks=len(losses),tasks=completed))+'\n')
+         dump(root/f'model-{level}.pt',scaler,head,model)
+     save(root/'completed.json',dict(calls=workers.count,iterations=iteration))
+-if __name__=='__main__':main()
++if __name__=='__main__':
++    p=argparse.ArgumentParser()
++    p.add_argument('--features',choices=('hashed','frozen-pca'),default='hashed')
++    p.add_argument('--encoder-path',type=Path)
++    p.add_argument('--dims',type=int,default=64)
++    p.add_argument('--batch-size',type=int,default=8)
++    a=p.parse_args();main(a.features,a.encoder_path,a.dims,a.batch_size)
+--- a/graft_logiqa/evaluate.py
++++ b/graft_logiqa/evaluate.py
+@@ -1,13 +1,15 @@
+ import argparse
++import math
+ import random
+ import numpy as np
+ import torch
+ from scipy.stats import binomtest
+ from adapt import read_plan, load
+ from runtime import *
+-from fugu_ultra_repro.graft.certify import bounds
++from fugu_ultra_repro.graft.certify import bounds, betting_sequential_certify, exact_mcnemar_certify
+ 
+ def paired(a,b):
++    if len(a)!=len(b) or not len(a):raise ValueError('paired vectors must align')
+     wins=sum(int(x>y) for x,y in zip(a,b));losses=sum(int(x<y) for x,y in zip(a,b))
+     return dict(n=len(a),wins=wins,losses=losses,accuracy=sum(a)/len(a),gain=(wins-losses)/len(a),p=binomtest(wins,wins+losses,.5,alternative='greater').pvalue if wins+losses else 1.)
+ 
+@@ -18,12 +20,50 @@
+         prev=max(prev,min(1.,(len(keys)-i)*stats[k]['p']))
+         stats[k]['p_holm']=prev
+ 
+-def main(split,first_budget=None):
++def gate_measure(scores, base, swapped, horizon, delta, criterion, certificate):
++    if not len(scores)==len(base)==len(swapped) or not len(scores):raise ValueError('unaligned gate inputs')
++    if horizon<=0 or not 0<delta<1:raise ValueError('invalid certification design')
++    if any(x!=y for x,y,s in zip(scores,base,swapped) if not s):
++        raise ValueError('untouched tasks must use the coupled baseline')
++    diffs=np.array([a-b for a,b,s in zip(scores,base,swapped) if s],dtype=float)
++    p=len(diffs)/len(base);gain=float(diffs.mean()) if len(diffs) else 0.
++    expected=int(np.floor(horizon*p))
++    feasible=False
++    if expected and gain>0:
++        if criterion=='corollary' or certificate=='legacy':
++            feasible=p*gain**2*horizon >= 2*math.log(1/delta)
++        elif certificate=='exact':
++            wins=math.floor(expected*float(np.mean(diffs>0)))
++            losses=min(expected-wins,math.ceil(expected*float(np.mean(diffs<0))))
++            feasible=exact_mcnemar_certify([1]*wins+[-1]*losses,delta)['passed']
++        elif certificate=='betting':
++            # Validation-only expected log capital at the intended horizon,
++            # using Eq. 26 and the plug-in variance; no certification labels.
++            variance=float(np.var((diffs+1)/2))
++            t=np.arange(1,expected+1)
++            stakes=np.minimum(1.,np.sqrt(2*np.log(2/delta)/((.25+(t-1)*variance)*np.log1p(t))))
++            feasible=sum(float(np.log1p(.5*stakes*d).sum())*n/len(diffs)
++                         for d,n in zip(*np.unique(diffs,return_counts=True)))>math.log(1/delta)
++        else:raise ValueError('unknown certificate')
++    return dict(correct=sum(scores),p=p,conditional_gain=gain,p_times_gain=p*gain,
++                projected_swaps=expected,feasible=bool(feasible))
++
++def select_gate(curve, criterion):
++    if criterion=='accuracy':return max(curve,key=lambda t:(curve[t]['correct'],t))
++    eligible=[t for t,row in curve.items() if row['feasible']]
++    return max(eligible,key=lambda t:(curve[t]['p_times_gain'],t)) if eligible else 1e30
++
++def main(split,first_budget=None,criterion='certifiable',certificate='exact',horizon=600,delta=.05):
+     torch.set_num_threads(1)
+     tasks=rows(OUT/(split+'.jsonl'));is_val=split=='validation'
+     root=OUT/'evaluation';root.mkdir(exist_ok=True)
+     locked=root/'lock.json'
+-    if is_val and locked.exists():return
++    design=dict(criterion=criterion,certificate=certificate,horizon=horizon,delta=delta)
++    if is_val and locked.exists():
++        existing=json.loads(locked.read_text())
++        if existing.get('design',{'criterion':'accuracy','certificate':'legacy','horizon':600,'delta':.05})!=design:
++            raise ValueError('validation design changed; use a separate run directory')
++        return
+     if not is_val and not locked.exists():raise RuntimeError('Gates must be frozen before blind evaluation')
+     w=Workers('eval-'+split)
+     old=[read_plan(t,OUT/'plans/base'/split) for t in tasks]
+@@ -42,21 +82,26 @@
+             cache=w.branch(t,steps,new,'rewrite-'+''.join(map(str,new)),caches[j])
+             return correct(t,cache)
+         return parallel(job,range(len(tasks)))
+-    def gate(model,sc,theta):
++    def gate(model,sc,theta,plans):
+         with torch.no_grad():
+-            return [model.rewrite(sc.transform(p[2]),p[1],threshold=theta)[0] if p else [] for p in old]
++            return [model.rewrite(sc.transform(p[2]),p[1],threshold=theta)[0] if p else [] for p in plans]
+     curves={};lock={} if is_val else json.loads(locked.read_text());pred={'base':base};routes={}
++    if is_val:lock['design']=design
++    else:
++        locked_design=lock.get('design',dict(certificate='legacy',delta=.05))
++        certificate=locked_design['certificate'];delta=locked_design['delta']
+     for b in LEVELS:
+         sc,_,m=load(OUT/'graft'/f'model-{b}.pt')
++        feature_plans=[read_plan(t,OUT/'plans/base'/split,encoder=sc.features) for t in tasks]
+         if is_val:
+             vals={}
+             for theta in (0.,.1,.25,.5,1.,1e30):
+-                a=gate(m,sc,theta);scores=evaluate(a)
+-                vals[theta]=sum(scores)
+-            best=max(vals,key=lambda th:(vals[th],th))
++                a=gate(m,sc,theta,feature_plans);scores=evaluate(a)
++                vals[theta]=gate_measure(scores,base,[3 in v for v in a],horizon,delta,criterion,certificate)
++            best=select_gate(vals,criterion)
+             curves[b]=vals;lock[str(b)]=best
+         else:best=lock[str(b)]
+-        key=f'graft-{b}';routes[key]=gate(m,sc,best);pred[key]=evaluate(routes[key])
++        key=f'graft-{b}';routes[key]=gate(m,sc,best,feature_plans);pred[key]=evaluate(routes[key])
+     if is_val:
+         candidates=[b for b in LEVELS if sum(pred[f'graft-{b}'])-sum(base)>=.05*len(base)]
+         lock['candidate']=min(candidates) if candidates else max(LEVELS,key=lambda b:(sum(pred[f'graft-{b}']),-b))
+@@ -103,9 +148,19 @@
+     save(root/'blind-paired.json',dict(ids=[t['id'] for t in tasks],correct=pred,assignments=routes))
+     usage={name:sum(a.count(3) for a in values)/len(tasks) for name,values in routes.items()}
+     ratio=(hits['grpo']/hits['graft']) if hits['graft'] and hits['grpo'] is not None else None
+-    save(root/'results.json',dict(candidate=key,base_accuracy=float(np.mean(base)),budget_points=stat,first_target=hits,call_speedup_on_grid=ratio,meets_twofold=(ratio>=2 if ratio is not None else None),glm_calls_per_question=usage,controls=comparisons,certification=bounds(diffs,.05)))
++    legacy=bounds(diffs,delta)
++    chosen={'exact':exact_mcnemar_certify,'betting':betting_sequential_certify,'legacy':bounds}[certificate](diffs,delta)
++    certification=dict(method=certificate,**chosen)
++    if certificate=='exact':
++        certification.update(lb=None,bound_scope='conditional_win_lb is on discordant-pair win probability')
++    elif certificate=='betting':
++        certification['lb']=chosen['stop_lb'] if chosen['passed'] else chosen['final_lb']
++    save(root/'results.json',dict(candidate=key,base_accuracy=float(np.mean(base)),budget_points=stat,first_target=hits,call_speedup_on_grid=ratio,meets_twofold=(ratio>=2 if ratio is not None else None),glm_calls_per_question=usage,controls=comparisons,certification=certification,certification_legacy=legacy))
+     print(json.dumps(hits))
+ if __name__=='__main__':
+     p=argparse.ArgumentParser();p.add_argument('split',choices=['validation','blind'])
+     p.add_argument('--first-budget',type=int,choices=LEVELS)
+-    args=p.parse_args();main(args.split,args.first_budget)
++    p.add_argument('--gate-selection',choices=('certifiable','corollary','accuracy'),default='certifiable')
++    p.add_argument('--certificate',choices=('exact','betting','legacy'),default='exact')
++    p.add_argument('--cert-horizon',type=int,default=600);p.add_argument('--delta',type=float,default=.05)
++    args=p.parse_args();main(args.split,args.first_budget,args.gate_selection,args.certificate,args.cert_horizon,args.delta)
+--- a/graft_logiqa/plans.py
++++ b/graft_logiqa/plans.py
+@@ -2,26 +2,52 @@
+ import re
+ from runtime import *
+ 
+-def generate(directory,split,checkpoint,ids):
++def decode_options(mode):
++    if mode=='greedy':return dict(do_sample=False)
++    if mode=='sample':return dict(do_sample=True,temperature=1.,top_p=1.,top_k=0)
++    raise ValueError('unknown decode mode')
++
++def validate_cached(path, mode, checkpoint, ids):
++    row=json.loads(path.read_text())
++    if row.get('decode','sample')!=mode:
++        raise ValueError(f'{path} uses a different decode mode; use a separate run directory')
++    if 'checkpoint' in row and (row['checkpoint']!=str(checkpoint) or row['worker_ids']!=list(ids)):
++        raise ValueError(f'incompatible cached planner configuration: {path}')
++
++def generate(directory,split,checkpoint,ids,decode='greedy'):
+     import torch
+     from transformers import AutoModelForCausalLM, AutoTokenizer
+     tasks=rows(OUT/(split+'.jsonl'))
+     folder=directory/split
+-    if all((folder/(t['id']+'.json')).exists() for t in tasks):return
++    metadata=dict(decode=decode,checkpoint=str(checkpoint),worker_ids=list(ids))
++    marker=directory/'generation-config.json'
++    if marker.is_file() and json.loads(marker.read_text())!=metadata:
++        raise ValueError('planner configuration changed; use a separate run directory')
++    if not marker.exists():
++        for cached in directory.glob('*/*.json'):
++            validate_cached(cached,decode,checkpoint,ids)
++        save(marker,metadata)
++    missing=[]
++    for i,t in enumerate(tasks):
++        path=folder/(t['id']+'.json')
++        if path.exists():validate_cached(path,decode,checkpoint,ids)
++        else:missing.append((i,t))
++    if not missing:return
+     tok=AutoTokenizer.from_pretrained(checkpoint,local_files_only=True)
+     model=AutoModelForCausalLM.from_pretrained(checkpoint,dtype=torch.bfloat16,local_files_only=True,attn_implementation='sdpa').to('cuda').eval()
+-    for i,t in enumerate(tasks):
++    for i,t in missing:
+         path=folder/(t['id']+'.json')
+         if path.exists():continue
+         p=prompt(tok,t['question'],ids)
+         inp=tok(p,return_tensors='pt').input_ids.to('cuda')
+         torch.manual_seed(7000+i)
+         with torch.inference_mode():
+-            seq=model.generate(inp,attention_mask=torch.ones_like(inp),max_new_tokens=1024,do_sample=True,temperature=1.,top_p=1.,top_k=0,pad_token_id=tok.eos_token_id)
++            seq=model.generate(inp,attention_mask=torch.ones_like(inp),max_new_tokens=1024,
++                               **decode_options(decode),pad_token_id=tok.eos_token_id)
+             suffix=seq[0,inp.shape[1]:].tolist()
+             if suffix and suffix[-1]==tok.eos_token_id:suffix.pop()
+             text=tok.decode(suffix,skip_special_tokens=True,clean_up_tokenization_spaces=False)
+-            result=dict(text=text,valid=False,probs=[])
++            result=dict(text=text,valid=False,probs=[],seed=7000+i,**metadata)
+             try:steps=parse_workflow(text,ids)
+             except InvalidWorkflow:steps=[]
+             if steps:
+@@ -51,10 +77,11 @@
+ if __name__=='__main__':
+     parser=argparse.ArgumentParser()
+     parser.add_argument('split',choices=['train','validation','blind'])
++    parser.add_argument('--decode',choices=('greedy','sample'),default=os.environ.get('GRAFT_DECODE','greedy'))
+     group=parser.add_mutually_exclusive_group()
+     group.add_argument('--budget',type=int)
+     group.add_argument('--all-budgets',action='store_true',help='Generate base and GRPO plans under one GPU reservation')
+     args=parser.parse_args()
+     for budget in ((None,0,*LEVELS) if args.all_budgets else (args.budget,)):
+         ck=BASE/'inference-checkpoints/step-000050' if budget in (None,0) else OUT/'grpo'/f'model-{budget}'
+-        generate(OUT/'plans'/('base' if budget is None else f'grpo-{budget}'),args.split,ck,range(3 if budget is None else 4))
++        generate(OUT/'plans'/('base' if budget is None else f'grpo-{budget}'),args.split,ck,range(3 if budget is None else 4),args.decode)
+--- /dev/null
++++ b/graft_logiqa/test_p0_alignment.py
+@@ -0,0 +1,152 @@
++import itertools
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++
++import numpy as np
++import torch
++
++from runtime import CacheMiss, Workers
++from adapt import dump,fit,load
++from evaluate import gate_measure,select_gate
++from plans import decode_options,validate_cached
++from strong_controls import control_plan
++from fugu_ultra_repro.graft.features import FrozenEncoder,FrozenPCAFeatures,restore_features
++from fugu_ultra_repro.graft.rl import apply_batch,task_loss
++from fugu_ultra_repro.graft.residual import Residual
++from fugu_ultra_repro.workflow import Step
++
++
++class Alignment(unittest.TestCase):
++    def test_threshold_constraint_vs_accuracy(self):
++        # All 100 validation tasks swapped. Optimizing raw accuracy alone can
++        # choose a gate with more variance than a slightly smaller net gain.
++        base=[0]*50+[1]*50
++        def measure(w,l):
++            scores=[1]*w+[0]*(50-w)+[0]*l+[1]*(50-l)
++            changed=[True]*w+[False]*(50-w)+[True]*l+[False]*(50-l)
++            return gate_measure(scores,base,changed,100,.05,'certifiable','exact')
++        curve={0.:measure(28,20),.5:measure(7,0)}
++        self.assertFalse(curve[0.]['feasible']);self.assertTrue(curve[.5]['feasible'])
++        self.assertEqual(select_gate(curve,'certifiable'),.5)
++        self.assertEqual(select_gate(curve,'accuracy'),0.)
++        self.assertEqual(select_gate({0.:curve[0.]},'certifiable'),1e30)
++        for method in ('legacy','betting'):
++            self.assertTrue(gate_measure([1]*50,[0]*50,[True]*50,600,.05,'certifiable',method)['feasible'])
++
++    def test_frozen_transformer_pca_training_only_and_checkpoint(self):
++        from transformers import BertConfig,BertModel,BertTokenizerFast
++        with tempfile.TemporaryDirectory() as directory:
++            folder=Path(directory)
++            (folder/'vocab.txt').write_text('[PAD]\n[UNK]\n[CLS]\n[SEP]\n[MASK]\na\nb\nc\nd\n')
++            BertTokenizerFast(vocab_file=str(folder/'vocab.txt')).save_pretrained(folder)
++            torch.manual_seed(19)
++            BertModel(BertConfig(vocab_size=9,hidden_size=8,num_hidden_layers=1,
++                      num_attention_heads=2,intermediate_size=12)).save_pretrained(folder)
++            encoder=FrozenEncoder(folder)
++            self.assertTrue(all(not p.requires_grad for p in encoder.model.parameters()))
++            features=FrozenPCAFeatures(encoder,range(3),2)
++            with self.assertRaises(ValueError):features.fit_train(['a','b','c'],split='blind')
++            features.fit_train(['a','b','c','a b'],split='train')
++            expected=features.encode('d').copy();components=features.components.copy()
++            with self.assertRaises(ValueError):features.fit_train(['a','b','d'],split='train')
++            state=features.state();other=restore_features(state,encoder=encoder)
++            np.testing.assert_array_equal(expected,other.encode('d'))
++            np.testing.assert_array_equal(components,features.components)
++            xs=[features(q,[Step('a',0,())],0,-.2) for q in ('a','b','c','d')]
++            fitted=fit([dict(x=x,aa=0,gain=i%2) for i,x in enumerate(xs)],features)
++            dest=folder/'adapter.pt';dump(dest,*fitted)
++            sc,_,_=load(dest,encoder=encoder)
++            np.testing.assert_array_equal(sc.features.encode('d'),expected)
++            with self.assertRaises(ValueError):restore_features(dict(state,encoder_sha256='different'),encoder=encoder)
++
++    def test_decode_cache_boundary(self):
++        self.assertEqual(decode_options('greedy'),{'do_sample':False})
++        self.assertTrue(decode_options('sample')['do_sample'])
++        with tempfile.TemporaryDirectory() as directory:
++            path=Path(directory)/'plan.json';path.write_text('{"text":"historic"}')
++            validate_cached(path,'sample','ck',[0,1,2])
++            with self.assertRaises(ValueError):validate_cached(path,'greedy','ck',[0,1,2])
++            path.write_text(json.dumps(dict(decode='greedy',checkpoint='ck',worker_ids=[0,1,2])))
++            validate_cached(path,'greedy','ck',[0,1,2])
++            with self.assertRaises(ValueError):validate_cached(path,'greedy','other',[0,1,2])
++
++    def test_unbiased_gradient_including_stay(self):
++        import math
++        probability=.3
++        gradients=[]
++        for actions in itertools.product((0,1),repeat=2):
++            logit=torch.tensor(math.log(probability/(1-probability)),dtype=torch.float64,requires_grad=True)
++            it=iter(actions)
++            class Policy:
++                def rewrite(self,*args,**kwargs):
++                    x=next(it);d=torch.distributions.Bernoulli(logits=logit)
++                    return [x],d.log_prob(torch.tensor(float(x),dtype=logit.dtype)),logit*0
++            sent=[]
++            def run(i,a):sent.append(i);return float(a[0])
++            loss,_=task_loss(Policy(),None,[],[0],0.,run,G=2,beta_kl=0,indexed=True)
++            loss.backward()
++            self.assertEqual(sorted(sent),[i for i,v in enumerate(actions) if v])
++            weight=np.prod([probability if x else 1-probability for x in actions])
++            gradients.append(weight*logit.grad.item())
++        self.assertAlmostEqual(sum(gradients),-probability*(1-probability),places=10)
++        p=torch.tensor(2.,requires_grad=True);opt=torch.optim.SGD([p],lr=.1)
++        apply_batch(opt,[p*p,3*p]);self.assertAlmostEqual(p.item(),1.65,places=6)
++
++    def test_kl_gradient_includes_sampled_prefix(self):
++        import copy
++        torch.manual_seed(17)
++        p=Residual(1,(3,),.1,1.);ref=copy.deepcopy(p).requires_grad_(False)
++        with torch.no_grad():
++            p.linear.bias.fill_(.2)
++            p.mlp[-1].weight.fill_(.4)
++        xs=[[.2],[-.3]]
++        first=torch.distributions.Categorical(logits=p.logits(xs[0]))
++        first_ref=torch.distributions.Categorical(logits=ref.logits(xs[0]))
++        exact=torch.distributions.kl_divergence(first,first_ref)
++        for a in (0,1):
++            d=torch.distributions.Categorical(logits=p.logits(xs[1],a))
++            r=torch.distributions.Categorical(logits=ref.logits(xs[1],a))
++            exact=exact+first.probs[a]*torch.distributions.kl_divergence(d,r)
++        expected=torch.autograd.grad(exact,p.linear.bias)[0]
++        mixture=0.
++        for actions in itertools.product((0,1),repeat=2):
++            with patch.object(torch.distributions.Categorical,'sample',side_effect=list(map(torch.tensor,actions))):
++                _,logp,kl=p.rewrite(xs,[0,1],reference=ref)
++                mixture=mixture+logp.detach().exp()*kl
++        torch.testing.assert_close(torch.autograd.grad(mixture,p.linear.bias)[0],expected)
++
++    def test_glm_control_structure_and_read_only_cache(self):
++        old=[Step('draft',1,()),Step('final',0,(0,))]
++        self.assertEqual(control_plan('all-glm',old),(old,[3,3],'rewrite-33'))
++        steps,a,key=control_plan('single-glm',[])
++        self.assertEqual((a,steps[0].access),([3],()))
++        with tempfile.TemporaryDirectory() as td,patch('openai.OpenAI',side_effect=AssertionError('network')):
++            p=Path(td)/'absent'
++            w=Workers('eval-blind',output=p,roles=(3,),protocol='legacy-v1',cache_only=True)
++            with self.assertRaises(CacheMiss) as cm:
++                w.branch(dict(id='t',question='q'),steps,a,key)
++            self.assertEqual(cm.exception.step,0)
++            self.assertFalse(p.exists())
++
++    def test_legacy_control_reuses_only_exact_prompt_and_branch(self):
++        from runtime import MODEL, INSTRUCTION, hashlib, save, worker_messages
++        task=dict(id='legacy',question='Q')
++        steps=[Step('draft',0,()),Step('answer',2,(0,))];a=[3,3];key='rewrite-33'
++        with tempfile.TemporaryDirectory() as td,patch('openai.OpenAI',side_effect=AssertionError('network')):
++            old=Path(td)/'old';new=Path(td)/'new'
++            params=dict(model=MODEL,temperature=.2,max_tokens=4096,reasoning_effort='low',
++                        messages=[dict(role='system',content=INSTRUCTION)]+worker_messages('Q','draft',[]))
++            digest=hashlib.sha256(json.dumps([task['id'],key,0,params],sort_keys=True).encode()).hexdigest()
++            save(old/'responses'/digest[:2]/(digest+'.json'),dict(answer='draft',finish_reason='stop'))
++            w=Workers('eval-blind',output=new,roles=(3,),protocol='legacy-v1',read_roots=(old,),cache_only=True)
++            with self.assertRaises(CacheMiss) as cm:w.branch(task,steps,a,key)
++            self.assertEqual(cm.exception.step,1)
++            with self.assertRaises(CacheMiss) as cm:w.branch(task,steps,a,'different')
++            self.assertEqual(cm.exception.step,0)
++            self.assertFalse(new.exists())
++
++
++if __name__=='__main__':unittest.main()
+--- a/src/fugu_ultra_repro/graft/certify.py
++++ b/src/fugu_ultra_repro/graft/certify.py
+@@ -1,15 +1,143 @@
++"""One locked policy on independent paired certification tasks, conditional on a swap."""
+ import math
++
+ import numpy as np
++from scipy.stats import binomtest
+ 
+-def bounds(d,delta=.05,span=2.):
+-    if not 0<delta<1: raise ValueError('delta must lie in (0,1)')
+-    n=len(d)
+-    if n<2:return {'n_s':n,'lb':None,'deploy':'old'}
+-    mean=float(np.mean(d)); variance=float(np.var(d,ddof=1)); log=math.log(4/delta)
+-    eb=mean-math.sqrt(2*variance*log/n)-7*span*log/(3*(n-1))
+-    hoeffding=mean-span*math.sqrt(math.log(2/delta)/(2*n))
+-    lb=max(eb,hoeffding)
+-    return dict(n_s=n,mean=mean,variance=variance,empirical_bernstein=eb,hoeffding=hoeffding,lb=lb,deploy='graft' if lb>=0 else 'old',span=span)
++
++def _risk(delta):
++    if not 0 < delta < 1:
++        raise ValueError("delta must lie in (0, 1)")
++    return float(delta)
++
++
++def _values(diffs):
++    x = np.asarray(list(diffs), dtype=float)
++    if x.ndim != 1 or not np.all(np.isfinite(x)) or np.any(np.abs(x) > 1):
++        raise ValueError("expected a sequence of finite differences in [-1, 1]")
++    return x
++
++
++def empirical_bernstein_hoeffding(diffs, delta=.05, span=2.):
++    """Historical fixed-horizon union bound. Preserve the original result schema."""
++    _risk(delta)
++    if not math.isfinite(span) or span <= 0:
++        raise ValueError("span must be finite and positive")
++    x = np.asarray(list(diffs), dtype=float)
++    if x.ndim != 1 or not np.isfinite(x).all() or (x.size and np.ptp(x) > span):
++        raise ValueError("differences exceed the specified range")
++    n = len(x)
++    if n < 2:
++        return dict(n_s=n, lb=None, deploy='old')
++    mean, variance = float(x.mean()), float(x.var(ddof=1))
++    log = math.log(4/delta)
++    eb = mean - math.sqrt(2*variance*log/n) - 7*span*log/(3*(n-1))
++    hoeffding = mean - span*math.sqrt(math.log(2/delta)/(2*n))
++    lb = max(eb, hoeffding)
++    return dict(n_s=n, mean=mean, variance=variance, empirical_bernstein=eb,
++                hoeffding=hoeffding, lb=lb, deploy='graft' if lb >= 0 else 'old', span=span)
++
++
++bounds = empirical_bernstein_hoeffding
++
++
++def exact_mcnemar_certify(diffs, delta=.05):
++    """Fixed-horizon one-sided test of P(win | discordance) <= 1/2; never peek."""
++    _risk(delta)
++    x = _values(diffs)
++    if not np.isin(x, (-1, 0, 1)).all():
++        raise ValueError("exact McNemar requires binary paired utilities")
++    wins, losses = int(np.sum(x == 1)), int(np.sum(x == -1))
++    discordant = wins + losses
++    test = binomtest(wins, discordant, .5, alternative='greater') if discordant else None
++    p = float(test.pvalue) if test else 1.
++    passed = p <= delta
++    return dict(n_s=len(x), stop_n=len(x), passed=passed, deploy='graft' if passed else 'old',
++                wins=wins, losses=losses, p=p,
++                conditional_win_lb=float(test.proportion_ci(1-delta).low) if test else None)
++
++
++def round_delta(delta, t, total_rounds=None):
++    """Union-bound allocation for a prespecified round index (one-based)."""
++    _risk(delta)
++    if type(t) is not int or t < 1:
++        raise ValueError("round must be a positive integer")
++    if total_rounds is None:
++        return delta / (t*(t+1))
++    if type(total_rounds) is not int or total_rounds < t:
++        raise ValueError("round exceeds the declared horizon")
++    return delta / total_rounds
++
++
++class BettingLowerCS:
++    """Waudby-Smith & Ramdas, Theorem 3, positive portfolio (theta=1), Eq. 26.
++
++    X=(1+d)/2. Each stake uses only the past. For m=.5 each conditional
++    factor has expectation <=1 under nonpositive conditional mean difference.
++    Ville's inequality controls the first crossing at any monitored time.
++    """
++    def __init__(self, delta=.05, cap=.5):
++        self.delta = _risk(delta)
++        if not 0 < cap < 1:
++            raise ValueError("cap must lie in (0, 1)")
++        self.cap = cap
++        self.threshold = math.log(1/delta)
++        self.values, self.stakes = [], []
++        self.var_sum, self.total = .25, .5
++        self.log_null, self.stop_n = 0., None
++
++    def update(self, diff):
++        if not math.isfinite(diff) or not -1 <= diff <= 1:
++            raise ValueError("difference outside [-1, 1]")
++        x = (diff+1)/2
++        t = len(self.values)+1
++        stake = math.sqrt(2*math.log(2/self.delta) / (self.var_sum*math.log1p(t)))
++        self.log_null += math.log1p(min(stake, 2*self.cap)*(x-.5))
++        self.stakes.append(stake)
++        self.values.append(x)
++        self.total += x
++        self.var_sum += (x-self.total/(t+1))**2
++        if self.stop_n is None and self.log_null > self.threshold:
++            self.stop_n = t
++        return self.stop_n is not None
++
++    def _lower(self, all_prefixes, end=None):
++        if not self.values:
++            return -1.
++        x, stakes = np.asarray(self.values[:end]), np.asarray(self.stakes[:end])
++        def rejected(m):
++            bets = np.minimum(stakes, self.cap/m) if m else stakes
++            log_factors = np.log1p(bets*(x-m))
++            log_capital = np.min(np.cumsum(log_factors)) if all_prefixes else np.sum(log_factors)
++            return log_capital > self.threshold
++        if not rejected(0.):
++            return -1.
++        lo, hi = 0., 1.
++        for _ in range(40):
++            mid = (lo+hi)/2
++            if rejected(mid):
++                lo = mid
++            else:
++                hi = mid
++        return 2*lo-1     # Round toward the conservative side.
++
++    def result(self):
++        return dict(n_s=len(self.values), stop_n=self.stop_n, passed=self.stop_n is not None,
++                    deploy='graft' if self.stop_n is not None else 'old',
++                    min_lb=self._lower(True), final_lb=self._lower(False),
++                    stop_lb=self._lower(False,self.stop_n) if self.stop_n is not None else None,
++                    log_capital_null=self.log_null)
++
++
++def betting_sequential_certify(diffs, delta=.05, *, cap=.5, stop_early=False):
++    """Use stop_early for live streams; full replay also measures final and worst-prefix bounds."""
++    cs = BettingLowerCS(delta, cap)
++    for diff in diffs:
++        if cs.update(float(diff)) and stop_early:
++            break
++    return cs.result()
++
+ 
+ def choose_threshold(curve):
+-    return max(curve,key=lambda row:(row['p']*row['mean_d'],row['threshold']))['threshold']
++    """Legacy public API for precomputed curves."""
++    return max(curve, key=lambda row: (row['p']*row['mean_d'], row['threshold']))['threshold']
+--- a/src/fugu_ultra_repro/graft/features.py
++++ b/src/fugu_ultra_repro/graft/features.py
+@@ -1,9 +1,14 @@
+ import hashlib,re
++import json
++from functools import lru_cache
++from pathlib import Path
+ import numpy as np
+ from .fork import affected
+ 
+ class HashedFeatures:
+     def __init__(self, old_ids=(0,1), dims=64): self.old_ids=tuple(old_ids); self.dims=dims
++    def state(self):
++        return dict(kind='hashed', old_ids=list(self.old_ids), dims=self.dims)
+     def encode(self,text):
+         x=np.zeros(self.dims)
+         for word in re.findall(r'\w+',text.lower()):
+@@ -19,3 +24,78 @@
+         self.mean[-1]=0; self.scale[-1]=1
+         return self
+     def transform(self,x): return (np.asarray(x)-self.mean)/self.scale
++
++
++class FrozenEncoder:
++    """Local frozen Transformer with attention-mask mean pooling on CPU."""
++    def __init__(self, path):
++        import torch
++        from transformers import AutoModel, AutoTokenizer
++        self.path = str(Path(path).resolve())
++        files = sorted(p for p in Path(self.path).iterdir() if p.is_file() and
++                       p.suffix in {'.safetensors','.bin','.json','.txt','.model','.tiktoken'})
++        if not any(p.suffix in {'.safetensors','.bin'} for p in files):
++            raise ValueError('a local frozen encoder snapshot with weights is required')
++        digest = hashlib.sha256()
++        for file in files:
++            digest.update(file.name.encode()+b'\0')
++            part=hashlib.sha256()
++            with file.open('rb') as stream:
++                for block in iter(lambda: stream.read(4*1024**2), b''):
++                    part.update(block)
++            digest.update(part.digest())
++        self.fingerprint=digest.hexdigest()
++        self.tok=AutoTokenizer.from_pretrained(self.path,local_files_only=True)
++        self.model=AutoModel.from_pretrained(self.path,local_files_only=True).to('cpu').eval().requires_grad_(False)
++        self.torch=torch
++
++    def __call__(self, texts):
++        with self.torch.inference_mode():
++            enc=self.tok(list(texts),padding=True,truncation=True,max_length=512,return_tensors='pt')
++            h=self.model(**enc).last_hidden_state.float()
++            mask=enc.attention_mask.unsqueeze(-1)
++            return ((h*mask).sum(1)/mask.sum(1).clamp_min(1)).numpy()
++
++
++class FrozenPCAFeatures(HashedFeatures):
++    def __init__(self, encoder, old_ids, dims):
++        super().__init__(old_ids,dims)
++        self.encoder=encoder
++
++    def fit_train(self, texts, *, split):
++        if split!='train' or hasattr(self,'components'):
++            raise ValueError('PCA must be fitted once on training texts only')
++        unique=sorted(set(texts))
++        if len(unique) <= self.dims or self.dims < 1:
++            raise ValueError('insufficient distinct training texts for PCA')
++        x=np.vstack([self.encoder(unique[i:i+32]) for i in range(0,len(unique),32)])
++        if x.shape[1]<self.dims: raise ValueError('PCA exceeds encoder width')
++        self.center=x.mean(axis=0)
++        _,_,v=np.linalg.svd(x-self.center,full_matrices=False)
++        self.components=v[:self.dims].copy()
++        pivot=np.argmax(np.abs(self.components),axis=1)
++        self.components*=np.where(self.components[np.arange(self.dims),pivot]<0,-1,1)[:,None]
++        self.train_hash=hashlib.sha256(json.dumps(unique,ensure_ascii=False).encode()).hexdigest()
++        return self
++
++    @lru_cache(maxsize=8192)
++    def encode(self, text):
++        return (self.encoder([text])[0]-self.center)@self.components.T
++
++    def state(self):
++        return dict(kind='frozen-pca',old_ids=list(self.old_ids),dims=self.dims,path=self.encoder.path,
++                    encoder_sha256=self.encoder.fingerprint,training_texts_sha256=self.train_hash,
++                    pooling='attention_mask_mean',max_tokens=512,center=self.center,components=self.components)
++
++
++def restore_features(state, *, encoder=None):
++    if state['kind']=='hashed':
++        return HashedFeatures(state['old_ids'],state['dims'])
++    if state['kind']!='frozen-pca': raise ValueError('unknown features')
++    encoder=encoder or FrozenEncoder(state['path'])
++    if encoder.fingerprint!=state['encoder_sha256']:
++        raise ValueError('frozen encoder snapshot changed')
++    features=FrozenPCAFeatures(encoder,state['old_ids'],state['dims'])
++    features.center=state['center'];features.components=state['components']
++    features.train_hash=state['training_texts_sha256']
++    return features
+--- a/src/fugu_ultra_repro/graft/residual.py
++++ b/src/fugu_ultra_repro/graft/residual.py
+@@ -28,7 +28,12 @@
+             idx=int(action); chosen.append(old if idx==0 else self.candidates[idx-1]); logs.append(dist.log_prob(action))
+             if reference is not None:
+                 with torch.no_grad(): ref=torch.distributions.Categorical(logits=reference.logits(x,prev))
+-                kls.append(torch.distributions.kl_divergence(dist,ref))
++                local_kl=torch.distributions.kl_divergence(dist,ref)
++                # Later conditional KL is evaluated at a policy-sampled prefix.
++                if threshold is None and len(logs)>1:
++                    prefix=sum(logs[:-1])
++                    local_kl=local_kl+(prefix-prefix.detach())*local_kl.detach()
++                kls.append(local_kl)
+             prev=prev or idx!=0
+         return chosen,torch.stack(logs).sum(),torch.stack(kls).sum() if kls else logs[0].new_zeros(())
+     def posterior_offset(self,heads,rng):
+--- a/src/fugu_ultra_repro/graft/rl.py
++++ b/src/fugu_ultra_repro/graft/rl.py
+@@ -1,17 +1,42 @@
+-from copy import deepcopy
+-import numpy as np
++"""Coupled REINFORCE with leave-one-out baselines and task minibatches."""
++from concurrent.futures import ThreadPoolExecutor
++
+ import torch
+ 
+-def update(policy,reference,optimizer,features,assignment,base_utility,evaluate,G=4,beta_kl=.01,offset=None,concurrency=1,score=None):
++
++def task_loss(policy, reference, features, assignment, base_utility, evaluate, G=4,
++              beta_kl=.01, offset=None, concurrency=1, score=None, indexed=False):
++    if G < 1: raise ValueError('at least one sample is required')
+     samples=[policy.rewrite(features,assignment,reference=reference,offset=offset) for _ in range(G)]
+-    from concurrent.futures import ThreadPoolExecutor
+     active=[i for i,(a,_,_) in enumerate(samples) if a!=assignment]
+-    with ThreadPoolExecutor(max_workers=concurrency) as executor:
+-        # Submission indices are fixed before any execution; scoring stays on main.
+-        values=list(executor.map(evaluate,[samples[i][0] for i in active]))
++    def run(i):
++        value=evaluate(i,samples[i][0]) if indexed else evaluate(samples[i][0])
++        return (score(value) if score else value)-base_utility
+     advantages=[0.]*G
+-    for i,value in zip(active,values):advantages[i]=(score(value) if score else value)-base_utility
+-    mean=float(np.mean(advantages))
+-    loss=sum(-(adv-mean)*logp+beta_kl*kl for adv,(_,logp,kl) in zip(advantages,samples))/G
+-    optimizer.zero_grad(); loss.backward(); optimizer.step()
+-    return {'loss':float(loss.detach()),'mean_A':mean,'swap_rate':sum(a!=assignment for a,_,_ in samples)/G}
++    with ThreadPoolExecutor(max_workers=concurrency) as pool:
++        for i,value in zip(active,pool.map(run,active)):
++            advantages[i]=float(value)
++    total=sum(advantages)
++    # The baseline for sample i is independent of its own action. A stay
++    # has zero paired reward, but can have nonzero centered advantage.
++    terms=[]
++    for adv,(_,logp,kl) in zip(advantages,samples):
++        loo=(total-adv)/(G-1) if G>1 else 0.
++        terms.append(-(adv-loo)*logp+beta_kl*kl)
++    loss=torch.stack(terms).mean()
++    return loss,dict(loss=float(loss.detach()),mean_A=total/G,swap_rate=len(active)/G)
++
++
++def apply_batch(optimizer, losses):
++    if not losses: raise ValueError('empty task minibatch')
++    optimizer.zero_grad()
++    torch.stack(losses).mean().backward()
++    optimizer.step()
++
++
++def update(policy,reference,optimizer,features,assignment,base_utility,evaluate,G=4,
++           beta_kl=.01,offset=None,concurrency=1,score=None):
++    loss,metrics=task_loss(policy,reference,features,assignment,base_utility,evaluate,
++                           G,beta_kl,offset,concurrency,score)
++    apply_batch(optimizer,[loss])
++    return metrics
+--- a/Method v1-模型池演化下的编排器适配.md
++++ b/Method v1-模型池演化下的编排器适配.md
+@@ -192,7 +192,7 @@
+ 
+ $$\nabla_\theta\;\approx\;\frac{1}{G}\sum_{i=1}^{G}A_i\sum_{k=1}^{K}\nabla_\theta\log\pi_\theta\big(a'^{(i)}_k\mid z_k\big)\;-\;\beta_{\mathrm{KL}}\nabla_\theta\mathrm{KL} \qquad (7)$$
+ 
+-$a'^{(i)}=a$ 的样本 $A_i=0$，不产生梯度，也不需要执行；其余样本只从第一个被替换的步骤开始重跑，前缀沿用 §3.2 的快照。执行代价高，因此可加 PPO 式的比率截断，同一批数据重复使用数个 epoch。这是 horizon 为 1 的上下文 bandit 形式的强化学习，与 Conductor、Fugu-Ultra 用 GRPO 训练单轮编排是同一设定。
++$a'^{(i)}=a$ 时直接复用沿用分支的结果，故原始 $A_i=0$。当 $G>1$ 时，实现用其余 $G-1$ 个样本的平均配对优势作为该样本的基线，所有样本均参与式 (7) 的梯度估计。改写样本从第一个替换步骤开始重跑，前缀沿用 §3.2 的快照。当前实现每个小批量只做一次 on-policy 更新。这是 horizon 为 1 的上下文 bandit 形式的强化学习，与 Conductor、Fugu-Ultra 用 GRPO 训练单轮编排是同一设定。
+ 
+ **残差的参数化。**线性部分用 $m_j$ 初始化，另加一个输出层置零的小 MLP，作用于同一组 $\phi$，可加入"前序步骤是否已被改写"这一特征以及 $\pi_{\mathrm{old}}$ 的隐状态。RL 开始时 $\pi_\theta=\pi_{\theta_0}$，同时具备表达步骤间交互的容量。各步依次采样，前序改写在执行前已知，改写仍只依赖执行前的信息。
+ 
+@@ -385,7 +385,7 @@
+ 
+ ### M.9 残差 RL 的细节
+ 
+-- **方差：**配对优势 $U(a')-U(a)$ 中两项共享前缀，正相关，方差小于组均值基线；被复用的 $U(a)$ 来自 §3.2，与 $\theta$ 无关，基线不引入偏差。$G$ 个样本共用同一个 $U(a)$，可以再减去组内配对优势的均值进一步降方差。
++- **方差**　沿用分支提供与当前动作无关的配对基线。给定同一任务与共享快照，独立采样 $G$ 条改写。$G>1$ 时用 $A_i-\sum_{j\ne i}A_j/(G-1)$ 估计策略梯度，$G=1$ 时直接用 $A_i$。未改写样本也保留其得分函数项。任务内先取均值，再对小批量中完整采样的任务等权取均值。
+ - **顺序采样：**各步按顺序采样，"前序步骤是否已被改写"在执行前已知，加入特征后改写仍只依赖 $(x,H,\tau)$，定理 1 的耦合成立。
+ - **执行量：**$a'=a$ 的样本不执行；其余样本从第一个被替换的步骤起执行。每个任务设调用上限，RL 总预算与"直接在新池上 GRPO"对齐。
+ - **超参数（待定）：**$G$、$\beta_{\mathrm{KL}}$、学习率、PPO 截断范围与每批复用的 epoch 数、后验采样到策略采样的过渡步数。

@@ -1,0 +1,2112 @@
+diff --git a/exp1_7b/train.py b/exp1_7b/train.py
+index ca38690..93b8dcf 100644
+--- a/exp1_7b/train.py
++++ b/exp1_7b/train.py
+@@ -488,12 +488,13 @@ def run_micro(trainer, model, prompts, tokens, per_id_adv, indices, width, force
+     return True
+ 
+ 
+-def collect_step(trainer, model, client, workers, tok, rows, step, stream_workers, log, start, served_model):
++def collect_step(trainer, model, client, workers, tok, rows, step, stream_workers, log, start, served_model, replay=None):
+     prompts, images, extras = trainer._tokenize_prompts([r['planner_prompt'] for r in rows])
+     assert images is None and not extras and len({tuple(ids) for ids in prompts}) == N
+     events = queue.Queue()
+     seed = 7+step-1
+-    producer = threading.Thread(target=sample_and_dispatch, args=(client, workers, events, tok, rows, prompts,
++    dispatch = replay.dispatch if replay is not None and step<=2 else sample_and_dispatch
++    producer = threading.Thread(target=dispatch, args=(client, workers, events, tok, rows, prompts,
+         step, seed, stream_workers, log.emit, served_model, trainer.planner_eos_ids))
+     producer.start()
+     tokens, sampled, width = None, None, None
+@@ -536,7 +537,11 @@ def collect_step(trainer, model, client, workers, tok, rows, step, stream_worker
+             if width is None:
+                 continue
+             # Keep the legacy mixed microbatch intact; pad each microbatch dynamically to its own max length (causal-mask lossless).
+-            for m, ix in list(pending.items()):
++            if replay is not None and step==1 and len(groups)<N:
++                continue
++            order=replay.micro_order if replay is not None and step==1 else list(pending)
++            for m in order:
++                ix=pending[m]
+                 if not all(j//G in group_ready for j in ix):
+                     continue
+                 begin = time.monotonic()-start
+@@ -652,17 +657,18 @@ def verify(trainer, model, args, batch, live_norm, log):
+         raise RuntimeError(f'Full-gradient consistency check failed: {result}')
+ 
+ 
+-def main():
++def main(*, rows_reader=read_tasks, worker_factory=None, prompt_builder=render_planner_prompts,
++         budget_error=(), budget_done=lambda:False, contract=None, budget_lr=None, replay=None):
+     args = options()
+-    rows = read_tasks(args.train_data,args.steps)
++    rows = rows_reader(args.train_data,args.steps)
+     log = Log(args.out)
+     set_seed(7)
+     torch.set_num_threads(16)
+     tok = AutoTokenizer.from_pretrained(args.model,local_files_only=True)
+     tok.pad_token = tok.eos_token
+     tok.padding_side = 'left'
+-    render_planner_prompts(rows, tok, args.op_root,args.prompt_mode)
+-    workers = Workers(args.op_root, log.emit, loop_guard=not args.no_loop_guard,
++    prompt_builder(rows, tok, args.op_root,args.prompt_mode)
++    workers = (worker_factory or Workers)(args.op_root, log.emit, loop_guard=not args.no_loop_guard,
+                       taco_max_tokens=args.taco_worker_max_tokens, diversity_reward=args.diversity_reward,step_cost_lambda=args.step_cost_lambda)
+     trainer, model = make_trainer(args,rows,tok)
+     master = trainer.master_adam
+@@ -707,16 +713,28 @@ def main():
+             scheduling='ready mixed microbatches, dynamic per-microbatch padding', beta=trainer.beta,
+             advantage_mode=args.advantage_mode, diversity_reward=workers.diversity_reward,
+             step_cost_lambda=args.step_cost_lambda,prompt_mode=args.prompt_mode,
+-            reward='0 if invalid or incorrect; else max(0.1,1-lambda*(K-1))'+(' + correct trajectory diversity bonus' if workers.diversity_reward else '')))
++            step2_contract=contract,
++            reward=contract['reward'] if contract else '0 if invalid or incorrect; else max(0.1,1-lambda*(K-1))'+(' + correct trajectory diversity bonus' if workers.diversity_reward else '')))
+         scratch = Path(scratch)
++        completed = 0
+         for step in range(1,args.steps+1):
++            if budget_done():break
+             batch_rows = rows[(step-1)*N:step*N]
+             model.zero_grad(set_to_none=True)
+             trainer.state.global_step = step-1
++            if budget_lr is not None:
++                scheduled=budget_lr(args.learning_rate,step,args.steps)
++                for group in master.param_groups:
++                    group['lr']=scheduled
+             lr = master.param_groups[0]['lr']
+             start = time.monotonic()
+             kl_start=len(trainer._metrics['train']['kl']) if trainer.beta else 0
+-            batch = collect_step(trainer, model, client, workers, tok, batch_rows, step, args.stream_workers, log, start, served_model)
++            try:
++                batch = collect_step(trainer, model, client, workers, tok, batch_rows, step, args.stream_workers, log, start, served_model, replay)
++            except budget_error:
++                model.zero_grad(set_to_none=True)
++                if not budget_done():raise
++                break
+             update_start = time.monotonic()-start
+             norm = float(trainer.accelerator.clip_grad_norm_(model.parameters(),trainer.args.max_grad_norm))
+             if not math.isfinite(norm):
+@@ -726,6 +744,8 @@ def main():
+             trainer.state.global_step = step
+             torch.cuda.synchronize(dev)
+             next_policy, next_master = fingerprint(model.parameters()), master_signature()
++            if replay is not None and step==1:
++                replay.verify_update(policy_hash,master_hash,next_policy,next_master,lr)
+             end = time.monotonic()-start
+             sync_seconds = None
+             if step < args.steps or args.measure_sync:
+@@ -760,8 +780,9 @@ def main():
+                   'correct', record['correct'], 'grad norm', norm, flush=True)
+             if args.timing and (next_master == master_hash or next_policy == policy_hash):
+                 raise RuntimeError('Timing step did not change both policy and FP32 master weights')
++            completed = step
+             policy_hash, master_hash = next_policy, next_master
+-        destination = args.out / f'policy-step-{args.steps}'
++        destination = args.out / f'policy-step-{completed}'
+         unwrapped.save_pretrained(destination)
+         tok.save_pretrained(destination)
+         if not args.timing:
+@@ -769,7 +790,7 @@ def main():
+             torch.save(trainer.lr_scheduler.state_dict(), args.out/'scheduler.pt')
+         if args.verify_gradients:
+             verify(trainer, model, args, batch, norm, log)
+-        log.save('status',dict(completed=True, optimizer_steps=trainer.state.global_step, policy_checkpoint=str(destination),
++        log.save('status',dict(completed=True, optimizer_steps=completed, policy_checkpoint=str(destination),
+                                gradient_verification=args.verify_gradients, weight_sync='cuda_ipc' if use_ipc else 'file_reload_shm'))
+     workers.close()
+ 
+diff --git a/prepare_node.sh b/prepare_node.sh
+new file mode 100644
+index 0000000..356d685
+--- /dev/null
++++ b/prepare_node.sh
+@@ -0,0 +1,12 @@
++#!/usr/bin/env bash
++set -euo pipefail
++node=$(cd "$(dirname "$0")" && pwd)
++ops=/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations
++op="$ops/exp1-pure-grpo-base"
++v2="$ops/p05-lineb-v2-00CD1k41"
++mkdir -p "$node/lib"
++cp -a "$op/code/src/fugu_ultra_repro" "$node/lib/"
++cp -a "$v2/compat/src/fugu_ultra_repro/graft" "$node/lib/fugu_ultra_repro/"
++cp "$node/src/fugu_ultra_repro/graft/head.py" "$node/lib/fugu_ultra_repro/graft/head.py"
++if [[ ! -e "$node/references" ]]; then ln -s "$op/code/references" "$node/references"; fi
++cmp "$node/lib/fugu_ultra_repro/mixed_scoring.py" "$op/code/src/fugu_ultra_repro/mixed_scoring.py"
+diff --git a/src/fugu_ultra_repro/graft/head.py b/src/fugu_ultra_repro/graft/head.py
+index ccb36db..3f281b2 100644
+--- a/src/fugu_ultra_repro/graft/head.py
++++ b/src/fugu_ultra_repro/graft/head.py
+@@ -10,15 +10,49 @@ class BayesianHead:
+             self.S=np.diag(1/self.precision)
+ 
+     @classmethod
+-    def grouped(cls,features,noise,struct=.5,text=None):
++    def grouped(cls,features,noise,struct=.5,text=None,*,empirical_bayes=False):
+         precision=np.full(features.bias_index+1,struct,dtype=float)
+         precision[features.text_slice]=text if text is not None else struct*max(1,features.text_slice.stop/2)
+         precision[-1]=1e-4
+-        return cls(len(precision),noise,precision=precision)
++        model=cls(len(precision),noise,precision=precision)
++        model.text_slice=features.text_slice
++        model.noise_floor=max(.02,float(noise))
++        model.empirical_bayes=empirical_bayes
++        return model
+ 
+-    def fit(self,x,y,grid=(.01,.1,1.,10.)):
++    def _select_hyperparameters(self,x,y):
++        # Matrix determinant lemma in feature space; fit using training labels only.
++        gram,xy=x.T@x,x.T@y
++        width=self.text_slice.stop-self.text_slice.start
++        best=np.inf
++        for noise in sorted({max(self.noise_floor,v) for v in (.02,.05,.10,.20,.35)}):
++            for struct in (.25,.5,1.):
++                for mult in ((1.,4.,16.,64.) if width else (1.,)):
++                    diag=np.full(x.shape[1],struct)
++                    diag[self.text_slice]=struct*max(1.,width/2)*mult
++                    diag[-1]=1e-4
++                    system=gram/noise+np.diag(diag)
++                    chol=np.linalg.cholesky(system)
++                    mean=np.linalg.solve(system,xy/noise)
++                    # Equivalent stable quadratic form of y' C^-1 y.
++                    residual=y-x@mean
++                    objective=(len(y)*np.log(noise)+2*np.log(np.diag(chol)).sum()
++                               -np.log(diag).sum()+residual@residual/noise+(mean*diag)@mean)
++                    if objective < best:
++                        best=objective
++                        self.noise,self.precision=noise,diag
++                        self.evidence_params=dict(noise=noise,struct_prec=struct,text_mult=mult,
++                                                  log_evidence=float(-.5*(objective+len(y)*np.log(2*np.pi))))
++
++    def fit(self,x,y,grid=(.01,.1,1.,10.),*,empirical_bayes=None):
+         x=np.asarray(x,dtype=float).reshape(-1,len(self.m)); y=np.asarray(y,dtype=float)
+         if len(y)==0:return self
++        use_evidence=getattr(self,'empirical_bayes',False) if empirical_bayes is None else empirical_bayes
++        if use_evidence:
++            if not hasattr(self,'text_slice'):raise ValueError('empirical Bayes requires a grouped head')
++            if y.shape!=(len(x),) or not np.isfinite(x).all() or not np.isfinite(y).all():
++                raise ValueError('invalid training observations')
++            self._select_hyperparameters(x,y)
+         def evidence(prior):
+             cov=self.noise*np.eye(len(y))+prior*(x@x.T)
+             return np.linalg.slogdet(cov)[1]+y@np.linalg.solve(cov,y)
+diff --git a/step2/continued.py b/step2/continued.py
+new file mode 100644
+index 0000000..4d07a0f
+--- /dev/null
++++ b/step2/continued.py
+@@ -0,0 +1,118 @@
++"""Run the released full-parameter update with four-worker rewards and matched attempts."""
++import hashlib
++import math
++import json
++import os
++import time
++from pathlib import Path
++
++import train
++from executor import Engine,Transport,rl_reward
++from fugu_ultra_repro.conductor import parse_workflow
++from fugu_ultra_repro.workflow import InvalidWorkflow
++from planner import content,seed_for
++from protocol import DOMAINS
++from responses import BudgetExceeded,Responses
++
++
++def cycle(path,steps):
++    rows=[json.loads(l) for l in path.read_text().splitlines()]
++    groups=[[r for r in rows if r['domain']==d] for d in DOMAINS]
++    if len({r['id'] for r in rows})!=400 or any(len(g)!=100 for g in groups):
++        raise ValueError('continued training requires the 400 unique graft training tasks')
++    ordered=[r for group in zip(*groups) for r in group]
++    return [dict(ordered[i%400]) for i in range(steps*16)]
++
++
++def prompts(rows,tokenizer,op,mode):
++    for r in rows:
++        r['planner_prompt']=tokenizer.apply_chat_template([dict(role='user',content=content(r,True))],
++            tokenize=False,add_generation_prompt=True,enable_thinking=False)
++
++
++class RLWorkers(Transport):
++    def __init__(self,op,emit,cache,ceiling):
++        super().__init__(op,cache)
++        self.emit=emit;self.engine=Engine(self);self.ceiling=ceiling;self.diversity_reward=False
++
++    def execute(self,step,idx,row,plan,stream):
++        try:steps=parse_workflow(plan,range(4))
++        except InvalidWorkflow:steps=[]
++        value=self.engine.branch(row,steps,[s.worker for s in steps],seed_for(row),'continued',ceiling=self.ceiling)
++        record=dict(step=step,candidate=idx,task_id=row['id'],domain=row['domain'],valid=value['valid'],
++                    correct=bool(value['correct']),route=value['calls'],reward=rl_reward(value))
++        self.emit('trajectories',dict(record,workflow=plan))
++        return record,time.monotonic()
++
++
++MAX_STEPS=40
++
++
++def lr_at_budget(peak,step,max_steps,paid,ceiling):
++    progress=max(step/max_steps,paid/max(1,ceiling))
++    if progress<.03:return peak*progress/.03
++    return peak*.5*(1+math.cos(math.pi*(progress-.03)/.97))
++
++
++def training_receipt(records,status,paid,ceiling):
++    updates=len(records)
++    if not 0<=paid<=ceiling<=1000 or not status['completed'] or status['optimizer_steps']!=updates:
++        raise ValueError('invalid continued ledger or checkpoint status')
++    if not 1<=updates<=MAX_STEPS or [r['step'] for r in records]!=list(range(1,updates+1)):
++        raise ValueError('missing or invalid optimizer steps')
++    if paid<ceiling and updates!=MAX_STEPS:raise ValueError('neither stopping condition reached')
++    changes=sum(r['policy_before']!=r['policy_after'] and r['master_before']!=r['master_after'] for r in records)
++    if not changes:raise ValueError('no verified nonzero policy update')
++    return dict(matched_calls=ceiling,actual_paid_calls=paid,completed_updates=updates,
++                nonzero_policy_changes=changes,stop_reason='matched_paid_budget' if paid==ceiling else 'step_horizon')
++
++
++def verified_receipt(run,paid,ceiling):
++    folder=run/'continued'
++    records=[json.loads(line) for line in (folder/'steps.jsonl').read_text().splitlines()]
++    status=json.loads((folder/'status.json').read_text())
++    if Path(status['policy_checkpoint']).resolve()!=(folder/f'policy-step-{len(records)}').resolve():
++        raise ValueError('unexpected continued checkpoint')
++    if not Path(status['policy_checkpoint']).is_dir():raise ValueError('missing continued checkpoint')
++    return training_receipt(records,status,paid,ceiling)
++
++
++def main():
++    run=Path(os.environ['STEP2_RUN'])
++    spec=json.loads((run/'budget.json').read_text())
++    cache=Responses(run/'responses',spec['max_api_calls'],spec['limits'])
++    receipt=json.loads((run/'locked.json').read_text())
++    ceiling=min(1000,receipt['matched_calls'])
++    replay=None
++    if os.environ.get('STEP2_REPLAY')=='1':
++        from recovery import Recovery
++        folder=run/'continued'
++        archive=run/'continued-interrupted'
++        if (archive.exists() or (folder/'status.json').exists() or spec['max_api_calls']!=5000
++                or cache.count()!=1681 or cache.count('continued')!=72 or ceiling!=618):
++            raise ValueError('unexpected state for this recovery')
++        if (hashlib.sha256((run/'locked.json').read_bytes()).hexdigest()!='247fe7e250a9b17ac595705f12b4550e96910d0d8675f1578cd674fb79b059f5'
++                or hashlib.sha256((run/'policies.pt').read_bytes()).hexdigest()!=receipt['policy_hash']):
++            raise ValueError('frozen policies changed')
++        cfg=json.loads((folder/'config.json').read_text())
++        if hashlib.sha256((run/'graft_train.jsonl').read_bytes()).hexdigest()!=cfg['dataset_sha256']:
++            raise ValueError('train input changed')
++        replay=Recovery(folder)
++        first_paid=replay.prior_paid(cache)
++        folder.rename(archive)
++    def worker(op,emit,**kw):return RLWorkers(op,emit,cache,ceiling)
++    def schedule(peak,step,horizon):
++        if horizon!=MAX_STEPS:raise ValueError('expected 40-step horizon')
++        if replay is not None and step==1:return replay.first['lr']
++        paid=first_paid if replay is not None and step==2 else cache.count('continued')
++        return lr_at_budget(peak,step,horizon,paid,ceiling)
++    train.main(rows_reader=cycle,worker_factory=worker,prompt_builder=prompts,budget_error=BudgetExceeded,
++               budget_done=lambda:cache.count('continued')>=ceiling,budget_lr=schedule,replay=replay,
++               contract=dict(matched_ceiling=ceiling,schedule='3% warmup then cosine by max(step fraction, paid-budget fraction)',
++               ids=[0,1,2,3],reward='valid: (1-alpha)*R-alpha*normalized_cost; invalid: -alpha-0.1',
++               alpha=.15,kappa=5,planner='balanced-v2 four-role rotation'))
++    from protocol import save
++    save(run/'continued-budget.json',verified_receipt(run,cache.count('continued'),ceiling))
++
++
++if __name__=='__main__':main()
+diff --git a/step2/driver.py b/step2/driver.py
+new file mode 100644
+index 0000000..94c4249
+--- /dev/null
++++ b/step2/driver.py
+@@ -0,0 +1,211 @@
++import argparse
++import itertools
++import json
++import math
++import os
++import random
++from collections import Counter
++from pathlib import Path
++
++from executor import Engine,Transport
++from experiment import adapt,blind,load_locked,unique_calls
++from fugu_ultra_repro.conductor import parse_workflow
++from fugu_ultra_repro.graft.features import FrozenEncoder
++from fugu_ultra_repro.graft.fork import eligible
++from heldout_baselines import DIRECT_TASK
++from method import dataset
++from planner import generate,load_plans
++from protocol import checkpoint,read_rows,save,splits
++from responses import Responses
++
++OPS=Path('/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations')
++OP=OPS/'exp1-pure-grpo-base'
++V2=OPS/'p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w'
++BASE=V2/'update/policy-step-60'
++FROZEN=OP/'paired-heldout-9b-s240-98imOOJs'
++ENC=Path('/mnt/shared-storage-user/solution/tangjia/models/sentence-transformers--all-MiniLM-L6-v2')
++LIMITS={'base':0,'aa':0,'probe':800,'bandit':1000,'validation':1000,
++        'rloo-zero':400,'rloo-main':400,'continued':1000,'blind':2600}
++
++
++def budget_audit():
++    # Past workflow structure only, never previous correctness, rewards or answers as selection features.
++    folder=V2/'heldout-final/sft-drgrpo-s60/outcomes'
++    hist=[];direct=0;rows=[]
++    for p in sorted(folder.glob('*.json')):
++        r=json.loads(p.read_text())
++        try:steps=parse_workflow(r['workflow'],range(3))
++        except ValueError:steps=[]
++        route=[s.worker for s in steps]
++        rows.append(dict(task=dict(id=p.stem),seed=7,steps=steps,old=route))
++        ancestors=[]
++        for s in steps:
++            a=set(s.access)
++            for j in s.access:a.update(ancestors[j])
++            ancestors.append(a)
++        lat=sum(2**len(a) for a in ancestors)
++        same=bool(steps and steps[0].subtask==DIRECT_TASK)
++        direct+=len(steps)==1 and same
++        upstream=[k for k in range(len(steps)-1) if eligible(steps,k)]
++        pr=int(bool(steps))+bool(upstream)
++        # Last and the chosen singleton upstream probe already exist; all-API may reuse more.
++        all_extra=sum(bool(ancestors[k]) or k not in ([len(steps)-1]+upstream[:1]) for k in range(len(steps)))
++        hist.append((len(steps),pr,all_extra,lat,int(not same)))
++    if len(hist)!=385:raise ValueError('incomplete historical plan metadata')
++    avg=lambda col:sum(r[col] for r in hist)/len(hist)
++    from method import control
++    base=[r['old'] for r in rows]
++    arms={name:[control(route,name) for route in base] for name in ('base','last','all')}
++    # Sweep the unknown fraction of multistep plans producing a distinct mixed route.
++    # Register two opposite downstream choices for the same upstream switch.
++    order=[i for i,route in enumerate(base) if len(route)>1]
++    random.Random(731).shuffle(order)
++    def scenario(fraction):
++        extra=[v.copy() for v in base];extra_last=[v.copy() for v in arms['last']]
++        for i in order[:math.ceil(len(order)*fraction)]:
++            first=i%(len(base[i])-1)
++            extra[i][first]=3;extra_last[i][first]=3
++        grid={0:dict(arms,mixed=extra,mixed_last=extra_last)}
++        val=unique_calls(rows,grid,None,include_direct=False)
++        return dict(validation=math.ceil(200*val/len(rows)),blind_shared=unique_calls(rows,grid,None))
++    probe=math.ceil(400*avg(1));bandit=math.ceil(400*avg(2))
++    main=min(1000,probe+400)
++    fixed=probe+bandit+800+main
++    scenarios={}
++    for f in (0,.25,.5,1):
++        result=scenario(f)
++        subtotal=fixed+sum(result.values())
++        result.update(total_without_continued_blind=subtotal,
++                      total_with_385_continued_and_3pct_failures=math.ceil(1.03*(subtotal+385)))
++        scenarios[str(f)]=result
++    full=math.ceil(200*avg(3))+sum(r[3]+r[4] for r in hist)
++    bounds=[scenarios['0']['total_without_continued_blind'],scenarios['0.5']['total_with_385_continued_and_3pct_failures']]
++    return dict(stage_limits=LIMITS,global_max=5000,protocol='historical structure with explicit hypothetical route-mix sensitivity',
++                historical=dict(n=len(hist),lengths=Counter(r[0] for r in hist),exact_direct_single=direct),
++                probe=probe,bandit=bandit,continued_train_ceiling=main,stage3_each=400,
++                scenarios=scenarios,expected_total_range=bounds,estimated_headroom=5000-bounds[1],
++                range_assumptions='0 to 50% of multistep plans add a paired mixed upstream route with/without last swap; continued blind adds 0 to 385 unique calls; 3% attempted failures in high scenario. Fractions are assumptions, not measured frequencies.',
++                all_masks_stress_total=math.ceil(1.03*(fixed+full+385)),
++                worst_without_reuse=dict(probe=800,bandit_controls=2400,validation_all_distinct_masks=200*80,
++                    stage3=800,continued_train=1000,blind_all_distinct_masks_plus_direct_and_continued=385*(80+1+5)),
++                sensitivity='Frozen k5/k10 route union is acquired once. k10-only routes can increase acquisition; offline utility rescoring adds zero.',
++                preflight='Global and stage balances must both cover the symbolic locked union before the first blind paid request.')
++
++
++INTERRUPTED_LOCK_SHA='247fe7e250a9b17ac595705f12b4550e96910d0d8675f1578cd674fb79b059f5'
++
++
++def interrupted_continued(run,ledger):
++    from heldout_table import sha
++    lock=run/'locked.json'
++    if sha(lock)!=INTERRUPTED_LOCK_SHA or sha(run/'policies.pt')!=json.loads(lock.read_text())['policy_hash']:
++        raise ValueError('frozen lock or policy digest changed')
++    steps=[json.loads(line) for line in (run/'continued/steps.jsonl').read_text().splitlines()]
++    paid=ledger.count('continued')
++    if ([r['step'] for r in steps]!=list(range(1,13)) or paid!=601 or (run/'continued-budget.json').exists()
++            or any(r['policy_before']==r['policy_after'] or r['master_before']==r['master_after'] for r in steps)):
++        raise ValueError('unexpected interrupted Continued state')
++    return dict(steps_completed=len(steps),paid_attempts=paid)
++
++
++def main():
++    p=argparse.ArgumentParser()
++    p.add_argument('action',choices=['audit','plans','adapt','blind-plans','blind'])
++    p.add_argument('--run',type=Path,required=True);p.add_argument('--max-api-calls',type=int,required=True)
++    p.add_argument('--stage-cap',action='append',default=[],metavar='STAGE=N')
++    p.add_argument('--allow-missing-continued',action='store_true')
++    a=p.parse_args()
++    if a.allow_missing_continued and a.action not in ('blind-plans','blind'):p.error('missing-arm mode is for blind evaluation')
++    missing=None
++    run=a.run.resolve();run.mkdir(exist_ok=True,parents=True)
++    limits=LIMITS.copy()
++    for entry in a.stage_cap:
++        name,sep,value=entry.partition('=')
++        if not sep or name not in LIMITS or not value.isdecimal() or int(value)>LIMITS[name]:
++            p.error('stage cap must lower a known stage limit')
++        limits[name]=min(limits[name],int(value))
++    if not 0<=a.max_api_calls<=5000:p.error('global hard cap must be between 0 and 5000')
++    if a.action=='audit' and a.max_api_calls!=0:p.error('CPU audit requires zero API budget')
++    read_spec=OP/'formal-qwen35-9b-16x8-s240-JwrjZtNS/train.jsonl.gz'
++    if a.action=='audit':
++        parts,audit=splits(read_spec,FROZEN)
++        from heldout_table import sha
++        audit['training_files']={}
++        for name in ('graft_train','graft_val'):
++            path=run/(name+'.jsonl')
++            path.write_text(''.join(json.dumps(t)+'\n' for t in parts[name]))
++            audit['training_files'][name]=sha(path)
++        save(run/'split-audit.json',audit);save(run/'checkpoint.json',checkpoint(BASE))
++        save(run/'budget-audit.json',budget_audit());return
++    # Adaptation reads only the two audited adaptation files. The frozen test
++    # data is opened for execution only after the independent policy lock.
++    from heldout_table import sha
++    manifest=json.loads((run/'preflight/split-audit.json').read_text())
++    parts={}
++    if a.action in ('plans','adapt'):
++        for name,expected in manifest['training_files'].items():
++            path=run/'preflight'/(name+'.jsonl')
++            if sha(path)!=expected:raise ValueError('audited adaptation data changed')
++            parts[name]=[json.loads(l) for l in path.read_text().splitlines()]
++    else:
++        ledger=Responses(run/'responses',a.max_api_calls,limits)
++        if a.allow_missing_continued:
++            missing=interrupted_continued(run,ledger)
++        else:
++            if not (run/'locked.json').exists() or not (run/'continued-budget.json').exists():
++                raise RuntimeError('missing validation or matched-training receipt')
++            from continued import verified_receipt
++            ceiling=json.loads((run/'locked.json').read_text())['matched_calls']
++            actual=verified_receipt(run,ledger.count('continued'),ceiling)
++            if actual!=json.loads((run/'continued-budget.json').read_text()):raise ValueError('continued receipt mismatch')
++        if sha(FROZEN/'test.jsonl.gz')!=manifest['test_sha']:raise ValueError('test panel changed')
++        parts['blind']=read_rows(FROZEN/'test.jsonl.gz')
++    if a.action=='plans':
++        base=checkpoint(BASE)
++        for split in ('graft_train','graft_val'):
++            generate(parts[split],BASE,False,run/'plans'/split,base['fingerprint'])
++        path=run/'graft_train.jsonl'
++        path.write_text(''.join(json.dumps(t)+'\n' for t in parts['graft_train']))
++        return
++    if a.action=='blind-plans':
++        if not (run/'locked.json').exists():raise RuntimeError('missing validation lock')
++        base=checkpoint(BASE)
++        if missing is not None:
++            generate(parts['blind'],BASE,False,run/'plans/blind',base['fingerprint'])
++            return
++        status=json.loads((run/'continued/status.json').read_text())
++        ck=Path(status['policy_checkpoint'])
++        if not status['completed'] or not ck.is_dir():raise ValueError('missing continued checkpoint')
++        generate(parts['blind'],BASE,False,run/'plans/blind',base['fingerprint'])
++        signature={p.name:sha(p) for p in sorted(ck.glob('*.safetensors'))}
++        if not signature:raise ValueError('missing continued weights')
++        generate(parts['blind'],ck,True,run/'plans/continued',signature)
++        return
++    if a.action=='adapt':
++        if sha(run/'graft_train.jsonl')!=manifest['training_files']['graft_train']:
++            raise ValueError('continued training input differs from preflight')
++        ck=json.loads((run/'preflight/checkpoint.json').read_text())['fingerprint']
++        for split,tasks in parts.items():
++            plans=load_plans(tasks,run/'plans'/split)
++            if any(p['id']!=t['id'] or p['expanded'] or p['checkpoint']!=ck
++                   for p,t in zip(plans,tasks)):
++                raise ValueError('saved plan differs from audited contract')
++    spec=dict(max_api_calls=a.max_api_calls,limits=limits)
++    if (run/'budget.json').exists() and json.loads((run/'budget.json').read_text())!=spec:raise ValueError('budget changed')
++    save(run/'budget.json',spec)
++    cache=Responses(run/'responses',a.max_api_calls,limits)
++    transport=Transport(OP,cache);engine=Engine(transport)
++    try:
++        encoder=FrozenEncoder(ENC)
++        def data(split,folder=None,defer=False):
++            return dataset(parts[split],load_plans(parts[split],run/'plans'/(folder or split)),engine,'base',defer=defer)
++        if a.action=='adapt':
++            adapt(run,engine,data('graft_train'),data('graft_val'),encoder,cache)
++        else:
++            if (run/'blind-results.json').exists():raise FileExistsError('blind results already committed')
++            cont=None if missing is not None else data('blind','continued',True)
++            blind(run,engine,data('blind'),cont,load_locked(run,encoder),cache,missing_summary=missing)
++    finally:transport.close()
++
++
++if __name__=='__main__':main()
+diff --git a/step2/executor.py b/step2/executor.py
+new file mode 100644
+index 0000000..b12d294
+--- /dev/null
++++ b/step2/executor.py
+@@ -0,0 +1,141 @@
++import json
++import re
++import threading
++import time
++from pathlib import Path
++
++import httpx
++from fugu_ultra_repro.conductor import execute, parse_workflow, worker_messages
++from fugu_ultra_repro.gateway_workers import options
++from fugu_ultra_repro.workflow import InvalidWorkflow,Step
++from fugu_ultra_repro.graft.utility import Utility
++from heldout_baselines import DIRECT_TASK
++from responses import REFUSAL_1301
++from rollout import SYSTEM, WS_STOPS, WorkerContextOverflow, Workers
++
++
++def response_error(response,messages):
++    try:body=response.text
++    except httpx.ResponseNotRead:body=response.read().decode('utf-8','replace')
++    auth=response.request.headers.get('authorization','').split(' ',1)[-1]
++    if auth:body=body.replace(auth,'[redacted]')
++    for msg in messages:
++        content=msg['content']
++        if content:
++            for form in (content,json.dumps(content,ensure_ascii=False)[1:-1],json.dumps(content)[1:-1]):
++                body=body.replace(form,'[input redacted]')
++    body=re.sub(r'(?i)(bearer\s+|sk-)[a-z0-9._-]+',r'\1[redacted]',body)
++    body=re.sub(r'(?i)("(?:api[_-]?key|token|authorization|password)"\s*:\s*")[^"]*',r'\1[redacted]',body)
++    body=re.sub(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}','[email redacted]',body)
++    return RuntimeError(f'Worker status_code={response.status_code} response={body[:500]}')
++
++
++class Transport(Workers):
++    """Reuse the released local clients, model registry, stream guards and task grader."""
++    def __init__(self,op,cache):
++        super().__init__(op,lambda *_:None,loop_guard=True,taco_max_tokens=6144,diversity_reward=False)
++        spec=json.loads((op/'code/configs/experiment-additional-worker.json').read_text())
++        if spec['model']!='glm-5.3-flash':raise ValueError('unexpected paid worker')
++        self.models={**self.models,3:spec['model']}
++        endpoint=spec['base_url'].rstrip('/')
++        if not endpoint.endswith('/v1'):raise ValueError('expected OpenAI-compatible /v1 endpoint')
++        self.http_clients[3]=httpx.Client(base_url=endpoint[:-3]+'/',
++            headers={'Authorization':'Bearer '+Path(spec['api_key_file']).read_text().strip()},
++            trust_env=False,timeout=300,transport=httpx.HTTPTransport(retries=0))
++        for local_role in (0,1,2):
++            self.http_clients[local_role].event_hooks['response'].append(self.check_local_response)
++        self.limits[3]=4
++        self.gates[3]=threading.BoundedSemaphore(self.limits[3])
++        self.cache=cache
++
++    @staticmethod
++    def check_local_response(response):
++        if response.status_code==200:return
++        try:messages=json.loads(response.request.content).get('messages',[])
++        except (ValueError,httpx.RequestNotRead):messages=[]
++        raise response_error(response,messages)
++
++    def call(self,task,index,role,subtask,context,seed,stage,ceiling):
++        domain=task['domain'];model=self.models[role]
++        messages=[dict(role='system',content=SYSTEM[domain]),*worker_messages(task['question'],subtask,context)]
++        if role==0:
++            messages=[dict(msg,content=' ') if msg['role']=='assistant' and msg['content']=='' else msg
++                      for msg in messages]
++        if role==3:
++            payload=dict(model=model,messages=messages,temperature=.2,max_tokens=self.max_tokens[domain],reasoning_effort='low')
++            def send_paid(reserve_retry):
++                with self.gates[role]:return self._request_raw_buffered(role,payload,300,reserve_retry=reserve_retry)
++            return self.cache.request(stage,task['id'],index,payload,True,send_paid,ceiling,retryable=True)[0]
++        guard=domain!='taco'
++        request=dict(model=model,messages=messages,**options(model).get('extra_body',{}))
++        budget=self.max_tokens[domain]
++        if domain=='taco':
++            count=self.http_clients[role].post('/tokenize',json=request).raise_for_status().json()['count']
++            budget=min(budget,self.context_windows[role]-count)
++            if budget<1:raise WorkerContextOverflow('TACO worker context exhausted')
++        payload=dict(request,max_tokens=budget,temperature=.2,seed=seed+index)
++        if guard:payload['stop']=WS_STOPS
++        taco_guard=not guard and budget>4096
++        stream=taco_guard or (guard and role==1)
++        key=dict(payload,stream=stream)
++        if stream:key['stream_options']={'include_usage':True,'continuous_usage_stats':True}
++        def send():
++            with self.gates[role]:
++                if stream:return self._request_raw_stream(role,payload,guard,300,taco_guard=taco_guard)
++                return self._request_raw_buffered(role,payload,300)
++        return self.cache.request(stage,task['id'],index,key,False,send,ceiling)[0]
++
++    def _request_raw_buffered(self,role,payload,timeout,*,reserve_retry=None):
++        if role!=3:return super()._request_raw_buffered(role,payload,timeout)
++        for delay in (5,15,30,60,None):
++            response=self.http_clients[role].post('/v1/chat/completions',json=payload,timeout=timeout)
++            if response.status_code not in (429,502,503,504) or delay is None or reserve_retry is None:
++                break
++            time.sleep(delay)
++            reserve_retry(response.status_code)
++        if response.status_code!=200:
++            if response.status_code==400:
++                try:body=response.json()
++                except ValueError:body=None
++                error=body.get('error') if isinstance(body,dict) else None
++                if isinstance(error,dict) and error.get('code')=='1301':return REFUSAL_1301
++            raise response_error(response,payload['messages'])
++        data=response.json()
++        choice=data['choices'][0]
++        content=choice['message']['content']
++        if choice['finish_reason'] not in ('stop','length') or not isinstance(content,str):
++            raise RuntimeError('Incomplete GLM worker result')
++        return content,choice['finish_reason'],data.get('usage'),None,'server_final'
++
++
++class Engine:
++    def __init__(self,transport):self.transport=transport
++
++    def branch(self,task,steps,route,seed,stage,base=None,ceiling=None):
++        if len(route)!=len(steps):raise ValueError('unaligned route')
++        signature=[[s.subtask,list(s.access)] for s in steps]
++        if base and (base['id'],base['signature'],base['seed'])!=(task['id'],signature,seed):
++            raise ValueError('base belongs to another problem, plan or sample')
++        if base and list(route)==base['route']:return base
++        answers=[];calls=[]
++        try:
++            for k,(s,w) in enumerate(zip(steps,route)):
++                if base and k<len(base['answers']) and w==base['route'][k] and all(answers[i]==base['answers'][i] for i in s.access):
++                    answer=base['answers'][k]
++                else:
++                    context=[dict(subtask=steps[i].subtask,answer=answers[i]) for i in s.access]
++                    answer=self.transport.call(task,k,w,s.subtask,context,seed,stage,ceiling)
++                answers.append(answer);calls.append(w)
++        except WorkerContextOverflow:
++            pass
++        valid=bool(answers) and len(answers)==len(route)
++        correct=bool(self.transport.score(task,answers[-1])) if valid else False
++        return dict(id=task['id'],signature=signature,seed=seed,route=list(route),calls=calls,
++                    valid=valid,correct=int(correct),answers=answers)
++
++    def direct(self,task,seed,stage):
++        return self.branch(task,[Step(DIRECT_TASK,3,())],[3],seed,stage)
++
++
++def rl_reward(result,utility=Utility(.15,5)):
++    return utility.value(result['correct'],result['calls']) if result['valid'] else -utility.alpha-.1
+diff --git a/step2/experiment.py b/step2/experiment.py
+new file mode 100644
+index 0000000..57f7e31
+--- /dev/null
++++ b/step2/experiment.py
+@@ -0,0 +1,191 @@
++"""Fit on train, lock on validation, then compare all frozen policies on the blinded panel."""
++import hashlib
++import itertools
++import json
++import os
++from pathlib import Path
++
++import numpy as np
++import torch
++from fugu_ultra_repro.graft.certify import BettingLowerCS
++from fugu_ultra_repro.graft.utility import Utility
++from method import (ordered_map,RouteTable,bandit,branch,control,features,fit,gain,matched,probes,refine,rewrite,select)
++from planner import seed_for
++from protocol import ALPHAS,KAPPAS,save
++
++
++def point(alpha,kappa):
++    return f'a{alpha:g}-k{kappa}'
++
++
++def adapt(run,engine,train,val,encoder,cache,rloo_cap=400):
++    if (run/'locked.json').exists():raise FileExistsError('policy lock already exists')
++    torch.manual_seed(7)
++    labs=probes(engine,train)
++    modes=features(train,encoder)
++    def choices_for_row(r):
++        return {a:branch(engine,r,control(r['old'],a),'bandit') for a in ('base','last','all')}
++    train_choices=ordered_map(choices_for_row,train)
++    validation=[RouteTable(engine,r,'validation') for r in val]
++    models={};choices={};locks={};actions={}
++    for alpha,k in itertools.product(ALPHAS,KAPPAS):
++        p=point(alpha,k);u=Utility(alpha,k)
++        actions[p],train_scores=bandit(train,train_choices,val,validation,u)
++        locks[p]={'bandit_train_utility':train_scores,'bandit':actions[p]}
++        for name,f in modes.items():
++            state=fit(train,labs,f,u)
++            winner,curve=select(state,val,validation,u)
++            models[p,name]=(state,winner['theta'])
++            locks[p][name]=dict(selected=winner,curve=curve,hyperparameters=state[3])
++        choose=max(modes,key=lambda m:(locks[p][m]['selected']['projected_crossing'],
++                   locks[p][m]['selected']['mean'],locks[p][m]['selected']['validation_lb'],m=='struct-only'))
++        choices[p]=choose
++        locks[p]['selected_features']=choose
++    for alpha,stage in [(0.,'rloo-zero'),(.15,'rloo-main')]:
++        p=point(alpha,5)
++        state,log=refine(engine,train,models[p,choices[p]][0],Utility(alpha,5),stage,rloo_cap,cache,run/(stage+'.pt'))
++        if rloo_cap>=400 and not log:raise RuntimeError('RLOO produced no complete task minibatch')
++        winner,curve=select(state,val,validation,Utility(alpha,5))
++        models[p,'rloo']=(state,winner['theta'])
++        locks[p]['rloo']=dict(selected=winner,curve=curve,updates=log,attempts=cache.count(stage))
++    tmp=run/'policies.tmp'
++    packed={}
++    for key,((f,sc,model,h),theta) in models.items():
++        packed[key]=dict(features=f.state(),mean=sc.mean,scale=sc.scale,params=model.state_dict(),head=h,theta=theta)
++    torch.save(dict(models=packed,choices=choices,actions=actions),tmp)
++    tmp.replace(run/'policies.pt')
++    save(run/'locked.json',dict(points=locks,matched_calls=min(1000,cache.count('probe')+cache.count('rloo-main')),
++        probe_labels=len(labs),aa_samples=sum(a is not None for _,_,_,a in labs),
++        policy_hash=hashlib.sha256((run/'policies.pt').read_bytes()).hexdigest()))
++    return models,choices,actions
++
++
++def load_locked(run,encoder):
++    from fugu_ultra_repro.graft.features import restore_features,Standardizer
++    from fugu_ultra_repro.graft.residual import Residual
++    path=run/'policies.pt'
++    if hashlib.sha256(path.read_bytes()).hexdigest()!=json.loads((run/'locked.json').read_text())['policy_hash']:
++        raise ValueError('policy checkpoint changed after validation')
++    packed=torch.load(path,map_location='cpu',weights_only=False);models={}
++    for key,r in packed['models'].items():
++        f=restore_features(r['features'],encoder=encoder)
++        sc=Standardizer();sc.mean,sc.scale=r['mean'],r['scale']
++        model=Residual(len(sc.mean),(3,),.5,.1)
++        model.load_state_dict(r['params'])
++        models[key]=((f,sc,model,r['head']),r['theta'])
++    return models,packed['choices'],packed['actions']
++
++
++def routes(data,models,choices,actions,alpha,kappa):
++    p=point(alpha,kappa);arms={'Base':[r['old'] for r in data]}
++    for a in ('last','all'):
++        arms[a+'-API']=[control(r['old'],a) for r in data]
++    arms['Domain-Bandit']=[control(r['old'],actions[p][r['task']['domain']]) for r in data]
++    for mode in ('struct-only','frozen-pca-16','rloo'):
++        if (p,mode) not in models:continue
++        state,theta=models[p,mode]
++        arms[mode]=[rewrite(state,r,theta) for r in data]
++    arms['val-selected']=arms[choices[p]]
++    arms['Rate-Matched']=matched(data,arms['val-selected'])
++    if 'rloo' in arms:arms['Rate-Matched-RLOO']=matched(data,arms['rloo'])
++    return arms
++
++
++def summary(rows,u):
++    return dict(n=len(rows),accuracy=float(np.mean([r['correct'] for r in rows])),
++        cost=float(np.mean([u.cost(r['calls']) for r in rows])),
++        utility=float(np.mean([u.value(r['correct'],r['calls']) for r in rows])),
++        valid=sum(r['valid'] for r in rows),paid_steps=sum(r['calls'].count(3) for r in rows))
++
++
++def certificates(base,proposed,u,order):
++    cs=BettingLowerCS(delta=.05)
++    for i in order:
++        # Condition only on the pre-outcome routing decision, never on realized correctness.
++        if proposed[i]['route']!=base[i]['route']:
++            cs.update(gain(u,base[i],proposed[i]))
++    return cs.result()
++
++
++def unique_calls(data,tables,continued,*,include_direct=True):
++    """Symbolic preflight upper bound: equal dependency trees imply equal payloads/results."""
++    paid=set()
++    from heldout_baselines import DIRECT_TASK
++    def keys(r,route,steps):
++        prev=[]
++        for k,(w,s) in enumerate(zip(route,steps)):
++            deps=tuple((steps[i].subtask,prev[i]) for i in s.access)
++            key=(r['task']['id'],r['seed'],k,w,s.subtask,deps)
++            prev.append(key)
++            if w==3:paid.add(key)
++    from fugu_ultra_repro.workflow import Step
++    for i,r in enumerate(data):
++        if include_direct:keys(r,[3],[Step(DIRECT_TASK,3,())])
++        for arms in tables.values():
++            for seq in arms.values():keys(r,seq[i],r['steps'])
++        if continued:keys(r,continued[i]['old'],continued[i]['steps'])
++    return len(paid)
++
++
++def blind(run,engine,data,continued,states,cache,*,missing_summary=None):
++    if (continued is None)!=(missing_summary is not None):raise ValueError('missing Continued requires explicit interruption summary')
++    if continued is not None and (len(continued)!=len(data) or any(a['task']['id']!=b['task']['id'] for a,b in zip(data,continued))):
++        raise ValueError('continued policy blind IDs differ')
++    models,choices,actions=states
++    grid={(a,k):routes(data,models,choices,actions,a,k) for a,k in itertools.product(ALPHAS,KAPPAS)}
++    bound=unique_calls(data,grid,continued)
++    nominal=unique_calls(data,{p:v for p,v in grid.items() if p[1]==5},continued)
++    marker=dict(upper=bound,ids=[r['task']['id'] for r in data],
++                lock_sha256=hashlib.sha256((run/'locked.json').read_bytes()).hexdigest())
++    metadata={}
++    if missing_summary is not None:
++        metadata=dict(continued_arm='missing_interrupted_step13_http429',continued_training=missing_summary)
++        marker.update(metadata)
++    if not (run/'blind-start.json').exists():
++        available=min(cache.maximum-cache.count(),cache.limits['blind']-cache.count('blind'))
++        save(run/'blind-budget-preflight.json',dict(global_remaining=cache.maximum-cache.count(),
++             stage_remaining=cache.limits['blind']-cache.count('blind'),upper=bound,k5_upper=nominal,
++             k10_only_symbolic_keys=bound-nominal,sufficient=bound<=available,**metadata))
++        if bound>available:raise RuntimeError(f'blind preflight requires at most {bound} attempts, only {available} available; no blind calls dispatched')
++        save(run/'blind-start.json',marker)
++    elif json.loads((run/'blind-start.json').read_text())!=marker:
++        raise ValueError('blind lock or panel changed')
++    def acquire(item):
++        i,row=item
++        direct=engine.direct(row['task'],row['seed'],'blind')
++        cont=None
++        if continued is not None:
++            c=continued[i]
++            cont=engine.branch(c['task'],c['steps'],c['old'],c['seed'],'blind')
++        wanted={tuple(seqs[i]) for arms in grid.values() for seqs in arms.values()}
++        unique={route:branch(engine,row,list(route),'blind') for route in sorted(wanted)}
++        return direct,cont,unique
++    direct,cont,unique=zip(*ordered_map(acquire,enumerate(data)))
++    order=np.random.default_rng(731).permutation(len(data))
++    outputs={}
++    after_acquisition=cache.count()
++    for (alpha,k),arms in grid.items():
++        u=Utility(alpha,k);rows_by_arm={'Single-API':direct}
++        if continued is not None:rows_by_arm['Continued-DrGRPO']=cont
++        for name,seqs in arms.items():
++            values=[]
++            for i,(r,a) in enumerate(zip(data,seqs)):
++                key=tuple(a)
++                values.append(unique[i][key])
++            rows_by_arm[name]=values
++        score={name:summary(v,u) for name,v in rows_by_arm.items()}
++        frontier=[n for n,s in score.items() if not any(t['accuracy']>=s['accuracy'] and t['cost']<=s['cost']
++                  and (t['accuracy']>s['accuracy'] or t['cost']<s['cost']) for t in score.values())]
++        def paired(v):
++            return [dict(id=r['id'],route=r['route'],calls=r['calls'],valid=r['valid'],correct=r['correct']) for r in v]
++        outputs[point(alpha,k)]=dict(scores=score,pareto=frontier,
++            by_domain={d:{name:summary([x for r,x in zip(data,v) if r['task']['domain']==d],u)
++                       for name,v in rows_by_arm.items()} for d in sorted({r['task']['domain'] for r in data})},
++            certification={name:certificates(rows_by_arm['Base'],rows_by_arm[name],u,order)
++                           for name in ('val-selected','rloo') if name in rows_by_arm},
++            paired={name:paired(v) for name,v in rows_by_arm.items()})
++    if cache.count()!=after_acquisition:raise RuntimeError('paid call during offline sensitivity analysis')
++    save(run/'blind-results.json',dict(points=outputs,primary='a0.15-k5/rloo',order=order.tolist(),
++              certificate_scope='pointwise per prelocked policy; primary prespecified',budget=cache.audit(),
++              sensitivity_relabel_paid_attempts=cache.count()-after_acquisition,**metadata))
++    return outputs
+diff --git a/step2/method.py b/step2/method.py
+new file mode 100644
+index 0000000..c264094
+--- /dev/null
++++ b/step2/method.py
+@@ -0,0 +1,206 @@
++import copy
++from concurrent.futures import ThreadPoolExecutor
++import hashlib
++import itertools
++from collections import Counter,defaultdict
++
++import numpy as np
++import torch
++from fugu_ultra_repro.conductor import parse_workflow
++from fugu_ultra_repro.graft.certify import BettingLowerCS
++from fugu_ultra_repro.graft.features import FrozenPCAFeatures,HashedFeatures,Standardizer
++from fugu_ultra_repro.graft.fork import eligible
++from fugu_ultra_repro.graft.head import BayesianHead
++from fugu_ultra_repro.graft.residual import Residual
++from fugu_ultra_repro.graft.rl import apply_batch,task_loss
++from fugu_ultra_repro.graft.utility import Utility
++
++from planner import seed_for
++from responses import BudgetExceeded
++
++
++def ordered_map(fn,items):
++    with ThreadPoolExecutor(max_workers=16) as pool:
++        return list(pool.map(fn,items))
++
++
++def dataset(tasks,plans,engine,stage,*,defer=False):
++    if len(tasks)!=len(plans):raise ValueError('incomplete plans')
++    def build(pair):
++        task,plan=pair
++        if plan['id']!=task['id']:raise ValueError('misaligned plan')
++        steps=parse_workflow(plan['text'],range(4 if plan['expanded'] else 3)) if plan['valid'] else []
++        if len(steps)!=len(plan['probs']):raise ValueError('missing role logprobs')
++        old=[s.worker for s in steps];seed=seed_for(task)
++        base=None if defer else engine.branch(task,steps,old,seed,stage)
++        return dict(task=task,steps=steps,old=old,probs=plan['probs'],base=base,seed=seed)
++    return ordered_map(build,zip(tasks,plans))
++
++
++def gain(u,stay,swap):
++    return u.difference(stay['correct'],stay['calls'],swap['correct'],swap['calls'])
++
++
++def branch(engine,row,route,stage,ceiling=None):
++    return engine.branch(row['task'],row['steps'],route,row['seed'],stage,row['base'],ceiling)
++
++
++def probes(engine,rows):
++    def probe_one(item):
++        i,r=item
++        labs=[]
++        steps=r['steps'];old=r['old']
++        if not old:return []
++        upstream=[k for k in range(len(old)-1) if eligible(steps,k)]
++        ks=[len(old)-1]
++        if upstream:ks.append(upstream[r['seed']%len(upstream)])
++        for k in ks:
++            new=old.copy();new[k]=3
++            swap=branch(engine,r,new,'probe')
++            aa=None
++            if int.from_bytes(hashlib.sha256(f"{r['task']['id']}:{k}".encode()).digest()[:4],'big')%100<15:
++                repeat=engine.branch(r['task'],steps,old,r['seed']+100000000,'aa')
++                aa=repeat['correct']-r['base']['correct']
++            labs.append((i,k,swap,aa))
++        return labs
++    return [lab for group in ordered_map(probe_one,enumerate(rows)) for lab in group]
++
++
++def features(train,encoder):
++    texts=[text for r in train for text in [r['task']['question'],*[s.subtask for s in r['steps']]]]
++    pca=FrozenPCAFeatures(encoder,range(3),16).fit_train(texts,split='train')
++    pca.schema='grouped'
++    return {'struct-only':HashedFeatures(range(3),0,'grouped'),'frozen-pca-16':pca}
++
++
++def matrix(f,r):
++    return np.asarray([f(r['task']['question'],r['steps'],k,p) for k,p in enumerate(r['probs'])])
++
++
++def fit(train,labs,f,u):
++    f=copy.copy(f);f.delta_cost=(u.kappa-1)/u.maximum
++    raw=[matrix(f,r) for r in train]
++    x=np.stack([raw[i][k] for i,k,_,_ in labs])
++    scaler=Standardizer().fit(x)
++    aa=[(1-u.alpha)*a for _,_,_,a in labs if a is not None]
++    noise=np.var(aa,ddof=1) if len(aa)>1 else 0.
++    head=BayesianHead.grouped(f,noise,empirical_bayes=True)
++    head.fit(scaler.transform(x),[gain(u,train[i]['base'],swap) for i,_,swap,_ in labs])
++    model=Residual(x.shape[1],(3,),.5,.1,{3:head})
++    return f,scaler,model,head.evidence_params
++
++
++def rewrite(policy,row,theta):
++    if not row['steps'] or theta==1e6:return list(row['old'])
++    f,scaler,model,_=policy
++    with torch.no_grad():
++        return model.rewrite(scaler.transform(matrix(f,row)),row['old'],threshold=theta)[0]
++
++
++class RouteTable(dict):
++    """Evaluate a requested route once, sharing its worker responses with all arms."""
++    def __init__(self,engine,row,stage):
++        super().__init__({tuple(row['old']):row['base']})
++        self.engine,self.row,self.stage=engine,row,stage
++
++    def __missing__(self,route):
++        value=branch(self.engine,self.row,list(route),self.stage)
++        self[route]=value
++        return value
++
++
++def select(policy,rows,tables,u):
++    candidates=[]
++    for theta in (-.10,-.025,0.,.025,.10,.25,1e6):
++        plans=[tuple(rewrite(policy,r,theta)) for r in rows]
++        diffs=[gain(u,r['base'],t[a]) for r,t,a in zip(rows,tables,plans)]
++        # Validation is for tuning. The independent fixed blind order provides the certificate.
++        mean=float(np.mean(diffs));sd=float(np.std(diffs))
++        cs=BettingLowerCS(delta=.05)
++        for d,a,r in zip(diffs,plans,rows):
++            if a!=tuple(r['old']):cs.update(d)
++        stats=cs.result()
++        # Validation-only forecast of log growth at 385 tasks. No validation
++        # observation is repeated as evidence in the independent certificate.
++        projected_log=stats['log_capital_null']*385/len(rows)
++        candidates.append(dict(theta=theta,mean=mean,sd=sd,validation_lb=stats['final_lb'],
++                               n_swaps=stats['n_s'],projected_log=projected_log,
++                               projected_crossing=bool(projected_log>np.log(1/.05))))
++    eligible=[v for v in candidates if v['projected_crossing'] and v['mean']>0]
++    best=max(eligible,key=lambda v:(v['mean'],v['validation_lb'],v['theta'])) if eligible else candidates[-1]
++    return best,candidates
++
++
++def matched(rows,target,seed=7):
++    buckets=defaultdict(list);quota=Counter()
++    for i,(r,a) in enumerate(zip(rows,target)):
++        for k,(w,new) in enumerate(zip(r['old'],a)):
++            slot=(w,k==len(a)-1)
++            buckets[slot].append((i,k))
++            quota[slot]+=new==3
++    rng=np.random.default_rng(seed)
++    out=[list(r['old']) for r in rows]
++    for slot,items in sorted(buckets.items()):
++        for j in rng.permutation(len(items))[:quota[slot]]:
++            i,k=items[j];out[i][k]=3
++    return out
++
++
++def control(route,action):
++    if action=='base' or not route:return route
++    if action=='last':return [*route[:-1],3]
++    if action=='all':return [3]*len(route)
++    raise ValueError(action)
++
++
++def bandit(train,train_choices,val,tables,u):
++    # Estimate all three arms on train; choose between its best action and fallback on validation.
++    policy={};train_scores={}
++    for domain in sorted({r['task']['domain'] for r in train}):
++        scores={a:np.mean([u.value(v[a]['correct'],v[a]['calls']) for r,v in zip(train,train_choices)
++                           if r['task']['domain']==domain]) for a in ('base','last','all')}
++        order=sorted(scores,key=lambda a:-scores[a])
++        def vscore(a):
++            subset=[t[tuple(control(r['old'],a))] for r,t in zip(val,tables) if r['task']['domain']==domain]
++            return np.mean([u.value(x['correct'],x['calls']) for x in subset])
++        policy[domain]=max(order,key=vscore)
++        train_scores[domain]={k:float(v) for k,v in scores.items()}
++    return policy,train_scores
++
++
++def refine(engine,train,state,u,stage,cap,cache,checkpoint=None):
++    torch.manual_seed(71)
++    f,sc,m,h=state
++    pol=copy.deepcopy(m);ref=copy.deepcopy(m).eval().requires_grad_(False)
++    opt=torch.optim.Adam(pol.parameters(),lr=.003)
++    rng=np.random.default_rng(409)
++    valid=[r for r in train if r['old']]
++    log=[]
++    if checkpoint is not None and checkpoint.exists():
++        saved=torch.load(checkpoint,map_location='cpu',weights_only=False)
++        if saved['cap']!=cap or saved['stage']!=stage:raise ValueError('incompatible RLOO resume')
++        pol.load_state_dict(saved['policy']);opt.load_state_dict(saved['optimizer'])
++        torch.set_rng_state(saved['torch_rng']);rng.bit_generator.state=saved['task_rng'];log=saved['log']
++    for attempt in range(len(log),400):
++        if cache.count(stage)>=cap:break
++        losses=[]
++        try:
++            for i in rng.choice(len(valid),size=8,replace=len(valid)<8):
++                r=valid[i];x=sc.transform(matrix(f,r))
++                def evaluate(a):
++                    v=branch(engine,r,a,stage,cap)
++                    return u.value(v['correct'],v['calls'])
++                base=r['base']
++                loss,_=task_loss(pol,ref,x,r['old'],u.value(base['correct'],base['calls']),evaluate,G=4)
++                losses.append(loss)
++        except BudgetExceeded:
++            if cache.count(stage)<cap:raise
++            break
++        apply_batch(opt,losses)
++        log.append(dict(update=len(log)+1,paid=cache.count(stage)))
++        if checkpoint is not None:
++            temp=checkpoint.with_suffix('.tmp')
++            torch.save(dict(policy=pol.state_dict(),optimizer=opt.state_dict(),log=log,torch_rng=torch.get_rng_state(),
++                            task_rng=rng.bit_generator.state,stage=stage,cap=cap),temp)
++            temp.replace(checkpoint)
++    return (f,sc,pol,h),log
+diff --git a/step2/planner.py b/step2/planner.py
+new file mode 100644
+index 0000000..b7c7c9e
+--- /dev/null
++++ b/step2/planner.py
+@@ -0,0 +1,93 @@
++import hashlib
++import re
++from pathlib import Path
++
++import torch
++from fugu_ultra_repro.conductor import parse_workflow
++from fugu_ultra_repro.workflow import InvalidWorkflow
++from p05 import render
++from protocol import save
++
++
++def content(task,expanded):
++    base=render(task,'balanced-v2')
++    if not expanded:return base
++    anchor='Model 0\nModel 1\nModel 2'
++    # Only edit the system's worker list and demos, never the question.
++    marker='__STEP2_FOUR_ROLE_QUESTION_SLOT__'
++    template=render(dict(task,question=marker),'balanced-v2')
++    head,tail=template.split(marker)
++    shift=int(hashlib.sha256(task['id'].encode()).hexdigest()[:16],16)%4
++    templates=iter(((0,), (1,2), (3,0,1)))
++    def rewrite(match):
++        values=[(w+shift)%4 for w in next(templates)]
++        return 'model_id = '+str(values)
++    head,n=re.subn(r'(?m)^model_id = \[[0-2, ]+\]$',rewrite,head,count=3)
++    if n!=3 or tail.count(anchor)!=1:raise ValueError('balanced template changed')
++    return head+task['question']+tail.replace(anchor,anchor+'\nModel 3',1)
++
++
++def role_logps(text,suffix,decode,logprobs,roles):
++    match=re.search(r'(?m)^\s*model[ _]id\s*=\s*\[([^\]]*)\]',text)
++    if match is None:raise ValueError('missing role sequence')
++    digits=list(re.finditer(r'\d+',match[1]))
++    if [int(d[0]) for d in digits]!=roles:raise ValueError('role token alignment failed')
++    ends=[0]
++    for k in range(len(suffix)):
++        ends.append(len(decode(suffix[:k+1])))
++        if ends[-1]>=match.end(1):break
++    result=[]
++    for d in digits:
++        a,b=match.start(1)+d.start(),match.start(1)+d.end()
++        idx=[k for k in range(len(ends)-1) if ends[k]<b and ends[k+1]>a]
++        if not idx:raise ValueError('missing log probability')
++        result.append(float(sum(logprobs[k] for k in idx)))
++    return result
++
++
++def seed_for(task):
++    return 7+int(hashlib.sha256(task['id'].encode()).hexdigest()[:7],16)
++
++
++def generate(tasks,ck,expanded,directory,checkpoint_hash):
++    import json
++    from transformers import AutoModelForCausalLM,AutoTokenizer
++    from train import planner_stop_token_ids
++    directory.mkdir(exist_ok=True,parents=True)
++    tok=AutoTokenizer.from_pretrained(ck,local_files_only=True)
++    model=None
++    for task in tasks:
++        path=directory/(hashlib.sha256(task['id'].encode()).hexdigest()+'.json')
++        prompt=tok.apply_chat_template([{'role':'user','content':content(task,expanded)}],tokenize=False,
++                 add_generation_prompt=True,enable_thinking=False)
++        seed=seed_for(task)
++        contract=dict(id=task['id'],checkpoint=checkpoint_hash,expanded=expanded,seed=seed,
++                      prompt_sha=hashlib.sha256(prompt.encode()).hexdigest())
++        if path.exists():
++            row=json.loads(path.read_text())
++            if any(row[k]!=v for k,v in contract.items()):raise ValueError('stale plan')
++            continue
++        if model is None:
++            model=AutoModelForCausalLM.from_pretrained(ck,local_files_only=True,dtype=torch.bfloat16,
++                   attn_implementation='sdpa').to('cuda').eval()
++        inp=tok(prompt,return_tensors='pt',add_special_tokens=False).to('cuda')
++        if inp.input_ids.shape[1]+1024>8192:raise ValueError(f"planner context overflow at {task['id']}")
++        torch.manual_seed(seed)
++        with torch.inference_mode():
++            gen=model.generate(**inp,max_new_tokens=1024,do_sample=True,temperature=1.,top_k=0,top_p=1.,
++                    return_dict_in_generate=True,output_logits=True,pad_token_id=tok.eos_token_id,
++                    eos_token_id=planner_stop_token_ids(model.config,tok))
++            ids=gen.sequences[0,inp.input_ids.shape[1]:].tolist()
++            decode=lambda v:tok.decode(v,skip_special_tokens=True,clean_up_tokenization_spaces=False)
++            text=decode(ids)
++            try:steps=parse_workflow(text,range(4 if expanded else 3))
++            except InvalidWorkflow:steps=[]
++            logps=[x[0].float().log_softmax(-1)[i].item() for x,i in zip(gen.logits,ids)] if steps else []
++            probs=role_logps(text,ids,decode,logps,[s.worker for s in steps]) if steps else []
++        save(path,dict(contract,text=text,probs=probs,valid=bool(steps)))
++    return load_plans(tasks,directory)
++
++
++def load_plans(tasks,directory):
++    import json
++    return [json.loads((directory/(hashlib.sha256(t['id'].encode()).hexdigest()+'.json')).read_text()) for t in tasks]
+diff --git a/step2/protocol.py b/step2/protocol.py
+new file mode 100644
+index 0000000..12dbe4c
+--- /dev/null
++++ b/step2/protocol.py
+@@ -0,0 +1,74 @@
++"""Frozen four-domain protocol and signed manifests. No services are contacted here."""
++import gzip
++import hashlib
++import itertools
++import json
++import os
++from collections import Counter
++from pathlib import Path
++from uuid import uuid4
++
++from heldout_table import PROTOCOL_SHA, sha
++from sft_warmstart import DOMAINS, digest, select_pool
++
++POOL='32a980d616494f327785e71ee956ea98af19abcb7abbdfd9061bbeaac515362e'
++WEIGHTS='4ee0cdd3fc3e347e8328845752d7c865754b0b97ccadfa5a2f0eba210f34618f'
++PROTOCOL='step2-4dom-v1'
++ALPHAS=(0.,.05,.15,.30)
++KAPPAS=(5,10)
++
++
++def save(path,obj):
++    path=Path(path)
++    path.parent.mkdir(exist_ok=True,parents=True)
++    tmp=path.with_name(path.name+'.'+uuid4().hex+'.tmp')
++    tmp.write_text(json.dumps(obj,ensure_ascii=False,sort_keys=True,allow_nan=False)+'\n')
++    os.replace(tmp,path)
++
++
++def read_rows(path):
++    with gzip.open(path,'rt') as file:
++        return [json.loads(line) for line in file]
++
++
++def validate(parts):
++    intersections={}
++    for a,b in itertools.combinations(parts,2):
++        ids={r['id'] for r in parts[a]} & {r['id'] for r in parts[b]}
++        ta={' '.join(r['question'].split()) for r in parts[a]}
++        tb={' '.join(r['question'].split()) for r in parts[b]}
++        intersections[a+'/'+b]={'id':len(ids),'question':len(ta&tb)}
++        if ids or ta&tb:raise ValueError(f'leakage between {a} and {b}')
++    for name,rows in parts.items():
++        if len({r['id'] for r in rows})!=len(rows):raise ValueError(f'duplicate ID in {name}')
++    return intersections
++
++
++def splits(train_file,frozen):
++    if sha(frozen/'protocol.json')!=PROTOCOL_SHA:raise ValueError('changed heldout manifest')
++    meta=json.loads((frozen/'protocol.json').read_text())
++    if sha(train_file)!=meta['train_sha256'] or sha(frozen/'test.jsonl.gz')!=meta['test_sha256']:
++        raise ValueError('dataset checksum changed')
++    train,blind=read_rows(train_file),read_rows(frozen/'test.jsonl.gz')
++    pool=select_pool(train,blind)
++    if len(train)!=3840 or len(blind)!=385 or digest([r['id'] for r in pool])!=POOL:
++        raise ValueError('unexpected frozen split')
++    parts=dict(rl_prefix=train[:960],sft_pool=pool,graft_train=[],graft_val=[],blind=blind)
++    used={r['id'] for r in train[:960]+pool}
++    count=Counter()
++    for row in train:
++        if row['id'] in used:continue
++        d=row['domain'];i=count[d];count[d]+=1
++        if i<150:parts['graft_train' if i<100 else 'graft_val'].append(row)
++    if count!=dict.fromkeys(DOMAINS,570):raise ValueError('unexpected eligible population')
++    audit=dict(overlap=validate(parts),train_sha=meta['train_sha256'],test_sha=meta['test_sha256'],
++               sets={k:dict(n=len(v),domains=Counter(r['domain'] for r in v),ids_sha=digest([r['id'] for r in v])) for k,v in parts.items()})
++    return parts,audit
++
++
++def checkpoint(path):
++    weights=sorted(path.glob('*.safetensors'))
++    hashes={p.name:sha(p) for p in weights}
++    actual=hashlib.sha256(''.join(n+h for n,h in hashes.items()).encode()).hexdigest()
++    if actual!=WEIGHTS:raise ValueError('not the locked sft-drgrpo-s60 checkpoint')
++    return dict(directory=str(path),sha256=hashes,fingerprint=actual)
+diff --git a/step2/recovery.py b/step2/recovery.py
+new file mode 100644
+index 0000000..37c6454
+--- /dev/null
++++ b/step2/recovery.py
+@@ -0,0 +1,80 @@
++"""Replay the interrupted two-step prefix without resampling either batch."""
++import json
++import math
++import time
++
++from train import BATCH,G,MICRO
++
++
++def records(folder,name):
++    return [json.loads(line) for line in (folder/(name+'.jsonl')).read_text().splitlines()]
++
++
++class Recovery:
++    def __init__(self,folder):
++        steps=records(folder,'steps')
++        if len(steps)!=1 or steps[0]['step']!=1:
++            raise ValueError('expected one completed update')
++        self.first=steps[0]
++        self.micro_order=[r['microbatch'] for r in records(folder,'microbatches') if r['step']==1]
++        if sorted(self.micro_order)!=list(range(BATCH//MICRO)):
++            raise ValueError('incomplete first-step backward order')
++        self.plans=self.index(folder,'sampled-plans')
++        self.outcomes=self.index(folder,'trajectories')
++        ids=set(range(BATCH))
++        if set(self.plans[1])!=ids or set(self.plans[2])!=ids or set(self.outcomes[1])!=ids or ids-set(self.outcomes[2])!={82}:
++            raise ValueError('unexpected interrupted candidate set')
++        self.matched=False
++
++    @staticmethod
++    def index(folder,name):
++        batches={1:{},2:{}}
++        for r in records(folder,name):
++            i=r['candidate'];batch=batches[r['step']]
++            if not 0<=i<BATCH or i in batch:raise ValueError('duplicate or invalid candidate')
++            batch[i]=r
++        return batches
++
++    def verify_update(self,before,master_before,after,master_after,lr):
++        for field,value in [('policy_before',before),('master_before',master_before),
++                            ('policy_after',after),('master_after',master_after),('lr',lr)]:
++            if self.first[field]!=value:raise RuntimeError('reconstructed first update differs: '+field)
++        self.matched=True
++
++    def dispatch(self,client,worker,events,tok,rows,prompts,step,seed,stream,emit,*unused):
++        try:
++            if step==2 and not self.matched:raise RuntimeError('unverified first update')
++            plans=self.plans[step];saved=self.outcomes[step]
++            tokens=[plans[i]['token_ids'] for i in range(BATCH)]
++            for i,ids in enumerate(tokens):
++                plan=plans[i];row=rows[i//G]
++                if row['id']!=plan['task_id'] or not ids:raise ValueError('misaligned saved plan')
++                if i in saved:
++                    r=saved[i]
++                    if (r['task_id']!=row['id'] or r['domain']!=row['domain'] or not math.isfinite(r['reward'])
++                            or r['workflow']!=tok.decode(ids,skip_special_tokens=True)):
++                        raise ValueError('saved trajectory differs from sampled plan')
++            events.put(('sampled',(time.monotonic(),tokens)))
++            for i,ids in enumerate(tokens):
++                emit('sampled-plans',plans[i])
++                if i in saved:
++                    result=saved[i]
++                    emit('trajectories',result)
++                else:
++                    result,_=worker.execute(step,i,rows[i//G],tok.decode(ids,skip_special_tokens=True),stream)
++                events.put(('score',(i,ids,result,time.monotonic())))
++        except BaseException as exc:
++            events.put(('error',exc))
++
++    def prior_paid(self,cache):
++        # Batches have disjoint tasks. The original scheduler read this count before sampling step 2.
++        task_steps={p['task_id']:step for step,plans in self.plans.items() for p in plans.values()}
++        if len(task_steps)!=2*BATCH//G:raise ValueError('replay batches overlap')
++        with cache.connection() as con:
++            keys=con.execute("select key from attempts where stage='continued' order by rowid").fetchall()
++        order=[]
++        for key, in keys:
++            response=json.loads((cache.root/key[:2]/(key+'.json')).read_text())
++            order.append(task_steps[response['request'][1]])
++        if order!=sorted(order):raise ValueError('cannot establish historical paid prefix')
++        return order.count(1)
+diff --git a/step2/responses.py b/step2/responses.py
+new file mode 100644
+index 0000000..d7c0da1
+--- /dev/null
++++ b/step2/responses.py
+@@ -0,0 +1,127 @@
++"""Content-addressed responses. Global and stage budgets count every attempted paid request."""
++import contextlib
++import fcntl
++import hashlib
++import json
++import os
++import sqlite3
++import tempfile
++import threading
++from pathlib import Path
++
++from protocol import PROTOCOL
++
++
++REFUSAL_1301=('', 'content_filter_1301', None, '1301', 'provider_refusal')
++
++
++class BudgetExceeded(RuntimeError):
++    pass
++
++
++def canonical(value):
++    return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False,ensure_ascii=False).encode()
++
++
++class Responses:
++    def __init__(self,root,max_api_calls,limits):
++        if type(max_api_calls)!=int or max_api_calls<0 or any(type(v)!=int or v<0 for v in limits.values()):
++            raise ValueError('explicit nonnegative request limits required')
++        self.root=Path(root)
++        self.root.mkdir(parents=True,exist_ok=True)
++        self.db=self.root/'requests.sqlite'
++        with self.connection() as con:
++            con.execute('create table if not exists policy(id integer primary key, spec blob not null)')
++            con.execute('create table if not exists attempts(stage text, key text)')
++            con.execute('create index if not exists stage_idx on attempts(stage)')
++            con.execute('create table if not exists hits(stage text primary key, n integer not null)')
++            con.execute('create table if not exists refusals(stage text, task text, source text)')
++            con.execute('create table if not exists retries(stage text, key text, status integer)')
++            self.replay_key=None
++            receipt=self.root.parent/'probe-replay-79.json'
++            if receipt.exists():
++                r=json.loads(receipt.read_text())
++                rows=con.execute('select stage,key from attempts where rowid in (?,?) order by rowid',
++                                 (r['paid_before'],r['paid_after'])).fetchall()
++                if (r['run']!=self.root.parent.name or r['stage']!='probe' or r['paid_after']!=r['paid_before']+1
++                        or r['status_code']!=400 or r['provider_error_code']!='1301' or r['successful_response_cached']
++                        or json.loads(r['response_excerpt'])['error']['code']!='1301'
++                        or rows!=[('probe',r['request_sha256'])]*2):
++                    raise ValueError('diagnostic refusal receipt does not match paid ledger')
++                self.replay_key=r['request_sha256']
++            spec=canonical([max_api_calls,limits])
++            con.execute('insert or ignore into policy values(1,?)',(spec,))
++            if con.execute('select spec from policy where id=1').fetchone()[0]!=spec:
++                raise ValueError('budget contract changed across restart')
++        self.maximum,self.limits=max_api_calls,dict(limits)
++
++    @contextlib.contextmanager
++    def connection(self):
++        con=sqlite3.connect(self.db,timeout=90)
++        try:
++            with con:yield con
++        finally:con.close()
++
++    def count(self,stage=None):
++        with self.connection() as con:
++            if stage is None:return con.execute('select count(*) from attempts').fetchone()[0]
++            return con.execute('select count(*) from attempts where stage=?',(stage,)).fetchone()[0]
++
++    def audit(self):
++        with self.connection() as con:
++            attempts=dict(con.execute('select stage,count(*) from attempts group by stage'))
++            retries=dict(con.execute('select status,count(*) from retries group by status'))
++            hits=dict(con.execute('select stage,n from hits'))
++            counts={stage:dict(occurrences=n,distinct_tasks=tasks,live=live,cache_hits=hit,from_replay_receipt=restored)
++                    for stage,n,tasks,live,hit,restored in con.execute(
++                    """select stage,count(*),count(distinct task),sum(source='live'),sum(source='cache'),
++                              sum(source='receipt') from refusals group by stage""")}
++            for stage in self.limits:
++                counts.setdefault(stage,dict(occurrences=0,distinct_tasks=0,live=0,cache_hits=0,from_replay_receipt=0))
++        return dict(global_limit=self.maximum,total_attempts=sum(attempts.values()),content_filter_1301=counts,
++                    rate_limit_retries=retries.get(429,0),retry_attempts_by_status=retries,
++                    stages={s:dict(limit=v,paid_attempts=attempts.get(s,0),cache_hits=hits.get(s,0))
++                            for s,v in self.limits.items()})
++
++    def reserve(self,stage,key,ceiling,*,retry_status=None):
++        with self.connection() as con:
++            con.execute('begin immediate')
++            total,n=con.execute('select count(*),count(case when stage=? then 1 end) from attempts',(stage,)).fetchone()
++            limit=self.limits[stage]
++            if ceiling is not None:limit=min(ceiling,limit)
++            if total>=self.maximum or n>=limit:raise BudgetExceeded(f'{stage} {n}/{limit}, global {total}/{self.maximum}')
++            con.execute('insert into attempts values(?,?)',(stage,key))
++            if retry_status is not None:
++                con.execute('insert into retries values(?,?,?)',(stage,key,retry_status))
++
++    def request(self,stage,task,idx,payload,paid,invoke,ceiling=None,*,retryable=False):
++        if stage not in self.limits:raise KeyError(stage)
++        model=payload['model']
++        if (model=='glm-5.3-flash')!=paid:raise ValueError('inconsistent paid model flag')
++        spec=[PROTOCOL,task,idx,model,payload['messages'],{k:v for k,v in payload.items() if k not in ('model','messages')}]
++        key=hashlib.sha256(canonical(spec)).hexdigest()
++        folder=self.root/key[:2];folder.mkdir(exist_ok=True)
++        data=folder/(key+'.json')
++        with (folder/(key+'.lock')).open('a') as lock:
++            fcntl.flock(lock,fcntl.LOCK_EX)
++            if data.exists():
++                saved=json.loads(data.read_text())
++                if saved['request']!=spec:raise RuntimeError('cache digest mismatch')
++                with self.connection() as con:
++                    con.execute('insert into hits values(?,1) on conflict(stage) do update set n=n+1',(stage,))
++                    if paid and saved['reply']==list(REFUSAL_1301):
++                        con.execute('insert into refusals values(?,?,?)',(stage,task,'cache'))
++                return saved['reply']
++            recovered=paid and key==self.replay_key
++            if recovered:
++                result=REFUSAL_1301
++            else:
++                if paid:self.reserve(stage,key,ceiling)
++                result=invoke(lambda status:self.reserve(stage,key,ceiling,retry_status=status)) if retryable else invoke()
++            with tempfile.NamedTemporaryFile(dir=folder,delete=False) as f:
++                f.write(canonical(dict(request=spec,reply=result)));f.flush();os.fsync(f.fileno())
++            os.replace(f.name,data)
++            if paid and result==REFUSAL_1301:
++                with self.connection() as con:
++                    con.execute('insert into refusals values(?,?,?)',(stage,task,'receipt' if recovered else 'live'))
++            return result
+diff --git a/step2/run_step2.sh b/step2/run_step2.sh
+new file mode 100755
+index 0000000..471ee9a
+--- /dev/null
++++ b/step2/run_step2.sh
+@@ -0,0 +1,82 @@
++#!/usr/bin/env bash
++# Run only after the P0.5 review releases training.
++set -Eeuo pipefail
++umask 077
++src=$(cd "$(dirname "$0")" && pwd)
++node=$(dirname "$src")
++max_calls=${1:?supply the approved global maximum, at most 5000}
++[[ "$max_calls" =~ ^[1-9][0-9]*$ ]] && ((max_calls <= 5000)) || exit 2
++op=/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base
++frozen="$op/paired-heldout-9b-s240-98imOOJs"
++singles=/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/heldout-output
++model="$op/models/Qwen3.5-9B-text-bf16"
++train="$op/formal-qwen35-9b-16x8-s240-JwrjZtNS/train.jsonl.gz"
++py=/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/bin/python
++vp=/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/bin/python
++export STEP2_REPLAY=0
++if [[ -n ${2:-} ]]; then
++    run=$(cd "$2" && pwd -P)
++    [[ -s "$run/responses/requests.sqlite" && -s "$run/budget.json" ]] || exit 2
++    if [[ -f "$run/locked.json" ]]; then
++        [[ "$max_calls" == 5000 && ! -e "$run/continued-budget.json" ]] || exit 2
++        if [[ -e "$run/continued" ]]; then
++            [[ -s "$run/continued/steps.jsonl" && ! -e "$run/continued-interrupted" ]] || exit 2
++            export STEP2_REPLAY=1
++        fi
++    fi
++else
++    run=$(mktemp -d "$node/formal-XXXXXXXX")
++fi
++exec 9>"$run/step2-run.lock"
++flock -n 9 || exit 2
++echo "Step 2 output: $run"
++export STEP2_RUN="$run"
++socket_dir=$(mktemp -d /tmp/p05-XXXXXXXX)
++sock="$socket_dir/s.sock"
++pid=
++stop_sampler() {
++    if [[ -n "$pid" ]]; then kill -TERM "$pid" 2>/dev/null || true; wait "$pid" || true; pid=; fi
++    rm -f "$sock"
++}
++cleanup() { stop_sampler; rmdir "$socket_dir"; }
++trap cleanup EXIT
++trap 'exit 143' INT TERM
++export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False
++export CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 NO_PROXY='*' no_proxy='*' PYTHONUNBUFFERED=1
++export PYTHONPATH="$node/exp1_7b:/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b:$node/lib:$op/smoke-four-domains"
++check_gpu() {
++    local active
++    active=$(nvidia-smi -i 0 --query-compute-apps=pid --format=csv,noheader) || return 1
++    [[ -z "$active" ]]
++}
++start_sampler() {
++    local ck=$1 alias=$2 tok=$3
++    shift 3
++    check_gpu
++    VLLM_SERVER_DEV_MODE=1 VLLM_ALLOW_INSECURE_SERIALIZATION=1 "$vp" -m vllm.entrypoints.openai.api_server \
++      --uds "$sock" --model "$ck" --tokenizer "$tok" --served-model-name "$alias" --dtype bfloat16 --seed 7 \
++      --max-model-len 8192 --max-num-seqs 128 --max-num-batched-tokens 8192 --gpu-memory-utilization .33 \
++      --enable-chunked-prefill --enable-prefix-caching --generation-config vllm \
++      --default-chat-template-kwargs '{"enable_thinking":false}' --no-enable-log-requests "$@" >> "$run/${alias##*/}.log" 2>&1 &
++    pid=$!
++    until curl -fsS --max-time 3 --unix-socket "$sock" http://localhost/health >/dev/null 2>&1; do kill -0 "$pid"; sleep 2; done
++}
++base=/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60
++check_gpu
++for port in 18101 18102 18103; do curl -fsS --max-time 5 "http://localhost:$port/health" >/dev/null; done
++if [[ -z ${2:-} ]]; then
++    "$py" "$src/driver.py" audit --run "$run/preflight" --max-api-calls 0
++    "$py" "$src/driver.py" plans --run "$run" --max-api-calls "$max_calls"
++fi
++if [[ ! -f "$run/locked.json" ]]; then
++    "$py" "$src/driver.py" adapt --run "$run" --max-api-calls "$max_calls"
++fi
++start_sampler "$base" step2-live "$base" --weight-transfer-config '{"backend":"ipc"}'
++"$py" "$src/continued.py" --op-root "$op" --train-data "$run/graft_train.jsonl" --out "$run/continued" \
++    --model "$base" --served-model-name step2-live --sampler-socket "$sock" --steps 40 \
++    --advantage-mode drgrpo --learning-rate 1.5e-6 --kl-beta .02 --prompt-mode balanced-v2 \
++    --no-diversity-reward --step-cost-lambda 0 --taco-worker-max-tokens 6144
++stop_sampler
++for stage in blind-plans blind; do
++    "$py" "$src/driver.py" "$stage" --run "$run" --max-api-calls "$max_calls"
++done
+diff --git a/step2/test_continued.py b/step2/test_continued.py
+new file mode 100644
+index 0000000..c6f5704
+--- /dev/null
++++ b/step2/test_continued.py
+@@ -0,0 +1,137 @@
++import json
++import os
++from pathlib import Path
++import sys
++import tempfile
++import time
++import unittest
++from contextlib import ExitStack
++from unittest.mock import MagicMock,patch
++
++import torch
++from transformers import AutoModelForCausalLM
++from test_lineb_v2 import toy_checkpoint
++import train
++from continued import prompts,RLWorkers
++from executor import Engine
++from heldout_baselines import direct_plan
++from protocol import DOMAINS
++from responses import BudgetExceeded,Responses
++from test_step2 import Fake
++
++
++class ContinuedTests(unittest.TestCase):
++    def test_two_stopping_conditions_and_schedule(self):
++        from continued import training_receipt,lr_at_budget
++        def receipt(n,paid,change=True):
++            records=[dict(step=i+1,policy_before='a',policy_after='b' if change else 'a',master_before='a',master_after='b') for i in range(n)]
++            return training_receipt(records,dict(completed=True,optimizer_steps=n),paid,954)
++        self.assertEqual(receipt(2,954)['stop_reason'],'matched_paid_budget')
++        self.assertEqual(receipt(40,0)['stop_reason'],'step_horizon')
++        for n,paid,change in [(39,100,True),(40,955,True),(40,0,False),(0,954,False)]:
++            with self.assertRaises(ValueError):receipt(n,paid,change)
++        self.assertGreater(lr_at_budget(1,1,40,0,1000),0)
++        self.assertEqual(lr_at_budget(1,20,40,0,1000),lr_at_budget(1,1,40,500,1000))
++        self.assertEqual(lr_at_budget(1,40,40,0,1000),0)
++        self.assertEqual(lr_at_budget(1,1,40,1000,1000),0)
++
++    def test_tiny_exact_reconstruction_and_partial_batch(self):
++        from recovery import Recovery,records
++        self.assertFalse(torch.cuda.is_available())
++        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
++            root=Path(tmp);ck=root/'initial';toy_checkpoint(ck)
++            tasks=[dict(id=f'q{i}',question=f'q{i//16} q{i%16}',domain=DOMAINS[i%4]) for i in range(32)]
++            data=root/'tasks.jsonl';data.write_text(''.join(json.dumps(r)+'\n' for r in tasks))
++            cfg=train.GRPOConfig
++            def cpu_cfg(**kw):
++                kw.update(use_cpu=True,bf16=False);return cfg(**kw)
++            invoked=[]
++            def factory(op,emit,**kw):
++                w=MagicMock(models={},limits={},context_windows={},http_clients={},max_tokens={},loop_guard=False,diversity_reward=False)
++                def execute(step,i,row,plan,stream):
++                    invoked.append((step,i))
++                    r=dict(step=step,candidate=i,domain=row['domain'],task_id=row['id'],valid=True,
++                           correct=bool(i%2),reward=float(i%2),route=[0],workflow=plan)
++                    emit('trajectories',r)
++                    return r,time.monotonic()
++                w.execute=execute
++                return w
++            def sample(client,w,events,tok,rows,prompts,step,seed,stream,emit,*args):
++                ids=[[3+i%2,tok.eos_token_id] for i in range(128)]
++                events.put(('sampled',(time.monotonic(),ids)))
++                for i in reversed(range(128)):
++                    emit('sampled-plans',dict(step=step,candidate=i,task_id=rows[i//8]['id'],token_ids=ids[i]))
++                    r,t=w.execute(step,i,rows[i//8],tok.decode(ids[i],skip_special_tokens=True),stream)
++                    events.put(('score',(i,ids[i],r,t)))
++            for obj,name,value in [(train,'GRPOConfig',cpu_cfg),(train,'init_ipc_sync',lambda *_:False),
++                    (train,'reload_sampler',lambda *_:None),(torch.cuda,'synchronize',lambda *_:None),
++                    (train,'model_from',lambda p:AutoModelForCausalLM.from_pretrained(p,local_files_only=True)),
++                    (train.httpx.Client,'get',lambda *_:MagicMock(**{'raise_for_status.return_value.json.return_value':{'data':[{'id':'toy'}]}}))]:
++                stack.enter_context(patch.object(obj,name,value))
++            def run(out,replay=None):
++                argv=['train','--op-root',os.environ['CONDUCTOR_OP_ROOT'],'--train-data',str(data),
++                      '--out',str(out),'--model',str(ck),'--steps','2','--optimizer','cpu','--learning-rate','.001',
++                      '--kl-beta','.02','--advantage-mode','drgrpo','--sampler-socket','fake','--served-model-name','toy']
++                with patch.object(sys,'argv',argv),patch.object(train,'sample_and_dispatch',sample):
++                    train.main(prompt_builder=prompts,worker_factory=factory,replay=replay,budget_lr=lambda *args:.001)
++            original=root/'first';run(original)
++            for name in ('steps','trajectories'):
++                saved=records(original,name)
++                saved=[r for r in saved if r['step']==1 or (name=='trajectories' and r['candidate']!=82)]
++                (original/(name+'.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in saved))
++            replay=Recovery(original);invoked.clear()
++            recovered=root/'recovered';run(recovered,replay)
++            self.assertEqual(invoked,[(2,82)])
++            self.assertTrue(replay.matched)
++            first,second=records(recovered,'steps')
++            for name in ('policy_after','master_after','lr'):
++                self.assertEqual(first[name],replay.first[name])
++            self.assertNotEqual(second['policy_after'],first['policy_after'])
++            self.assertEqual(len(records(recovered,'trajectories')),256)
++            with self.assertRaisesRegex(RuntimeError,'policy_after'):
++                replay.verify_update(first['policy_before'],first['master_before'],'bad',first['master_after'],first['lr'])
++
++    def test_tiny_four_role_update_and_stop(self):
++        self.assertFalse(torch.cuda.is_available())
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp);ck=root/'initial';toy_checkpoint(ck)
++            tasks=[dict(id=f'q{i}',question=f'q{i}',domain=DOMAINS[i%4]) for i in range(16)]
++            data=root/'tasks.jsonl';data.write_text(''.join(json.dumps(r)+'\n' for r in tasks))
++            cfg=train.GRPOConfig
++            def cpu_cfg(**kw):
++                kw.update(use_cpu=True,bf16=False);return cfg(**kw)
++            store=Responses(root/'cache',16,{'continued':16})
++            def factory(*args,**kw):
++                w=RLWorkers.__new__(RLWorkers)
++                w.models=dict(enumerate(('a','b','c','glm-5.3-flash')))
++                w.max_tokens=dict.fromkeys(DOMAINS,4096);w.context_windows={};w.limits={}
++                w.diversity_reward=False;w.loop_guard=False;w.http_clients={}
++                w.engine=Engine(Fake(store));w.ceiling=16;w.emit=args[1]
++                return w
++            def sample(client,worker,events,tok,rows,prompts,*args):
++                ids=[[3+(i%2),tok.eos_token_id] for i in range(128)]
++                events.put(('sampled',(time.monotonic(),ids)))
++                try:
++                    for i,tokens in enumerate(ids):
++                        outcome,ready=worker.execute(1,i,rows[i//8],direct_plan(3 if i%2 else 1),False)
++                        events.put(('done',(i,tokens,outcome,ready)))
++                except Exception as exc:events.put(('error',exc))
++            argv=['train','--op-root',os.environ['CONDUCTOR_OP_ROOT'],'--train-data',str(data),
++                  '--out',str(root/'out'),'--model',str(ck),'--steps','1','--timing','--verify-gradients',
++                  '--optimizer','cpu','--learning-rate','.001','--kl-beta','.02','--advantage-mode','drgrpo',
++                  '--sampler-socket','fake','--served-model-name','toy']
++            with ExitStack() as stack:
++                for obj,name,repl in [(sys,'argv',argv),(train,'GRPOConfig',cpu_cfg),(train,'sample_and_dispatch',sample),
++                    (train,'init_ipc_sync',lambda *_:False),(train,'reload_sampler',lambda *_:None),
++                    (torch.cuda,'synchronize',lambda *_:None),(train,'model_from',lambda p:AutoModelForCausalLM.from_pretrained(p,local_files_only=True)),
++                    (train.httpx.Client,'get',lambda *_:MagicMock(**{'raise_for_status.return_value.json.return_value':{'data':[{'id':'toy'}]}}))]:
++                    stack.enter_context(patch.object(obj,name,repl))
++                train.main(prompt_builder=prompts,worker_factory=factory,budget_error=BudgetExceeded,
++                           budget_done=lambda:store.count()==16,contract=dict(reward='paired cost utility'))
++            step=json.loads((root/'out/steps.jsonl').read_text())
++            self.assertNotEqual(step['policy_before'],step['policy_after'])
++            self.assertGreater(step['ref_logps_seconds'],0.)
++            self.assertEqual(store.count(),16)
++            self.assertEqual(json.loads((root/'out/gradient-check.json').read_text())['max_advantage_abs_error'],0.)
++            with self.assertRaises(BudgetExceeded):
++                Fake(store).call(dict(id='q99',question='new'),0,3,'new',[],7,'continued',16)
+diff --git a/step2/test_step2.py b/step2/test_step2.py
+new file mode 100644
+index 0000000..4e9230a
+--- /dev/null
++++ b/step2/test_step2.py
+@@ -0,0 +1,389 @@
++import concurrent.futures
++import copy
++import json
++import os
++import tempfile
++import unittest
++from pathlib import Path
++from unittest.mock import patch,MagicMock
++import numpy as np
++import torch
++import httpx
++
++from driver import OP,FROZEN,V2,LIMITS,budget_audit
++from executor import Engine,Transport,rl_reward
++from experiment import adapt,blind,load_locked
++from fugu_ultra_repro.conductor import parse_workflow,worker_messages
++from fugu_ultra_repro.workflow import Step
++from fugu_ultra_repro.graft.features import HashedFeatures
++from fugu_ultra_repro.graft.head import BayesianHead
++from heldout_baselines import DIRECT_TASK,direct_plan
++from method import bandit,dataset,matched,control
++from planner import content,role_logps
++from protocol import DOMAINS,splits,validate
++from responses import Responses,BudgetExceeded
++from rollout import SYSTEM,WS_STOPS
++from score import grade
++
++
++class Fake:
++    def __init__(self,store):self.store=store
++    def call(self,t,k,w,sub,ctx,seed,stage,ceiling):
++        payload=dict(model=('a','b','c','glm-5.3-flash')[w],messages=worker_messages(t['question'],sub,ctx),seed=seed)
++        def reply():
++            return '<answer>Y</answer>' if w==3 or int(t['id'][1:])%4==w else '<answer>N</answer>'
++        return self.store.request(stage,t['id'],k,payload,w==3,reply,ceiling)
++    def score(self,t,answer):return answer=='<answer>Y</answer>'
++
++
++class Encoder:
++    path='fixture'
++    fingerprint='fixture'
++    def __call__(self,texts):
++        import hashlib
++        return np.array([list(hashlib.sha256(t.encode()).digest()) for t in texts],dtype=float)
++
++
++def fixture(offset,n):
++    rows=[];plans=[]
++    for i in range(offset,offset+n):
++        t=dict(id=f'q{i}',domain=DOMAINS[i%4],question=f'Toy question {i}')
++        text=direct_plan(i%3) if i%3==0 else f"model_id = [{i%3}, {(i+1)%3}]\nsubtasks = ['read {i}', 'answer']\naccess_list = [[],[0]]"
++        rows.append(t);plans.append(dict(id=t['id'],text=text,valid=True,expanded=False,probs=[-.2]*len(parse_workflow(text,range(3)))))
++    return rows,plans
++
++
++class Step2Tests(unittest.TestCase):
++    def test_real_splits_and_negative_controls(self):
++        parts,_=splits(OP/'formal-qwen35-9b-16x8-s240-JwrjZtNS/train.jsonl.gz',FROZEN)
++        self.assertEqual([len(v) for v in parts.values()],[960,600,400,200,385])
++        for key in ('id','question'):
++            bad=copy.deepcopy(parts)
++            bad['graft_val'][0][key]=parts['graft_train'][0][key]
++            with self.assertRaisesRegex(ValueError,'leakage'):validate(bad)
++
++    def test_prompt_and_grade(self):
++        tasks=[dict(id='q1',domain='taco',question='Double input',tests=[['2','4'],['3','6']]),
++               dict(id='q2',domain='musique',question='where',answer='Paris',aliases=[]),
++               dict(id='q3',domain='dapo',question='two',answer='2'),
++               dict(id='q4',domain='logiqa',question='letter',answer='B')]
++        answers=['print(int(input())*2)','<answer>Paris</answer>','<answer>2</answer>','<answer>B</answer>']
++        for t,ans in zip(tasks,answers):
++            w=Transport.__new__(Transport);w.max_tokens=dict.fromkeys(DOMAINS,4096);w.max_tokens['taco']=6144
++            w.models={3:'glm-5.3-flash'};w.gates={3:__import__('threading').Semaphore(1)}
++            with tempfile.TemporaryDirectory() as tmp:
++                w.cache=Responses(tmp,1,{'fixture':1})
++                sent=[]
++                def handler(request):
++                    sent.append(json.loads(request.content))
++                    return httpx.Response(200,json={'choices':[{'finish_reason':'stop','message':{'content':ans}}]})
++                with httpx.Client(base_url='https://mock.invalid',transport=httpx.MockTransport(handler)) as client:
++                    w.http_clients={3:client}
++                    reply=w.call(t,0,3,DIRECT_TASK,[],7,'fixture',None)
++                    self.assertEqual(reply,w.call(t,0,3,DIRECT_TASK,[],9,'fixture',None))
++                self.assertEqual(sent,[dict(model='glm-5.3-flash',temperature=.2,reasoning_effort='low',
++                    messages=[dict(role='system',content=SYSTEM[t['domain']]),*worker_messages(t['question'],DIRECT_TASK,[])],
++                    max_tokens=6144 if t['domain']=='taco' else 4096)])
++                self.assertTrue(grade(t,reply))
++
++    def test_devstral_empty_assistant_wire_and_key(self):
++        import threading
++        t=dict(id='x',domain='logiqa',question='Q',answer='B')
++        context=[dict(subtask='upstream',answer='')]
++        w=Transport.__new__(Transport);w.max_tokens={'logiqa':4096}
++        w.models=dict(enumerate(('mistralai/Devstral-Small-2-24B-Instruct-2512','google/gemma-3-27b-it',
++                                 'Qwen/Qwen3-32B','glm-5.3-flash')))
++        w.gates={i:threading.Semaphore(1) for i in w.models}
++        sent={}
++        def capture(role,payload,*args,**kwargs):
++            sent[role]=payload['messages']
++            return ('','stop',None,None,'server_final')
++        with tempfile.TemporaryDirectory() as tmp, patch.object(w,'_request_raw_buffered',side_effect=capture), patch.object(w,'_request_raw_stream',side_effect=capture):
++            w.cache=Responses(tmp,1,{'test':1})
++            for role in w.models:
++                result=w.call(t,1,role,'answer',context,7,'test',None)
++                self.assertEqual(result,'')
++                self.assertFalse(grade(t,result))
++                assistants=[m['content'] for m in sent[role] if m['role']=='assistant']
++                self.assertEqual(assistants,[' ' if role==0 else ''])
++            for file in Path(tmp).glob('*/*.json'):
++                spec=json.loads(file.read_text())['request']
++                role=next(i for i,m in w.models.items() if m==spec[3])
++                self.assertEqual(spec[4],sent[role])
++            self.assertEqual(context,[dict(subtask='upstream',answer='')])
++
++    def test_negative_threshold_and_lazy_cache(self):
++        from method import RouteTable,select,rewrite
++        from fugu_ultra_repro.graft.utility import Utility
++        row=dict(old=[0],steps=[Step('answer',0,())],base=dict(correct=1,calls=[0]))
++        swapped=dict(correct=0,calls=[3])
++        table=RouteTable(None,row,'validation')
++        self.assertEqual(len(table),1)
++        self.assertEqual(rewrite(None,row,1e6),[0])
++        with patch('method.branch',return_value=swapped) as call, patch('method.rewrite',side_effect=lambda p,r,t:[0 if t==1e6 else 3]):
++            best,curve=select(None,[row],[table],Utility(.15,5))
++        self.assertTrue(all(v['mean']<0 for v in curve[:-1]))
++        self.assertEqual(best['theta'],1e6)
++        call.assert_called_once_with(None,row,[3],'validation')
++
++    def test_production_dual_eos(self):
++        from transformers import AutoConfig,AutoTokenizer
++        from driver import BASE
++        from train import planner_stop_token_ids
++        from planner import generate
++        tok=AutoTokenizer.from_pretrained(BASE,local_files_only=True)
++        cfg=AutoConfig.from_pretrained(BASE,local_files_only=True)
++        stop=planner_stop_token_ids(cfg,tok)
++        self.assertTrue({248044,248046}.issubset(stop))
++        from transformers.tokenization_utils_base import BatchEncoding
++        model=MagicMock();model.config=cfg
++        model.generate.side_effect=RuntimeError('captured generate')
++        with tempfile.TemporaryDirectory() as tmp, patch('transformers.AutoModelForCausalLM.from_pretrained') as load, patch.object(BatchEncoding,'to',lambda batch,*args:batch):
++            load.return_value.to.return_value.eval.return_value=model
++            with self.assertRaisesRegex(RuntimeError,'captured generate'):
++                generate([dict(id='q0',question='toy')],BASE,False,Path(tmp),'test')
++            self.assertEqual(model.generate.call_args.kwargs['eos_token_id'],stop)
++
++    def test_refusal_accounting_cache_and_errors(self):
++        from responses import REFUSAL_1301,canonical
++        import threading,hashlib
++        task=dict(id='q1',domain='logiqa',question='test',answer='B')
++        with tempfile.TemporaryDirectory() as tmp:
++            run=Path(tmp);store=Responses(run/'responses',12,{'probe':10,'blind':2})
++            worker=Transport.__new__(Transport)
++            worker.cache=store;worker.models={3:'glm-5.3-flash'};worker.max_tokens={'logiqa':4096}
++            worker.gates={3:threading.Semaphore(1)};worker.grade=grade
++            status,code=400,'1301'
++            def provider(req):
++                return httpx.Response(status,json={'error':{'code':code,'message':'bad Bearer secret_token'}})
++            with httpx.Client(base_url='https://fixture.invalid',transport=httpx.MockTransport(provider)) as client:
++                worker.http_clients={3:client};engine=Engine(worker)
++                result=engine.direct(task,7,'probe')
++                self.assertEqual((result['answers'],result['valid'],result['correct'],result['calls']),([''],True,0,[3]))
++                self.assertEqual(result,engine.direct(task,7,'blind'))
++                self.assertEqual(store.count(),1)
++                file=next(store.root.glob('*/*.json'))
++                self.assertEqual(json.loads(file.read_text())['reply'],list(REFUSAL_1301))
++                stats=store.audit()['content_filter_1301']
++                self.assertEqual((stats['probe']['live'],stats['blind']['cache_hits'],stats['blind']['distinct_tasks']),(1,1,1))
++                for status,code in [(400,'1210'),(403,'1301'),(400,1301)]:
++                    with self.assertRaisesRegex(RuntimeError,f'status_code={status}.*{code}') as ctx:
++                        engine.direct(dict(task,id=f'q-{status}-{code}'),7,'probe')
++                    self.assertNotIn('secret_token',str(ctx.exception))
++                # Recover a previously paid refusal only from its exact receipt and both ledger entries.
++                spec=json.loads(file.read_text())['request'];key=hashlib.sha256(canonical(spec)).hexdigest()
++                before=store.count()+1
++                for _ in range(2):store.reserve('probe',key,None)
++                (run/'probe-replay-79.json').write_text(json.dumps(dict(run=run.name,stage='probe',paid_before=before,
++                    paid_after=before+1,status_code=400,provider_error_code='1301',successful_response_cached=False,
++                    response_excerpt='{"error":{"code":"1301"}}',request_sha256=key)))
++                file.unlink()
++                worker.cache=Responses(store.root,12,store.limits)
++                self.assertEqual(engine.direct(task,7,'probe'),result)
++                self.assertEqual(store.count(),before+1)
++                self.assertEqual(store.audit()['content_filter_1301']['probe']['from_replay_receipt'],1)
++
++    def test_ordered_task_parallelism(self):
++        import threading
++        from contextlib import ExitStack
++        from method import probes
++        tasks,plans=fixture(0,8)
++        def frozen_routes(rows,*args):
++            base=[r['old'] for r in rows]
++            return {'Base':base,'val-selected':[control(route,'last') for route in base]}
++        def run(root,serial):
++            root.mkdir()
++            cache=Responses(root/'cache',5000,LIMITS)
++            engine=Engine(Fake(cache))
++            barrier=threading.Barrier(2)
++            original=engine.branch
++            def branch(task,*args,**kwargs):
++                if not serial and args[3]=='base' and task['id'] in ('q0','q1'):barrier.wait(timeout=10)
++                return original(task,*args,**kwargs)
++            with ExitStack() as stack:
++                if serial:
++                    for name in ('method.ordered_map','experiment.ordered_map'):
++                        stack.enter_context(patch(name,side_effect=lambda f,x:list(map(f,x))))
++                stack.enter_context(patch.object(engine,'branch',side_effect=branch))
++                stack.enter_context(patch('experiment.routes',side_effect=frozen_routes))
++                data=dataset(tasks,plans,engine,'base')
++                labels=probes(engine,data)
++                (root/'locked.json').write_text('{}')
++                results=blind(root,engine,data,data,({},{},{}),cache)
++            return data,labels,results,cache.audit()
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp)
++            self.assertEqual(run(root/'serial',True),run(root/'parallel',False))
++
++    def test_cache_and_fail_closed(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            store=Responses(tmp,1,{'one':1,'two':1})
++            p=dict(model='glm-5.3-flash',messages=[{'role':'user','content':'x'}],seed=12)
++            def do(_):return store.request('one','x',0,p,True,lambda:'answer')
++            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
++                self.assertEqual(list(ex.map(do,range(12))),['answer']*12)
++            self.assertEqual(store.request('two','x',0,p,True,lambda:1/0),'answer')
++            with self.assertRaises(BudgetExceeded):store.request('two','x',0,dict(p,seed=1),True,lambda:1/0)
++            self.assertEqual(store.count(),1)
++            with self.assertRaises(ValueError):Responses(tmp,2,{'one':2})
++            other=Responses(Path(tmp)/'second',3,{'probe':1,'later':2})
++            with self.assertRaises(TimeoutError):
++                other.request('probe','x',0,p,True,lambda:(_ for _ in ()).throw(TimeoutError()))
++            with self.assertRaises(BudgetExceeded):
++                other.request('probe','x',0,p,True,lambda:1/0)
++            self.assertEqual(other.count(),1)
++            eng=Engine(Fake(store));t=dict(id='q2',question='Q')
++            steps=[Step('A',1,()),Step('B',0,(0,))]
++            val=eng.branch(t,steps,[1,0],1,'one')
++            with patch.object(eng.transport,'call',side_effect=AssertionError):
++                self.assertIs(eng.branch(t,steps,[1,0],1,'one',val),val)
++
++    def test_grouped_evidence_oof(self):
++        rng=np.random.default_rng(27)
++        f=HashedFeatures(range(3),16,'grouped')
++        x=rng.normal(size=(120,f.bias_index+1));x[:,-1]=1
++        y=.45*x[:,f.struct_slice.start]+rng.normal(0,.45,size=len(x))
++        error=[[],[]]
++        for ids in np.array_split(np.arange(len(y)),5):
++            keep=np.ones(len(y),bool);keep[ids]=False
++            for i,eb in enumerate((False,True)):
++                head=BayesianHead.grouped(f,.001,empirical_bayes=eb).fit(x[keep],y[keep])
++                error[i].extend((head.predict(x[ids])[0]-y[ids])**2)
++                if eb:self.assertGreaterEqual(head.noise,.02)
++        rms=np.sqrt(np.mean(error,axis=1))
++        print('OOF RMSE fixed/grouped-EB',rms.tolist())
++        self.assertLess(rms[1],rms[0])
++        cut=x[:12];labels=y[:12]
++        h=BayesianHead.grouped(f,.001,empirical_bayes=True).fit(cut,labels)
++        cov=h.noise*np.eye(len(labels))+(cut/h.precision)@cut.T
++        expected=-.5*(len(labels)*np.log(2*np.pi)+np.linalg.slogdet(cov)[1]+labels@np.linalg.solve(cov,labels))
++        self.assertAlmostEqual(h.evidence_params['log_evidence'],expected,places=6)
++
++    def test_expanded_and_logps(self):
++        t=dict(id='q0',question='query')
++        base=content(t,False)
++        from p05 import render
++        self.assertEqual(base,render(t,'balanced-v2'))
++        four=content(t,True)
++        self.assertIn('Model 0\nModel 1\nModel 2\nModel 3',four)
++        import re,ast
++        examples=re.findall(r'(?m)^model_id = (\[[0-3, ]+\])$',four)
++        self.assertEqual(set(sum([ast.literal_eval(e) for e in examples],[])),set(range(4)))
++        text='model_id = [0, 2]'
++        self.assertEqual(role_logps(text,list(text),''.join,[-1]*len(text),[0,2]),[-1,-1])
++        self.assertAlmostEqual(rl_reward(dict(valid=False,calls=[3],correct=0)),-.25)
++        self.assertLess(rl_reward(dict(valid=True,calls=[3],correct=0)),0)
++
++    def test_paid_backoff_is_bounded_and_accounted(self):
++        import threading
++        worker=Transport.__new__(Transport)
++        worker.models={3:'glm-5.3-flash'};worker.gates={3:threading.BoundedSemaphore(4)}
++        worker.max_tokens={'logiqa':4096};task=dict(id='q1',domain='logiqa',question='q')
++        with tempfile.TemporaryDirectory() as tmp:
++            for case,statuses,wanted_delays,expected in [
++                ('recover',[429,429,200],[5,15],None),('bad',[400],[],RuntimeError),
++                ('exhaust',[503]*5,[5,15,30,60],RuntimeError),('cap',[429],[5],BudgetExceeded)]:
++                with self.subTest(case=case):
++                    store=Responses(Path(tmp)/case,1 if case=='cap' else 5,{'blind':5})
++                    worker.cache=store;sent=[]
++                    def handler(request):
++                        code=statuses[len(sent)];sent.append(json.loads(request.content))
++                        body={'error':{'code':'1302' if code==429 else '1210'}} if code!=200 else {
++                            'choices':[{'finish_reason':'stop','message':{'content':'answer'}}]}
++                        return httpx.Response(code,json=body)
++                    with httpx.Client(base_url='https://fixture.invalid',transport=httpx.MockTransport(handler)) as client, patch('executor.time.sleep') as sleep:
++                        worker.http_clients={3:client}
++                        def run():return worker.call(task,0,3,DIRECT_TASK,[],7,'blind',None)
++                        if expected:
++                            with self.assertRaises(expected):run()
++                        else:
++                            self.assertEqual(run(),'answer')
++                            self.assertEqual(run(),'answer')
++                        self.assertEqual([c.args[0] for c in sleep.call_args_list],wanted_delays)
++                    self.assertEqual(len(sent),len(statuses))
++                    self.assertTrue(all(v==sent[0] for v in sent))
++                    self.assertEqual(store.count(),len(sent))
++                    self.assertEqual(store.audit()['rate_limit_retries'],2 if case=='recover' else 0)
++                    self.assertEqual(sum(store.audit()['retry_attempts_by_status'].values()),len(sent)-1)
++
++    def test_explicit_missing_arm_blind_cli(self):
++        import gzip,sys,driver
++        from contextlib import ExitStack
++        from heldout_table import sha
++        from protocol import save
++        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
++            root=Path(tmp);cache=Responses(root/'responses',5000,LIMITS);eng=Engine(Fake(cache))
++            train=dataset(*fixture(0,32),eng,'base');val=dataset(*fixture(32,12),eng,'base')
++            adapt(root,eng,train,val,Encoder(),cache,rloo_cap=2)
++            tasks,plans=fixture(44,12)
++            with gzip.open(root/'test.jsonl.gz','wt') as f:
++                for row in tasks:f.write(json.dumps(row)+'\n')
++            save(root/'preflight/split-audit.json',dict(test_sha=sha(root/'test.jsonl.gz')))
++            (root/'continued').mkdir()
++            (root/'continued/steps.jsonl').write_text(''.join(json.dumps(dict(step=i,policy_before='a',policy_after='b',
++                master_before='a',master_after='b'))+'\n' for i in range(1,13)))
++            with cache.connection() as con:
++                con.executemany('insert into attempts values(?,?)',[('continued','fixture')]*601)
++            transport=Fake(cache);transport.close=lambda:None
++            for name,value in [('FROZEN',root),('Transport',lambda *_:transport),('FrozenEncoder',lambda *_:Encoder()),
++                               ('INTERRUPTED_LOCK_SHA',sha(root/'locked.json')),('checkpoint',lambda *_:{'fingerprint':'base'})]:
++                stack.enter_context(patch.object(driver,name,value))
++            def invoke(stage,*args):
++                with patch.object(sys,'argv',['driver',stage,'--run',str(root),'--max-api-calls','5000',*args]):driver.main()
++            with self.assertRaisesRegex(RuntimeError,'missing validation or matched-training receipt'):invoke('blind')
++            with patch.object(driver,'generate') as gen:
++                invoke('blind-plans','--allow-missing-continued')
++                gen.assert_called_once_with(tasks,driver.BASE,False,root/'plans/blind','base')
++            with patch.object(driver,'load_plans',return_value=plans) as loader:
++                invoke('blind','--allow-missing-continued')
++                loader.assert_called_once_with(tasks,root/'plans/blind')
++            report=json.loads((root/'blind-results.json').read_text())
++            pf=json.loads((root/'blind-budget-preflight.json').read_text())
++            self.assertTrue(pf['sufficient'])
++            self.assertGreaterEqual(pf['upper'],cache.count('blind'))
++            self.assertEqual(report['continued_arm'],'missing_interrupted_step13_http429')
++            self.assertEqual(report['continued_training'],dict(steps_completed=12,paid_attempts=601))
++            self.assertEqual(len(report['points']),8)
++            for point,v in report['points'].items():
++                names={'Base','Single-API','last-API','all-API','Domain-Bandit','Rate-Matched','struct-only','frozen-pca-16','val-selected'}
++                if point in ('a0-k5','a0.15-k5'):names.update(('rloo','Rate-Matched-RLOO'))
++                self.assertEqual(set(v['paired']),names)
++                self.assertTrue(all(len(rows)==len(tasks) for rows in v['paired'].values()))
++            self.assertEqual(report['sensitivity_relabel_paid_attempts'],0)
++            with patch.object(driver,'INTERRUPTED_LOCK_SHA','bad'),self.assertRaisesRegex(ValueError,'digest'):
++                invoke('blind-plans','--allow-missing-continued')
++
++    def test_full_fixture(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp);cache=Responses(root/'cache',5000,LIMITS)
++            eng=Engine(Fake(cache))
++            train=dataset(*fixture(0,32),eng,'base');val=dataset(*fixture(32,12),eng,'base')
++            data=dataset(*fixture(44,12),eng,'base')
++            states=adapt(root,eng,train,val,Encoder(),cache,rloo_cap=2)
++            locked=load_locked(root,Encoder())
++            a=[r['old'] for r in data];target=[control(v,'last') for v in a];alt=matched(data,target)
++            def strata(seqs):
++                from collections import Counter
++                return Counter((w,k==len(v)-1) for v,s in zip(a,seqs) for k,w in enumerate(v) if s[k]==3)
++            self.assertEqual(strata(target),strata(alt))
++            cont=copy.deepcopy(data)
++            for r in cont:r['old']=[3]*len(r['old'])
++            paid_before=cache.count()
++            with patch.dict(cache.limits,blind=0):
++                with self.assertRaisesRegex(RuntimeError,'blind preflight'):
++                    blind(root,eng,data,cont,locked,cache)
++            self.assertEqual(cache.count(),paid_before)
++            self.assertFalse((root/'blind-start.json').exists())
++            result=blind(root,eng,data,cont,locked,cache)
++            preflight=json.loads((root/'blind-budget-preflight.json').read_text())
++            self.assertLessEqual(cache.count()-paid_before,preflight['upper'])
++            report=json.loads((root/'blind-results.json').read_text())
++            self.assertEqual(report['sensitivity_relabel_paid_attempts'],0)
++            primary=result['a0.15-k5']
++            self.assertIn('Continued-DrGRPO',primary['scores'])
++            self.assertIn('rloo',primary['certification'])
++            self.assertEqual(len(result),8)
++            self.assertEqual(set(primary['by_domain']),set(DOMAINS))
++            self.assertTrue(primary['pareto'])
++            receipt=json.loads((root/'locked.json').read_text())
++            self.assertEqual(receipt['matched_calls'],cache.count('probe')+cache.count('rloo-main'))

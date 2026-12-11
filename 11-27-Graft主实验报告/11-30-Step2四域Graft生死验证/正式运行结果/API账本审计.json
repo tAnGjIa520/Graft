@@ -1,0 +1,205 @@
+{
+  "ledger": {
+    "content_filter_1301": {
+      "aa": {
+        "cache_hits": 0,
+        "distinct_tasks": 0,
+        "from_replay_receipt": 0,
+        "live": 0,
+        "occurrences": 0
+      },
+      "bandit": {
+        "cache_hits": 10,
+        "distinct_tasks": 6,
+        "from_replay_receipt": 0,
+        "live": 12,
+        "occurrences": 22
+      },
+      "base": {
+        "cache_hits": 0,
+        "distinct_tasks": 0,
+        "from_replay_receipt": 0,
+        "live": 0,
+        "occurrences": 0
+      },
+      "blind": {
+        "cache_hits": 0,
+        "distinct_tasks": 0,
+        "from_replay_receipt": 0,
+        "live": 0,
+        "occurrences": 0
+      },
+      "continued": {
+        "cache_hits": 0,
+        "distinct_tasks": 4,
+        "from_replay_receipt": 0,
+        "live": 14,
+        "occurrences": 14
+      },
+      "probe": {
+        "cache_hits": 0,
+        "distinct_tasks": 6,
+        "from_replay_receipt": 1,
+        "live": 10,
+        "occurrences": 11
+      },
+      "rloo-main": {
+        "cache_hits": 202,
+        "distinct_tasks": 6,
+        "from_replay_receipt": 0,
+        "live": 2,
+        "occurrences": 204
+      },
+      "rloo-zero": {
+        "cache_hits": 598,
+        "distinct_tasks": 6,
+        "from_replay_receipt": 0,
+        "live": 6,
+        "occurrences": 604
+      },
+      "validation": {
+        "cache_hits": 2,
+        "distinct_tasks": 1,
+        "from_replay_receipt": 0,
+        "live": 4,
+        "occurrences": 6
+      }
+    },
+    "global_limit": 5000,
+    "rate_limit_retries": 0,
+    "retry_attempts_by_status": {},
+    "stages": {
+      "aa": {
+        "cache_hits": 42,
+        "limit": 0,
+        "paid_attempts": 0
+      },
+      "bandit": {
+        "cache_hits": 745,
+        "limit": 1000,
+        "paid_attempts": 370
+      },
+      "base": {
+        "cache_hits": 1065,
+        "limit": 0,
+        "paid_attempts": 0
+      },
+      "blind": {
+        "cache_hits": 303,
+        "limit": 2600,
+        "paid_attempts": 966
+      },
+      "continued": {
+        "cache_hits": 1232,
+        "limit": 1000,
+        "paid_attempts": 601
+      },
+      "probe": {
+        "cache_hits": 106,
+        "limit": 800,
+        "paid_attempts": 558
+      },
+      "rloo-main": {
+        "cache_hits": 11606,
+        "limit": 400,
+        "paid_attempts": 60
+      },
+      "rloo-zero": {
+        "cache_hits": 19786,
+        "limit": 400,
+        "paid_attempts": 122
+      },
+      "validation": {
+        "cache_hits": 224,
+        "limit": 1000,
+        "paid_attempts": 499
+      }
+    },
+    "total_attempts": 3176
+  },
+  "sqlite_attempts": {
+    "bandit": 370,
+    "blind": 966,
+    "continued": 601,
+    "probe": 558,
+    "rloo-main": 60,
+    "rloo-zero": 122,
+    "validation": 499
+  },
+  "refusals_by_stage_and_source": [
+    [
+      "bandit",
+      "cache",
+      10,
+      6
+    ],
+    [
+      "bandit",
+      "live",
+      12,
+      5
+    ],
+    [
+      "continued",
+      "live",
+      14,
+      4
+    ],
+    [
+      "probe",
+      "live",
+      10,
+      6
+    ],
+    [
+      "probe",
+      "receipt",
+      1,
+      1
+    ],
+    [
+      "rloo-main",
+      "cache",
+      202,
+      6
+    ],
+    [
+      "rloo-main",
+      "live",
+      2,
+      2
+    ],
+    [
+      "rloo-zero",
+      "cache",
+      598,
+      6
+    ],
+    [
+      "rloo-zero",
+      "live",
+      6,
+      4
+    ],
+    [
+      "validation",
+      "cache",
+      2,
+      1
+    ],
+    [
+      "validation",
+      "live",
+      4,
+      1
+    ]
+  ],
+  "distinct_refusal_tasks_all_stages": 7,
+  "sqlite_retry_reasons": {},
+  "known_429_interrupted_continued": 1,
+  "successful_cache_hits": 35109,
+  "materialized_responses": 8094,
+  "successful_response_cache_hit_fraction": 0.8126518991736685,
+  "keys_without_materialized_response": 1,
+  "observed_finish_utc": "2026-11-30T19:22:01.158002+00:00"
+}

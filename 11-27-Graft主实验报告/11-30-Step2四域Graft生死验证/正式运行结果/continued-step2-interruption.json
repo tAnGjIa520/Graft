@@ -1,0 +1,40 @@
+{
+  "run": "formal-l8PjuQHI",
+  "stage": "continued",
+  "paid_by_stage": {
+    "bandit": 370,
+    "continued": 72,
+    "probe": 558,
+    "rloo-main": 60,
+    "rloo-zero": 122,
+    "validation": 499
+  },
+  "total_attempts": 1681,
+  "global_limit": 5000,
+  "matched_ceiling": 618,
+  "missing_candidate": [
+    82
+  ],
+  "task_id": "dapo:3ab5b75e-a1e7-435f-9799-b4b7abe46907",
+  "upstream_model": "glm-5.3-flash",
+  "upstream_finish": "length",
+  "upstream_text_length": 0,
+  "upstream_usage": {
+    "completion_tokens": 4096,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4095
+    },
+    "prompt_tokens": 353,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4449
+  },
+  "failed_local_model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+  "http_status": 400,
+  "error": "Invalid assistant message with empty content",
+  "completed_updates": 1,
+  "completed_step2_trajectories": 127,
+  "final_checkpoint_present": false,
+  "blind_results_present": false
+}

@@ -1,0 +1,15 @@
+test_external_dns_ipv4_ipv6_and_loopback_are_denied (test_diag_iid_pool.IsolationTests.test_external_dns_ipv4_ipv6_and_loopback_are_denied) ... ok
+test_formal_output_cannot_target_frozen_runs (test_diag_iid_pool.IsolationTests.test_formal_output_cannot_target_frozen_runs) ... ok
+test_lock_uses_validation_and_certification_falls_back_on_full_test_denominator (test_diag_iid_pool.PolicyTests.test_lock_uses_validation_and_certification_falls_back_on_full_test_denominator) ... ok
+test_pool_b_missing_glm_single_never_removes_a_test_row (test_diag_iid_pool.PolicyTests.test_pool_b_missing_glm_single_never_removes_a_test_row) ... ok
+test_two_by_two_and_static_paths_use_expected_actions_and_common_detector (test_diag_iid_pool.PolicyTests.test_two_by_two_and_static_paths_use_expected_actions_and_common_detector) ... ok
+test_duplicate_id_and_normalized_question_fail_closed (test_diag_iid_pool.SplitTests.test_duplicate_id_and_normalized_question_fail_closed) ... ok
+test_each_expert_cache_must_match_a_known_hash (test_diag_iid_pool.SplitTests.test_each_expert_cache_must_match_a_known_hash) ... ok
+test_every_seed_has_exact_domain_sizes_and_no_overlap (test_diag_iid_pool.SplitTests.test_every_seed_has_exact_domain_sizes_and_no_overlap) ... ok
+test_fresh_fit_no_historical_weight_reads_and_train_only_telemetry (test_diag_iid_pool.TrainingTests.test_fresh_fit_no_historical_weight_reads_and_train_only_telemetry) ... ok
+test_pipeline_fits_and_locks_before_seeing_test_predictions (test_diag_iid_pool.TrainingTests.test_pipeline_fits_and_locks_before_seeing_test_predictions) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.785s
+
+OK

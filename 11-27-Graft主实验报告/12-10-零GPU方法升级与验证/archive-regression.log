@@ -1,0 +1,17 @@
+test_authentication_precedes_prospective_blind_disk_open (test_prospective_paper.PanelTests.test_authentication_precedes_prospective_blind_disk_open) ... ok
+test_duplicate_normalized_question_rejected (test_prospective_paper.PanelTests.test_duplicate_normalized_question_rejected) ... ok
+test_exact_sizes_no_overlap_and_reproducible_seal (test_prospective_paper.PanelTests.test_exact_sizes_no_overlap_and_reproducible_seal) ... ok
+test_blind_switch_starts_after_the_boundary_and_failure_keeps_base (test_prospective_paper.EvaluationTests.test_blind_switch_starts_after_the_boundary_and_failure_keeps_base) ... ok
+test_empirical_verify_skips_invalid_base_with_no_peer_records (test_prospective_paper.EvaluationTests.test_empirical_verify_skips_invalid_base_with_no_peer_records) ... ok
+test_joint_ts_reveals_only_selected_and_frozen_pass_stays_frozen (test_prospective_paper.EvaluationTests.test_joint_ts_reveals_only_selected_and_frozen_pass_stays_frozen) ... ok
+test_no_positive_validation_gain_locks_base_for_all_policy_thresholds (test_prospective_paper.EvaluationTests.test_no_positive_validation_gain_locks_base_for_all_policy_thresholds) ... ok
+test_real_crossfit_and_native_legacy_pipeline_on_synthetic_features (test_prospective_paper.EvaluationTests.test_real_crossfit_and_native_legacy_pipeline_on_synthetic_features) ... ok
+test_s4_uses_last_promoted_strategy_as_baseline (test_prospective_paper.EvaluationTests.test_s4_uses_last_promoted_strategy_as_baseline) ... ok
+test_shared_cost_bound_and_missing_record_conservative (test_prospective_paper.EvaluationTests.test_shared_cost_bound_and_missing_record_conservative) ... ok
+test_stage_one_never_passes_a_prospective_split_to_loader (test_prospective_paper.EvaluationTests.test_stage_one_never_passes_a_prospective_split_to_loader) ... ok
+test_token_trap_uses_the_underlying_provider_tariff (test_prospective_paper.EvaluationTests.test_token_trap_uses_the_underlying_provider_tariff) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 18.150s
+
+OK

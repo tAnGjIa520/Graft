@@ -1,0 +1,15 @@
+2026-12-01T09:46:40.959054+00:00 vllm-start 4 28526
+2026-12-01T09:50:50.257997+00:00 gpu3-released 0 143427 0
+Traceback (most recent call last):
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-tNbcgogF/trainval-pipeline.py", line 139, in <module>
+    cwd=ROOT,env=env_cpu,stdout=file,stderr=subprocess.STDOUT,check=True)
+
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-tNbcgogF/trainval-pipeline.py", line 130, in main
+    def main():
+                
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-tNbcgogF/trainval-pipeline.py", line 119, in run_role
+    with (ROOT/f'vllm-r{role}.log').open('a') as file:
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-tNbcgogF/trainval-pipeline.py", line 44, in ready
+    
+RuntimeError: vLLM exited -9

@@ -1,0 +1,12 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "12-02-商业双旗舰80题同题摸底.md": "71e7cc3dd84bcf14321cca6ed4b135ef4bdd1193a64d6c0cce2f6df36958d56f",
+    "commercial-run/pilot/comparison.json": "a461dfc313c56348eac7d543bcdc581e6a0315058e8c0e90ed86c155d14e13a3",
+    "commercial-run/pilot/deepseek-v4-pro/results.json": "708db95b62fdc8bc24b3286902ceb7f4826385875bb033115fc2234aa7cdde5e",
+    "commercial-run/pilot/glm-5.4/results.json": "69927a15fe2347d7d5ad01059591ba531516c965cceb57c45fde491f72899230",
+    "五臂同题准确率与并集.png": "4e75fff2bf26fd4e9caca6307078822d75f7b281c44f156525306b9adb6c87a6",
+    "双旗舰末步替换流程.png": "83a2f47e0653aacc00020530ed902fe04524b427f2a7111c98346c53c962100d",
+    "数据与判分.png": "61f128d48a584885ea305df6c4a7846373177b1143a0a282f8a708e105e1ce51"
+  }
+}

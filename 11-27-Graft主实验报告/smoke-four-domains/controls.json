@@ -1,0 +1,18 @@
+{
+  "taco": [
+    true,
+    false
+  ],
+  "musique": [
+    true,
+    false
+  ],
+  "dapo": [
+    true,
+    false
+  ],
+  "logiqa": [
+    true,
+    false
+  ]
+}

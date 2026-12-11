@@ -1,0 +1,7 @@
+{
+  "source": "/mnt/shared-storage-user/gpfs2-shared-public/huggingface/zskj-hub/models--Qwen--Qwen3.5-9B",
+  "source_index_sha256": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+  "tensors": 427,
+  "parameters": 8953803264,
+  "model_class": "Qwen3_5ForCausalLM"
+}

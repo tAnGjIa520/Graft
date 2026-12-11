@@ -1,0 +1,147 @@
+[
+  {
+    "relative": "11-30-LineB-v2拒绝采样SFT与DrGRPO代码审核单.md",
+    "sha256": "309efe1c6c1c2997d8504152496d03c33a275b99f43c60925552c0c2628c9852",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/11-30-LineB-v2拒绝采样SFT与DrGRPO代码审核单.md"
+  },
+  {
+    "relative": "LineB-v2实现.diff",
+    "sha256": "5c100db103b7022e65d16b043be74d8456db6e7da89f272b4e9f6d3765609f6e",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/LineB-v2实现.diff"
+  },
+  {
+    "relative": "evidence/.sft.lock",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/evidence/.sft.lock"
+  },
+  {
+    "relative": "evidence/compat-regression.log",
+    "sha256": "d60c9e6e9b25d87743d4943f884148884dbd77fbf28ccc2325077e3bff05c35d",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/evidence/compat-regression.log"
+  },
+  {
+    "relative": "evidence/dry-evals.log",
+    "sha256": "a35695e56c1a72e11bf6863280ca5d55272eff49dfd4847151294263fb9a20a5",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/evidence/dry-evals.log"
+  },
+  {
+    "relative": "evidence/history-inventory.json",
+    "sha256": "527fd5fc5daa0bf95fd08222ad6d9027ed38ac5d5e39e9423ee12c2d221dae47",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/evidence/history-inventory.json"
+  },
+  {
+    "relative": "evidence/line-a-regression.log",
+    "sha256": "f2185418c9d565b41a55b1fa48603e0c1562cf4d6b8f56afde9a7fd1f52000f6",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/evidence/line-a-regression.log"
+  },
+  {
+    "relative": "evidence/line-b-regression.log",
+    "sha256": "7bb54d710123fec860c68e2b6ebb87f7f2188ac52e8d491244e37348b9c80b43",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/evidence/line-b-regression.log"
+  },
+  {
+    "relative": "evidence/patch-check.log",
+    "sha256": "10499809212f7ba42e14767fffb43e7a7d82985d058421da51fbb1b5b0fae2bb",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/evidence/patch-check.log"
+  },
+  {
+    "relative": "evidence/sft-context-audit.json",
+    "sha256": "1fac178b20761bde3fc6190c0b8e97c44f04647102df293c21f89c5c317b959a",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/evidence/sft-context-audit.json"
+  },
+  {
+    "relative": "source/exp1_7b/balanced_eval.py",
+    "sha256": "9724f269a4c83fd107eb6ad2637b7ebd0b9d3d9347f2118f21e5f753a2f35a60",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/balanced_eval.py"
+  },
+  {
+    "relative": "source/exp1_7b/benchmark_worker_transport.py",
+    "sha256": "fa51a5455f55c74c84cdafc91c5c3d332ac2c842a4ab2ce7374d5c0f667f09ea",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/benchmark_worker_transport.py"
+  },
+  {
+    "relative": "source/exp1_7b/compare_taco_budgets.py",
+    "sha256": "f2d4d6e849ed08e064d878aef6ef2f88810a4ef3177d01bbd312372b0bdbdf32",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/compare_taco_budgets.py"
+  },
+  {
+    "relative": "source/exp1_7b/heldout_baselines.py",
+    "sha256": "484eed53141e0751fbebaa51a1bffea81d2c1558ccfb054d8cb71c1381e31926",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/heldout_baselines.py"
+  },
+  {
+    "relative": "source/exp1_7b/heldout_step0.sh",
+    "sha256": "fd91781c5064d49ec98ab6acc58cab49fc399e589d6abe6e1d92c985914dfaa3",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/heldout_step0.sh"
+  },
+  {
+    "relative": "source/exp1_7b/heldout_table.py",
+    "sha256": "107fdcaa6dad9f9d42cc67319c27709fa8b46527d9ac83ae8a91844421c6971d",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/heldout_table.py"
+  },
+  {
+    "relative": "source/exp1_7b/p05.py",
+    "sha256": "8e6d73d704a9beb8bedd0bf4d7ea10982a329be60b982089515030d66c312aad",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/p05.py"
+  },
+  {
+    "relative": "source/exp1_7b/prepare_text_planner.py",
+    "sha256": "f2d1a49ece154f0f268cdb1965ec0debd03ac4ce01ba284f6232974e8d7aa6e0",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/prepare_text_planner.py"
+  },
+  {
+    "relative": "source/exp1_7b/probe_cpu_reference.py",
+    "sha256": "f80009011653cc3607a627139f6408f27881b976fdb9e49561b81a24baf6802e",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/probe_cpu_reference.py"
+  },
+  {
+    "relative": "source/exp1_7b/rollout.py",
+    "sha256": "25f62ab794a60c996e50c421075f55f0a92b4a49ba488276b324fd2e3343c2a4",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/rollout.py"
+  },
+  {
+    "relative": "source/exp1_7b/run_p05_60.sh",
+    "sha256": "555507137061b7476923431a1a8c0939b47b1fc3a8f2a49223b29ccd8817ceef",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/run_p05_60.sh"
+  },
+  {
+    "relative": "source/exp1_7b/run_p05_lineb_v2.sh",
+    "sha256": "f4a5fc906ed8b67460ef858f9db8e72568a85a8d1ad6f9fca8bca72306e2b741",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/run_p05_lineb_v2.sh"
+  },
+  {
+    "relative": "source/exp1_7b/sft_warmstart.py",
+    "sha256": "9f2e5a9ab63e5b97075aef24a9623efa4975f0391658332c1f9e01c80f52568a",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/sft_warmstart.py"
+  },
+  {
+    "relative": "source/exp1_7b/test_heldout_baselines.py",
+    "sha256": "a8ef876b4c902e4622d1898a8e8e503b93f132f1b1263b0a45e3d8076f179282",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/test_heldout_baselines.py"
+  },
+  {
+    "relative": "source/exp1_7b/test_lineb_v2.py",
+    "sha256": "6fe43f6a3a4ec9f9d075682736be19c83d3387297f648ec26b2eeebabd10b7e2",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/test_lineb_v2.py"
+  },
+  {
+    "relative": "source/exp1_7b/test_p05.py",
+    "sha256": "36cd7184db1f1eaeb4b1ee1d450011086dc598ce1b210489253ac1ef55f2ca20",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/test_p05.py"
+  },
+  {
+    "relative": "source/exp1_7b/test_review_fixes.py",
+    "sha256": "82f93343f4fcdc009971db8cb18627b35abf47858793744790327c52982bb31b",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/test_review_fixes.py"
+  },
+  {
+    "relative": "source/exp1_7b/train.py",
+    "sha256": "e49d4952b353f72306f2c2d0efea4102471fd63431506da6bbead2c093a80188",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/train.py"
+  },
+  {
+    "relative": "source/exp1_7b/verify_ipc.py",
+    "sha256": "0a63ad785b109061888a1b4cc50f6e9fb815b51eacbf295b5fd27ea4c932568a",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/verify_ipc.py"
+  }
+]

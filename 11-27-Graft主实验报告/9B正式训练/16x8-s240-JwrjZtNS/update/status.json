@@ -1,0 +1,7 @@
+{
+  "completed": true,
+  "optimizer_steps": 240,
+  "policy_checkpoint": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/update/policy-step-240",
+  "gradient_verification": false,
+  "weight_sync": "cuda_ipc"
+}

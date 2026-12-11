@@ -1,0 +1,175 @@
+{
+  "total": 1747,
+  "domains": {
+    "taco": {
+      "n": 468,
+      "source_splits": {
+        "train": 440,
+        "test": 28
+      },
+      "input_paths": {
+        "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/taco.jsonl.gz": {
+          "source_split": "train",
+          "size": 1400,
+          "sha256": "1ab570a7c629e1b3fddd40129af2ee1d6f440bc9c1e702f842c73a4284801759",
+          "kept": 440
+        },
+        "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/paired-heldout-9b-s240-98imOOJs/taco.jsonl.gz": {
+          "source_split": "test",
+          "size": 124,
+          "sha256": "a06a1fcdf3e04aa85ed10a5e6f618e0720a5928540d5bc5ba62e5234fca4a9af",
+          "kept": 28
+        }
+      },
+      "difficulty": {
+        "median_question_chars": 1424.5,
+        "p90_question_chars": 2557,
+        "special": {
+          "MEDIUM": 66,
+          "HARD": 43,
+          "EASY": 183,
+          "MEDIUM_HARD": 58,
+          "VERY_HARD": 25,
+          "UNKNOWN_DIFFICULTY": 93
+        }
+      },
+      "historical_difficulty": {
+        "median_question_chars": 1768.5,
+        "p90_question_chars": 3108,
+        "special": {
+          "MEDIUM_HARD": 38,
+          "VERY_HARD": 34,
+          "UNKNOWN_DIFFICULTY": 32,
+          "EASY": 53,
+          "HARD": 48,
+          "MEDIUM": 41
+        }
+      }
+    },
+    "musique": {
+      "n": 467,
+      "source_splits": {
+        "train": 440,
+        "val": 27
+      },
+      "input_paths": {
+        "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/musique.jsonl.gz": {
+          "source_split": "train",
+          "size": 1400,
+          "sha256": "29a1013dd38b7f6def9c7da92361d4999c292283ae15c8a75d9e59b31a6cd168",
+          "kept": 440
+        },
+        "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/paired-heldout-9b-s240-98imOOJs/musique.jsonl.gz": {
+          "source_split": "val",
+          "size": 124,
+          "sha256": "018190d5b99dfdd7bc6fa9005e582a321b38d78d3364499dddee50dd1eed4728",
+          "kept": 27
+        }
+      },
+      "difficulty": {
+        "median_question_chars": 9981,
+        "p90_question_chars": 13699,
+        "special": {
+          "2hop": 373,
+          "3hop": 85,
+          "4hop": 9
+        }
+      },
+      "historical_difficulty": {
+        "median_question_chars": 10208,
+        "p90_question_chars": 13561,
+        "special": {
+          "2hop": 184,
+          "3hop": 49,
+          "4hop": 14
+        }
+      }
+    },
+    "dapo": {
+      "n": 344,
+      "source_splits": {
+        "train": 344
+      },
+      "input_paths": {
+        "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/dapo.jsonl.gz": {
+          "source_split": "train",
+          "size": 1400,
+          "sha256": "bf0000b2aa65c8ec050f582b45ca28b0cabbd357f7f74bcad65c58be9d6057c2",
+          "kept": 344
+        },
+        "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/paired-heldout-9b-s240-98imOOJs/dapo.jsonl.gz": {
+          "source_split": "train",
+          "size": 124,
+          "sha256": "eb28c3a42b6d1191dd9c964e186a0251aea0629214f4b8028b6d5a1f46063d64",
+          "kept": 0
+        }
+      },
+      "difficulty": {
+        "median_question_chars": 455.0,
+        "p90_question_chars": 680,
+        "special": {}
+      },
+      "historical_difficulty": {
+        "median_question_chars": 457.0,
+        "p90_question_chars": 753,
+        "special": {}
+      }
+    },
+    "logiqa": {
+      "n": 468,
+      "source_splits": {
+        "train": 440,
+        "test": 28
+      },
+      "input_paths": {
+        "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/logiqa.jsonl.gz": {
+          "source_split": "train",
+          "size": 1400,
+          "sha256": "274cce7c7014b4315b1e07c447b6257b375aaad76df1e4ac4df1c69084981e3e",
+          "kept": 440
+        },
+        "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/paired-heldout-9b-s240-98imOOJs/logiqa.jsonl.gz": {
+          "source_split": "test",
+          "size": 124,
+          "sha256": "70cbb4ca292c3094fe24988914779d1fde6a16355de037e65cdec359eff488bd",
+          "kept": 28
+        }
+      },
+      "difficulty": {
+        "median_question_chars": 834.5,
+        "p90_question_chars": 1228,
+        "special": {}
+      },
+      "historical_difficulty": {
+        "median_question_chars": 798.0,
+        "p90_question_chars": 1177,
+        "special": {}
+      }
+    }
+  },
+  "overlaps": {
+    "historical_985": {
+      "id": 0,
+      "question": 0
+    },
+    "sft_600": {
+      "id": 0,
+      "question": 0
+    },
+    "rl_prefix_960": {
+      "id": 0,
+      "question": 0
+    },
+    "full_rl_train_3840": {
+      "id": 0,
+      "question": 0
+    }
+  },
+  "historical_signatures": {
+    "rl_train": "192b8b7f0953ecf2ea97c77faa4e01a30c822b56442c1dd27569487f8b68781b",
+    "blind": "8817d5d19821e377b72c00265dbf54174ebab84ded96bde13340b41c18e7d0ec",
+    "sft_ids": "32a980d616494f327785e71ee956ea98af19abcb7abbdfd9061bbeaac515362e",
+    "graft_split_manifest": "1dd4423a5b02fbca93f83905de3b3e6ddcb7bfef5339a7d7a740cf40384663a6"
+  },
+  "candidate_ids_sha256": "3f51cc7edac3a1dd00aa06db68061009943fae820e4212bd5f9ad98ccab05092"
+}

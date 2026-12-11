@@ -1,0 +1,21 @@
+test_cache_and_fail_closed (test_step2.Step2Tests.test_cache_and_fail_closed) ... ok
+test_devstral_empty_assistant_wire_and_key (test_step2.Step2Tests.test_devstral_empty_assistant_wire_and_key) ... ok
+test_expanded_and_logps (test_step2.Step2Tests.test_expanded_and_logps) ... ok
+test_explicit_missing_arm_blind_cli (test_step2.Step2Tests.test_explicit_missing_arm_blind_cli) ... ok
+test_full_fixture (test_step2.Step2Tests.test_full_fixture) ... ok
+test_grouped_evidence_oof (test_step2.Step2Tests.test_grouped_evidence_oof) ... ok
+test_negative_threshold_and_lazy_cache (test_step2.Step2Tests.test_negative_threshold_and_lazy_cache) ... ok
+test_ordered_task_parallelism (test_step2.Step2Tests.test_ordered_task_parallelism) ... ok
+test_paid_backoff_is_bounded_and_accounted (test_step2.Step2Tests.test_paid_backoff_is_bounded_and_accounted) ... ok
+test_production_dual_eos (test_step2.Step2Tests.test_production_dual_eos) ... /mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/site-packages/torch/jit/_script.py:1480: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+ok
+test_prompt_and_grade (test_step2.Step2Tests.test_prompt_and_grade) ... ok
+test_real_splits_and_negative_controls (test_step2.Step2Tests.test_real_splits_and_negative_controls) ... ok
+test_refusal_accounting_cache_and_errors (test_step2.Step2Tests.test_refusal_accounting_cache_and_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 86.141s
+
+OK
+OOF RMSE fixed/grouped-EB [0.6302109413362189, 0.5044240180201103]

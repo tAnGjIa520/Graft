@@ -1,0 +1,92 @@
+[
+  {
+    "relative": "exp1_7b/balanced_eval.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/exp1_7b/balanced_eval.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/balanced_eval.py",
+    "sha256": "79a4a33447b1bdf67517dbd5d29d402ed73ac613e1845b19d49370a4da602d5d"
+  },
+  {
+    "relative": "exp1_7b/heldout_baselines.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/exp1_7b/heldout_baselines.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/heldout_baselines.py",
+    "sha256": "484eed53141e0751fbebaa51a1bffea81d2c1558ccfb054d8cb71c1381e31926"
+  },
+  {
+    "relative": "exp1_7b/p05.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/exp1_7b/p05.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/p05.py",
+    "sha256": "8e6d73d704a9beb8bedd0bf4d7ea10982a329be60b982089515030d66c312aad"
+  },
+  {
+    "relative": "exp1_7b/probe_cpu_reference.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/exp1_7b/probe_cpu_reference.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/probe_cpu_reference.py",
+    "sha256": "f80009011653cc3607a627139f6408f27881b976fdb9e49561b81a24baf6802e"
+  },
+  {
+    "relative": "exp1_7b/rollout.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/exp1_7b/rollout.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/rollout.py",
+    "sha256": "25f62ab794a60c996e50c421075f55f0a92b4a49ba488276b324fd2e3343c2a4"
+  },
+  {
+    "relative": "exp1_7b/run_p05_60.sh",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/exp1_7b/run_p05_60.sh",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/run_p05_60.sh",
+    "sha256": "555507137061b7476923431a1a8c0939b47b1fc3a8f2a49223b29ccd8817ceef"
+  },
+  {
+    "relative": "exp1_7b/test_p05.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/exp1_7b/test_p05.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/test_p05.py",
+    "sha256": "36cd7184db1f1eaeb4b1ee1d450011086dc598ce1b210489253ac1ef55f2ca20"
+  },
+  {
+    "relative": "exp1_7b/train.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/exp1_7b/train.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/train.py",
+    "sha256": "50d702dc3afc5a70a20dac37126fddae11d1c5ce4f98482565f225a1016a7300"
+  },
+  {
+    "relative": "graft_logiqa/adapt.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/graft_logiqa/adapt.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/graft_logiqa/adapt.py",
+    "sha256": "1d3cdfe7bfea70d7dbf15c89b294ad86e31e9706107f480ffa679e7d2c8ced0e"
+  },
+  {
+    "relative": "graft_logiqa/evaluate.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/graft_logiqa/evaluate.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/graft_logiqa/evaluate.py",
+    "sha256": "a54f70e1091e75788d9323e06accd97c151d78ff5144ceb220ba0653e6fe5ca7"
+  },
+  {
+    "relative": "graft_logiqa/p05_replay.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/graft_logiqa/p05_replay.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/graft_logiqa/p05_replay.py",
+    "sha256": "198bed68793b9541c6e577f5a868df7cc817930bac5c256e993d07f07a0b2787"
+  },
+  {
+    "relative": "graft_logiqa/test_p05.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/graft_logiqa/test_p05.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/graft_logiqa/test_p05.py",
+    "sha256": "365f2d31516c240d7c26a764c13b4e9f1559aa2f88d2a1e780109ffb1c84e6b4"
+  },
+  {
+    "relative": "src/fugu_ultra_repro/graft/features.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/src/fugu_ultra_repro/graft/features.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/src/fugu_ultra_repro/graft/features.py",
+    "sha256": "f6787b2b1984c36af56b17483447d998a03499f2323e81d93b6c937cf8bb4c56"
+  },
+  {
+    "relative": "src/fugu_ultra_repro/graft/head.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/src/fugu_ultra_repro/graft/head.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/src/fugu_ultra_repro/graft/head.py",
+    "sha256": "ad5e6b75951f2e8be0294b2d1dc956b6e260019516433293ceed300ac3762846"
+  },
+  {
+    "relative": "src/fugu_ultra_repro/graft/utility.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/11-27-Graft主实验报告/11-30-P0.5成本感知双线修复与审核/source/src/fugu_ultra_repro/graft/utility.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/src/fugu_ultra_repro/graft/utility.py",
+    "sha256": "508f0b3252125db060cb0e30b46397105137bfbcf066028bf80552eac24ac62d"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "run": "formal-l8PjuQHI",
+  "recovery_log": "continued-recovery-20261130-171815Z.log",
+  "stopped_at": "step 1, after optimizer update and before step 2",
+  "comparisons": {
+    "sampled-plans": {
+      "original": 128,
+      "replayed": 128,
+      "values_by_id_equal": true,
+      "arrival_order_equal": false
+    },
+    "trajectories": {
+      "original": 128,
+      "replayed": 128,
+      "values_by_id_equal": true,
+      "arrival_order_equal": false
+    },
+    "microbatches": {
+      "original": 32,
+      "replayed": 32,
+      "values_by_id_equal": true,
+      "arrival_order_equal": true
+    },
+    "groups": {
+      "original": 16,
+      "replayed": 16,
+      "values_by_id_equal": true,
+      "arrival_order_equal": false
+    }
+  },
+  "config_equal": true,
+  "fingerprints": {
+    "policy_before": "match",
+    "master_before": "match",
+    "policy_after": "mismatch",
+    "master_after": "not compared after first mismatch"
+  },
+  "global_paid": 1681,
+  "paid_by_stage": {
+    "bandit": 370,
+    "continued": 72,
+    "probe": 558,
+    "rloo-main": 60,
+    "rloo-zero": 122,
+    "validation": 499
+  },
+  "new_paid": 0,
+  "blind_results": false,
+  "frozen_artifacts": {
+    "locked.json": "247fe7e250a9b17ac595705f12b4550e96910d0d8675f1578cd674fb79b059f5",
+    "policies.pt": "5840bf2308b50b72e78ef119bb6bd77cd0621373f412429ed80198f727480b9d"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "12-01-P1异质多专家池演化正式盲测报告.md": "a85422807f97196182e711ca4956d9fad9e957ad984e4a2516c7a649a2cc89a9",
+  "S1主点准确率与成本.png": "a7ef3c37a71a53d1970823573b00bed04c794b6f1da3214c81450e7e36052da3",
+  "S1全量对照与分域.csv": "44ed2db9273c5b1be4ad4669366942ab1f1e3b4e54c676ffcc8e8278291f27bf",
+  "S2与S3防回退与分域.csv": "06ac6141ca3ae01d85e78e960b7141baefb8a5bad6b6a48a6a336cc4be3d18bb",
+  "S4三轮序贯部署.png": "965914832d38bb82fb25955069db27fb063c2e39a6bf2339a3e54ca8e5f6ff20",
+  "S4互斥分片与实际部署.csv": "f679fce55076e62f253e6054ca34016d9ef80fa309a3bd64aba26b13d0ffeaeb",
+  "blind-evaluation.log": "db7574f27e19f96bb775e1edfd6e40e427259267286b22718585a77a57928f8d",
+  "blind-pipeline.log": "b6280496425badc75e27c59e7ece5716dee55f19d585d6ae3a8ac22dd580558d",
+  "p1-bench-summary.json": "30a1645ebde5563ca76a20e3d61f55b255f7b9fd8d26cc5316322934a55f67c0",
+  "p1-blind.json": "9f59769630655e7c9814b8ef1bdb12d2c9d8809c58fde62b4dac197310c00dc6",
+  "p1-lock.json": "41bca6ff5b50a428684a0941549b46fb01a21c38ad942a6beaf8abe912a5c6b5",
+  "三专家有效正确集合并集.csv": "da32f5b6ee6d7e71ca9daed4ad8aaebaa433926001c6d2095fbae252c770786b",
+  "专家直答与末步成绩.csv": "6bbf2b373cc36287180c825ee60952ad50e693a9262b75bf992e230da1f1d4f7",
+  "全部BettingLowerCS配对认证.csv": "d75bf3de2c5cd47bf7157d81a8f6872087fe1d852701fbba4cd495e648c257ff",
+  "四专家分域校准.csv": "c5b2240e90eff32c24a3d92d054c4a78e090a278e75b42b30a8120bd02cc0424",
+  "四场景工作点与策略成绩.csv": "41aa0f7d6a97240d3479f7d16d358c614cee186225bfe744a6c9c258495858cc",
+  "四域数据与判分.png": "d7bb3c30c98b6f7b6d36bf6685bbacf2c12171e4d3cb2ac7c7164cad0fefe52a",
+  "异质专家与四场景流程.png": "59e2cc8820064f57de8ab1234227e5f997a7bac6a7b2f860258d843fa4f7b15f",
+  "盲测审计回执.json": "51ba44374f0c1f6ef719bf689cdacd43718717319d71601f17b3f58997d5e80b"
+}

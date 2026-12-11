@@ -1,0 +1,23 @@
+test_certification (test_graft_core.GraftTests.test_certification) ... ok
+test_fork_dag_cache_and_isolation (test_graft_core.GraftTests.test_fork_dag_cache_and_isolation) ... ok
+test_head (test_graft_core.GraftTests.test_head) ... ok
+test_invalid_plan_is_dropped (test_graft_core.GraftTests.test_invalid_plan_is_dropped) ... ok
+test_key_hygiene (test_graft_core.GraftTests.test_key_hygiene) ... ok
+test_labels_stay_reexecuted (test_graft_core.GraftTests.test_labels_stay_reexecuted) ... ok
+test_messages_match_trainer_contract (test_graft_core.GraftTests.test_messages_match_trainer_contract) ... ok
+test_old_pool_and_token_alignment (test_graft_core.GraftTests.test_old_pool_and_token_alignment) ... ok
+test_residual_initialization (test_graft_core.GraftTests.test_residual_initialization) ... /mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/compat/tests/test_graft_core.py:40: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  zero=Residual(1);self.assertAlmostEqual(float(zero.logits([1.]).softmax(0)[1]),1/(1+math.exp(5)),places=7)
+ok
+test_rl_improves_and_unchanged_has_no_calls (test_graft_core.GraftTests.test_rl_improves_and_unchanged_has_no_calls) ... ok
+test_fake_all_stages_and_secret_free_manifest (test_graft_pipeline.PipelineTest.test_fake_all_stages_and_secret_free_manifest) ... ok
+test_budget_required_before_client_or_run_creation (test_graft_review.ReviewTests.test_budget_required_before_client_or_run_creation) ... ok
+test_http_batch_served_name_and_multitoken_id_logprobs (test_graft_review.ReviewTests.test_http_batch_served_name_and_multitoken_id_logprobs) ... ok
+test_parallel_pipeline_is_deterministic (test_graft_review.ReviewTests.test_parallel_pipeline_is_deterministic) ... ok
+test_validation_memoization_and_cert_freshness (test_graft_review.ReviewTests.test_validation_memoization_and_cert_freshness) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 20.730s
+
+OK

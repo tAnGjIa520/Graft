@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights: 100%|██████████| 427/427 [00:00<00:00, 8816.33it/s]
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights: 100%|██████████| 427/427 [00:00<00:00, 9923.47it/s]
+Traceback (most recent call last):
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/train.py", line 766, in <module>
+    main()
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/train.py", line 675, in main
+    sync_sampler_ipc(client, unwrapped, dev)
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/exp1_7b/train.py", line 586, in sync_sampler_ipc
+    }}, timeout=180).raise_for_status()
+                     ^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Server error '500 Internal Server Error' for url 'http://localhost/update_weights'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+[W1129 19:45:12.622881248 CudaIPCTypes.cpp:16] Producer process has been terminated before all shared CUDA tensors released. See Note [Sharing CUDA tensors]

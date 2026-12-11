@@ -1,0 +1,11 @@
+{
+  "parameters": 8953803264,
+  "max_advantage_abs_error": 0.0,
+  "live_preclip_norm": 2.28125,
+  "reference_preclip_norm": 2.28125,
+  "postclip_relative_l2": 0.017911036703498372,
+  "postclip_cosine": 0.999839615435068,
+  "reference_backward_seconds": 74.68978023156524,
+  "reference_microbatches": 32,
+  "reference_updates": 0
+}

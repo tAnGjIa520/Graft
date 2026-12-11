@@ -1,0 +1,54 @@
+"""Explicit per-domain scoring for reconstructed Conductor data; no LLM judge."""
+import json,re,subprocess,unicodedata,sys,gzip
+from pathlib import Path
+from .math_training import grade as math_grade
+from .math_scoring import final_answer
+ROOT=Path(__file__).resolve().parents[2]
+class ScoringInfrastructureError(RuntimeError):
+ def __init__(self,details):
+  super().__init__('Sandbox infrastructure failure; no reward assigned')
+  self.details=details
+
+
+def extract(answer):
+ tags=re.findall(r'<answer>(.*?)</answer>',answer,re.S)
+ return tags[-1].strip() if tags else final_answer(answer)
+
+def norm(value):
+ return re.sub(r'\s+',' ',unicodedata.normalize('NFKC',str(value))).strip().casefold()
+
+def grade_task(answer,task,allow_unanchored=True):
+ domain=task['domain']
+ if domain=='math':return math_grade(answer,task['answer'],allow_unanchored)
+ if domain=='lcb':
+  blocks=re.findall(r'```(?:python|python3|py)?\s*\n(.*?)```',answer,re.S|re.I)
+  code=blocks[-1] if blocks else answer.strip()
+  payload={'code':code,'tests_file':Path(task['tests_file']).name}
+  command=[str(ROOT/'.venv-sandbox/bin/python'),str(ROOT/'scripts/grade_lcb_sandbox.py')]
+  r=subprocess.run(command,input=json.dumps(payload),text=True,capture_output=True,timeout=2850)
+  if r.returncode!=0:
+   try:details=json.loads(r.stdout)
+   except (ValueError,TypeError):details={'returncode':r.returncode,'controller_stdout_tail':r.stdout[-1500:]}
+   raise ScoringInfrastructureError(details)
+  data=json.loads(r.stdout)
+  if data.get('infrastructure_error'):raise RuntimeError('Sandbox infrastructure failure')
+  return data
+ predicted=extract(answer)
+ if domain=='mmlu':
+  match=re.fullmatch(r'\s*\(?([ABCD])\)?[.。]?\s*',predicted or '',re.I)
+  return {'correct':bool(match and match[1].upper()==task['answer']),'extracted':predicted,'scorer':'explicit-option'}
+ if domain=='rlpr':
+  proc=subprocess.run([sys.executable,str(ROOT/'scripts/grade_rlpr.py')],input=json.dumps({'answer':answer,'reference':task['answer']}),text=True,capture_output=True,timeout=30)
+  if proc.returncode:raise RuntimeError('RLPR scorer failure')
+  return json.loads(proc.stdout.splitlines()[-1])
+ raise ValueError('Unknown domain')
+13:def prompt_metadata():
+21:def orchestration_prompt(question, worker_descriptions):
+36:def _list_literal(text, label):
+66:def parse_workflow(text, worker_ids, max_steps=5):
+82:def execute(steps, question, workers):
+85:        context = [{'step': j, 'subtask': steps[j].subtask, 'answer': outputs[j]}
+87:        answer = workers[step.worker](question, step.subtask, context)
+92:                      'access': list(step.access), 'context': context, 'answer': answer})
+96:def worker_messages(question, subtask, context):
+99:    for row in context:

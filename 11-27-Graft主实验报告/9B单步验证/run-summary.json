@@ -1,0 +1,72 @@
+{
+  "source_model": "/mnt/shared-storage-user/gpfs2-shared-public/huggingface/zskj-hub/models--Qwen--Qwen3.5-9B",
+  "text_base": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/models/Qwen3.5-9B-text-bf16",
+  "served_model": "Qwen/Qwen3.5-9B",
+  "model_class": "Qwen3_5ForCausalLM",
+  "planner_thinking": false,
+  "prompts_regenerated": true,
+  "planner_eos_token_ids": [
+    248044,
+    248046
+  ],
+  "policy_parameters": 8953803264,
+  "verified_source_tensors": 427,
+  "grad_parameters": 8953803264,
+  "questions": 16,
+  "group_size": 8,
+  "candidates": 128,
+  "valid": 91,
+  "correct": 40,
+  "mean_reward": 0.32851562500000003,
+  "finished_plans": {
+    "stop": 120,
+    "length": 8
+  },
+  "generated_think_tags_candidates": 0,
+  "domains": {
+    "dapo": {
+      "candidates": 32,
+      "valid": 28,
+      "correct": 12
+    },
+    "logiqa": {
+      "candidates": 32,
+      "valid": 20,
+      "correct": 8
+    },
+    "musique": {
+      "candidates": 32,
+      "valid": 22,
+      "correct": 9
+    },
+    "taco": {
+      "candidates": 32,
+      "valid": 21,
+      "correct": 11
+    }
+  },
+  "worker_calls": 237,
+  "api_errors": 0,
+  "optimizer_steps": 1,
+  "updated_policy": true,
+  "updated_fp32_master": true,
+  "gradient": {
+    "parameters": 8953803264,
+    "max_advantage_abs_error": 0.0,
+    "live_preclip_norm": 2.28125,
+    "reference_preclip_norm": 2.28125,
+    "postclip_relative_l2": 0.017911036703498372,
+    "postclip_cosine": 0.999839615435068,
+    "reference_backward_seconds": 74.68978023156524,
+    "reference_microbatches": 32,
+    "reference_updates": 0
+  },
+  "updated_checkpoint": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/qwen35-9b-16x8-LzUE37DR/update/policy-step-1",
+  "weight_sync": "cuda_ipc",
+  "sync_seconds": 0.1570649240165949,
+  "update_seconds": 215.80392036028206,
+  "total_step_seconds": 215.96098528429866,
+  "hours_240_linear": 14.397399018953244,
+  "scope": "One 16-by-8 online GRPO update and IPC; excludes cold start, checkpoint export and diagnostic reruns.",
+  "final_entry_eos_matches_trial": true
+}

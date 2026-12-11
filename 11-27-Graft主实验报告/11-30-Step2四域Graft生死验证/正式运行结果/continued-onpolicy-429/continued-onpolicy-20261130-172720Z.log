@@ -1,0 +1,251 @@
+Step 2 output: /mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/formal-l8PjuQHI
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights: 100%|██████████| 427/427 [00:00<00:00, 9723.80it/s]
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights: 100%|██████████| 427/427 [00:00<00:00, 8884.83it/s]
+group 1 1 of 16 2.3 zero_adv False
+group 1 2 of 16 3.0 zero_adv False
+group 1 3 of 16 3.8 zero_adv False
+group 1 4 of 16 4.0 zero_adv False
+group 1 5 of 16 4.0 zero_adv False
+group 1 6 of 16 4.1 zero_adv False
+group 1 7 of 16 4.1 zero_adv False
+group 1 8 of 16 4.1 zero_adv False
+group 1 9 of 16 4.2 zero_adv False
+group 1 10 of 16 4.3 zero_adv False
+group 1 11 of 16 4.4 zero_adv False
+group 1 12 of 16 4.5 zero_adv False
+group 1 13 of 16 4.5 zero_adv False
+group 1 14 of 16 4.6 zero_adv False
+group 1 15 of 16 4.7 zero_adv False
+group 1 16 of 16 8.1 zero_adv False
+updated 1 seconds 85.81 sync 0.146 correct 66 grad norm 0.458984375
+group 2 1 of 16 1.8 zero_adv False
+group 2 2 of 16 1.9 zero_adv False
+group 2 3 of 16 3.1 zero_adv False
+group 2 4 of 16 3.1 zero_adv False
+group 2 5 of 16 4.3 zero_adv False
+group 2 6 of 16 6.6 zero_adv False
+group 2 7 of 16 7.0 zero_adv False
+group 2 8 of 16 7.5 zero_adv False
+group 2 9 of 16 25.4 zero_adv False
+group 2 10 of 16 37.8 zero_adv False
+group 2 11 of 16 45.8 zero_adv False
+group 2 12 of 16 62.5 zero_adv False
+group 2 13 of 16 78.8 zero_adv False
+group 2 14 of 16 108.2 zero_adv False
+group 2 15 of 16 139.4 zero_adv False
+group 2 16 of 16 151.1 zero_adv False
+updated 2 seconds 164.32 sync 0.139 correct 77 grad norm 0.5
+group 3 1 of 16 1.8 zero_adv False
+group 3 2 of 16 7.3 zero_adv False
+group 3 3 of 16 9.7 zero_adv False
+group 3 4 of 16 18.3 zero_adv False
+group 3 5 of 16 19.2 zero_adv False
+group 3 6 of 16 19.3 zero_adv False
+group 3 7 of 16 19.6 zero_adv False
+group 3 8 of 16 19.8 zero_adv False
+group 3 9 of 16 52.6 zero_adv False
+group 3 10 of 16 57.4 zero_adv False
+group 3 11 of 16 65.6 zero_adv False
+group 3 12 of 16 71.6 zero_adv False
+group 3 13 of 16 75.5 zero_adv False
+group 3 14 of 16 77.2 zero_adv False
+group 3 15 of 16 149.0 zero_adv False
+group 3 16 of 16 162.7 zero_adv False
+updated 3 seconds 171.7 sync 0.143 correct 87 grad norm 0.3828125
+group 4 1 of 16 2.0 zero_adv False
+group 4 2 of 16 2.1 zero_adv False
+group 4 3 of 16 13.5 zero_adv False
+group 4 4 of 16 16.4 zero_adv False
+group 4 5 of 16 17.8 zero_adv False
+group 4 6 of 16 18.6 zero_adv False
+group 4 7 of 16 26.3 zero_adv False
+group 4 8 of 16 44.9 zero_adv False
+group 4 9 of 16 46.5 zero_adv False
+group 4 10 of 16 49.2 zero_adv False
+group 4 11 of 16 60.3 zero_adv False
+group 4 12 of 16 72.1 zero_adv False
+group 4 13 of 16 157.0 zero_adv False
+group 4 14 of 16 164.9 zero_adv False
+group 4 15 of 16 177.6 zero_adv False
+group 4 16 of 16 182.7 zero_adv False
+updated 4 seconds 196.94 sync 0.137 correct 57 grad norm 0.384765625
+group 5 1 of 16 1.8 zero_adv False
+group 5 2 of 16 1.9 zero_adv False
+group 5 3 of 16 22.0 zero_adv False
+group 5 4 of 16 22.5 zero_adv False
+group 5 5 of 16 22.9 zero_adv False
+group 5 6 of 16 23.4 zero_adv False
+group 5 7 of 16 25.5 zero_adv False
+group 5 8 of 16 26.5 zero_adv False
+group 5 9 of 16 39.0 zero_adv False
+group 5 10 of 16 48.5 zero_adv False
+group 5 11 of 16 71.6 zero_adv False
+group 5 12 of 16 82.1 zero_adv False
+group 5 13 of 16 82.1 zero_adv False
+group 5 14 of 16 133.3 zero_adv False
+group 5 15 of 16 175.7 zero_adv False
+group 5 16 of 16 191.1 zero_adv False
+updated 5 seconds 208.87 sync 0.146 correct 49 grad norm 0.76953125
+group 6 1 of 16 1.7 zero_adv False
+group 6 2 of 16 1.8 zero_adv True
+group 6 3 of 16 15.0 zero_adv False
+group 6 4 of 16 17.6 zero_adv False
+group 6 5 of 16 17.8 zero_adv False
+group 6 6 of 16 18.0 zero_adv False
+group 6 7 of 16 28.0 zero_adv False
+group 6 8 of 16 29.9 zero_adv False
+group 6 9 of 16 43.2 zero_adv False
+group 6 10 of 16 57.9 zero_adv False
+group 6 11 of 16 60.9 zero_adv False
+group 6 12 of 16 90.2 zero_adv True
+group 6 13 of 16 91.1 zero_adv False
+group 6 14 of 16 92.0 zero_adv False
+group 6 15 of 16 101.4 zero_adv False
+group 6 16 of 16 167.9 zero_adv False
+updated 6 seconds 179.33 sync 0.166 correct 65 grad norm 0.1884765625
+group 7 1 of 16 1.8 zero_adv False
+group 7 2 of 16 1.9 zero_adv False
+group 7 3 of 16 9.0 zero_adv True
+group 7 4 of 16 14.8 zero_adv False
+group 7 5 of 16 20.4 zero_adv False
+group 7 6 of 16 22.8 zero_adv False
+group 7 7 of 16 23.8 zero_adv False
+group 7 8 of 16 28.0 zero_adv False
+group 7 9 of 16 74.9 zero_adv False
+group 7 10 of 16 79.5 zero_adv False
+group 7 11 of 16 91.9 zero_adv False
+group 7 12 of 16 94.7 zero_adv False
+group 7 13 of 16 124.7 zero_adv False
+group 7 14 of 16 125.0 zero_adv False
+group 7 15 of 16 157.7 zero_adv False
+group 7 16 of 16 172.5 zero_adv False
+updated 7 seconds 187.98 sync 0.156 correct 61 grad norm 0.443359375
+group 8 1 of 16 1.8 zero_adv False
+group 8 2 of 16 19.3 zero_adv False
+group 8 3 of 16 20.5 zero_adv False
+group 8 4 of 16 21.0 zero_adv False
+group 8 5 of 16 22.7 zero_adv False
+group 8 6 of 16 23.0 zero_adv False
+group 8 7 of 16 33.1 zero_adv False
+group 8 8 of 16 33.6 zero_adv False
+group 8 9 of 16 62.2 zero_adv False
+group 8 10 of 16 71.5 zero_adv False
+group 8 11 of 16 72.0 zero_adv False
+group 8 12 of 16 92.3 zero_adv False
+group 8 13 of 16 112.7 zero_adv False
+group 8 14 of 16 133.0 zero_adv False
+group 8 15 of 16 163.3 zero_adv False
+group 8 16 of 16 172.3 zero_adv False
+updated 8 seconds 185.73 sync 0.176 correct 49 grad norm 0.30078125
+group 9 1 of 16 1.8 zero_adv False
+group 9 2 of 16 1.9 zero_adv True
+group 9 3 of 16 10.7 zero_adv False
+group 9 4 of 16 16.4 zero_adv False
+group 9 5 of 16 17.1 zero_adv False
+group 9 6 of 16 18.7 zero_adv False
+group 9 7 of 16 19.3 zero_adv False
+group 9 8 of 16 29.0 zero_adv False
+group 9 9 of 16 36.6 zero_adv False
+group 9 10 of 16 42.6 zero_adv False
+group 9 11 of 16 58.2 zero_adv False
+group 9 12 of 16 60.7 zero_adv False
+group 9 13 of 16 90.8 zero_adv False
+group 9 14 of 16 166.4 zero_adv False
+group 9 15 of 16 172.7 zero_adv False
+group 9 16 of 16 173.4 zero_adv False
+updated 9 seconds 191.45 sync 0.151 correct 59 grad norm 0.375
+group 10 1 of 16 12.7 zero_adv False
+group 10 2 of 16 22.8 zero_adv False
+group 10 3 of 16 23.9 zero_adv False
+group 10 4 of 16 24.0 zero_adv False
+group 10 5 of 16 24.1 zero_adv False
+group 10 6 of 16 25.9 zero_adv False
+group 10 7 of 16 34.9 zero_adv False
+group 10 8 of 16 46.7 zero_adv False
+group 10 9 of 16 58.3 zero_adv False
+group 10 10 of 16 64.1 zero_adv False
+group 10 11 of 16 70.8 zero_adv False
+group 10 12 of 16 87.6 zero_adv False
+group 10 13 of 16 94.7 zero_adv False
+group 10 14 of 16 99.9 zero_adv False
+group 10 15 of 16 131.7 zero_adv False
+group 10 16 of 16 135.1 zero_adv False
+updated 10 seconds 149.62 sync 0.158 correct 68 grad norm 0.431640625
+group 11 1 of 16 2.0 zero_adv False
+group 11 2 of 16 16.7 zero_adv False
+group 11 3 of 16 18.9 zero_adv False
+group 11 4 of 16 19.2 zero_adv False
+group 11 5 of 16 20.0 zero_adv False
+group 11 6 of 16 23.1 zero_adv False
+group 11 7 of 16 32.4 zero_adv False
+group 11 8 of 16 48.4 zero_adv False
+group 11 9 of 16 62.1 zero_adv False
+group 11 10 of 16 122.3 zero_adv False
+group 11 11 of 16 125.9 zero_adv False
+group 11 12 of 16 148.5 zero_adv False
+group 11 13 of 16 151.3 zero_adv False
+group 11 14 of 16 166.6 zero_adv False
+group 11 15 of 16 178.0 zero_adv False
+group 11 16 of 16 181.9 zero_adv False
+updated 11 seconds 197.88 sync 0.14 correct 54 grad norm 0.52734375
+group 12 1 of 16 4.5 zero_adv True
+group 12 2 of 16 15.4 zero_adv False
+group 12 3 of 16 17.5 zero_adv False
+group 12 4 of 16 18.5 zero_adv False
+group 12 5 of 16 18.7 zero_adv False
+group 12 6 of 16 19.7 zero_adv False
+group 12 7 of 16 20.2 zero_adv False
+group 12 8 of 16 36.4 zero_adv False
+group 12 9 of 16 42.4 zero_adv False
+group 12 10 of 16 47.4 zero_adv False
+group 12 11 of 16 65.0 zero_adv False
+group 12 12 of 16 88.2 zero_adv False
+group 12 13 of 16 122.7 zero_adv False
+group 12 14 of 16 133.7 zero_adv False
+group 12 15 of 16 144.9 zero_adv False
+group 12 16 of 16 255.7 zero_adv False
+updated 12 seconds 270.85 sync 0.144 correct 54 grad norm 0.50390625
+group 13 1 of 16 1.9 zero_adv False
+group 13 2 of 16 2.0 zero_adv False
+group 13 3 of 16 25.0 zero_adv False
+Traceback (most recent call last):
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/continued.py", line 119, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/continued.py", line 110, in main
+    train.main(rows_reader=cycle,worker_factory=worker,prompt_builder=prompts,budget_error=BudgetExceeded,
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/exp1_7b/train.py", line 733, in main
+    batch = collect_step(trainer, model, client, workers, tok, batch_rows, step, args.stream_workers, log, start, served_model, replay)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/exp1_7b/train.py", line 511, in collect_step
+    raise obj
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b/rollout.py", line 339, in deliver
+    outcome, ready = future.result()
+                     ^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/continued.py", line 42, in execute
+    value=self.engine.branch(row,steps,[s.worker for s in steps],seed_for(row),'continued',ceiling=self.ceiling)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/executor.py", line 121, in branch
+    answer=self.transport.call(task,k,w,s.subtask,context,seed,stage,ceiling)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/executor.py", line 67, in call
+    return self.cache.request(stage,task['id'],index,payload,True,send_paid,ceiling)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/responses.py", line 115, in request
+    result=invoke()
+           ^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/executor.py", line 66, in send_paid
+    with self.gates[role]:return self._request_raw_buffered(role,payload,300)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/executor.py", line 96, in _request_raw_buffered
+    raise response_error(response,payload['messages'])
+RuntimeError: Worker status_code=429 response={"error":{"code":"1302","message":"您的账户已达到速率限制，请您控制请求频率","type":""}}
+[W1130 18:11:00.702144139 CudaIPCTypes.cpp:16] Producer process has been terminated before all shared CUDA tensors released. See Note [Sharing CUDA tensors]

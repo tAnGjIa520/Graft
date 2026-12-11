@@ -1,0 +1,16 @@
+case,mean,trials,method,cap,errors,fwer
+balanced,0.0,5000,orig,0.5,97,0.0194
+balanced,0.0,5000,dc-eb,0.5,102,0.0204
+balanced,0.0,5000,dc-ons,0.5,101,0.0202
+balanced,0.0,5000,dc-ons,0.75,127,0.0254
+balanced,0.0,5000,all-ons,0.5,101,0.0202
+balanced,-0.001,5000,orig,0.5,76,0.0152
+balanced,-0.001,5000,dc-eb,0.5,81,0.0162
+balanced,-0.001,5000,dc-ons,0.5,74,0.0148
+balanced,-0.001,5000,dc-ons,0.75,78,0.0156
+balanced,-0.001,5000,all-ons,0.5,74,0.0148
+skew,0.0,5000,orig,0.5,7,0.0014
+skew,0.0,5000,dc-eb,0.5,10,0.002
+skew,0.0,5000,dc-ons,0.5,6,0.0012
+skew,0.0,5000,dc-ons,0.75,26,0.0052
+skew,0.0,5000,all-ons,0.5,6,0.0012

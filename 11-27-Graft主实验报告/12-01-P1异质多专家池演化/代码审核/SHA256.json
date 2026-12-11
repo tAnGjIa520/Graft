@@ -1,0 +1,12 @@
+{
+  "12-01-P1代码审核说明.md": "741024d8cd7539e5f8c8d9586a3c955ec0bb6e20050215000352dbf32f316fa3",
+  "cpu-input-check.json": "f80f241b4cb62675ae2a8f25171d7b6f80a3671eefa7711cb796d143b3294146",
+  "cpu-tests.log": "910a357254be93a32e82303075166cb4983c2b3c01005a04fd10aad75f802eec",
+  "gpu3-preflight.json": "3bd81b9f0c2ea57d32dc786bab2468d83394c94caad642517cbcd5bad9705638",
+  "source/collect_specialists.py": "0f3cda12d421e7e6484d0dd1b144ebf5dd83a7f6ec3ced6cac1be43b5bdca2e5",
+  "source/multi_graft.py": "7e82fb2a730faae624e0453d3313ab950a85578b98a36c45709b7efc3ed79647",
+  "source/run_p1_multi.py": "4030f6ba1c2cfa8f2af1c323e8d4ef917c5dda73c8d0237bd322e3419703d961",
+  "source/sitecustomize.py": "946535f00f65ba4dac7a7a309713ec184ee8cc9fd5c32ea18bc56321b3aa0391",
+  "source/test_multi_graft.py": "c1ded5d8f5d75b90d252249aa8877b252ccf231ed76a96c75f7150490b60e0cc",
+  "source/trainval-pipeline.py": "1e584860e941e8616022758c77f030148049595f19cb599a2642896343800948"
+}

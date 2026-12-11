@@ -1,0 +1,8 @@
+{
+  "id": "BAAI/TACO:train:0:338",
+  "cases": 73,
+  "reference_index": 0,
+  "reference_on_all": true,
+  "first_case_only_solution_on_first": true,
+  "first_case_only_solution_on_all": false
+}

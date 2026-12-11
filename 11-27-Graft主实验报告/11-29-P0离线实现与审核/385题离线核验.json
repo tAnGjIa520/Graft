@@ -1,0 +1,18 @@
+{
+  "aligned_ids": 385,
+  "planner_token_hashes": 385,
+  "domain_counts": {
+    "taco": 96,
+    "musique": 97,
+    "dapo": 96,
+    "logiqa": 96
+  },
+  "step0": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/models/Qwen3.5-9B-text-bf16",
+  "step0_sha256": "c53a0ec77d6e0508dabf06b05837a5afb1b936f270755917185a278028ea26d9",
+  "verified_text_positive_negative": 289,
+  "taco_multicase_control": true,
+  "historical_correct": {
+    "pure": 169,
+    "diversity": 169
+  }
+}

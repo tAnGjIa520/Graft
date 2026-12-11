@@ -1,0 +1,34 @@
+{
+  "checked_utc": "2026-12-03T15:13:55.122054+00:00",
+  "node": "rjob-a675255a49f6ff43-f61eb500bddbbf61-0",
+  "orca_message": "msg_b6229706ed8e",
+  "devices": [
+    {
+      "index": 0,
+      "uuid": "GPU-e0590286-9b14-5f03-3e9d-cc294aaa4d9d",
+      "memory_mib": 0,
+      "utilization_pct": 0
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-9ebab666-9032-fae0-f21b-1cbb3072a5e3",
+      "memory_mib": 0,
+      "utilization_pct": 0
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-0ef8f606-86e6-16cd-0892-15ea502d2c1c",
+      "memory_mib": 0,
+      "utilization_pct": 0
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-1d383277-1c18-872d-dc3c-999152c60bef",
+      "memory_mib": 0,
+      "utilization_pct": 0
+    }
+  ],
+  "compute_processes": 0,
+  "gpu_probe_or_holder_processes": 0,
+  "resume_requires_user_release": true
+}

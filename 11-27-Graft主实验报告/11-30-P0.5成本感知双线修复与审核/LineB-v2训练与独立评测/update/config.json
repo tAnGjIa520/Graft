@@ -1,0 +1,64 @@
+{
+  "model": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/warmstart/sft-checkpoint",
+  "served_model_name": "lineb-v2-live",
+  "planner_thinking": false,
+  "planner_eos_token_ids": [
+    248044,
+    248046
+  ],
+  "prompt_template": "planner tokenizer, user message, active IDs 0/1/2, enable_thinking=False",
+  "train_data": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/train.jsonl.gz",
+  "dataset_sha256": "192b8b7f0953ecf2ea97c77faa4e01a30c822b56442c1dd27569487f8b68781b",
+  "steps": 60,
+  "batch_size": 128,
+  "questions": 16,
+  "group_size": 8,
+  "train_micro_batch": 4,
+  "accumulation": 32,
+  "worker_model_ids": {
+    "0": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "1": "google/gemma-3-27b-it",
+    "2": "Qwen/Qwen3-32B"
+  },
+  "worker_limits": {
+    "0": 32,
+    "1": 64,
+    "2": 32
+  },
+  "worker_stream": false,
+  "worker_loop_guard": true,
+  "planner_stream": true,
+  "worker_guard_domains": [
+    "dapo",
+    "logiqa",
+    "musique",
+    "taco"
+  ],
+  "taco_guard": "after 4096 reported tokens, 128 identical blank lines outside a Python string",
+  "worker_max_tokens_by_domain": {
+    "taco": 6144,
+    "musique": 4096,
+    "dapo": 4096,
+    "logiqa": 4096
+  },
+  "worker_context_windows": {
+    "0": 32768,
+    "1": 32768,
+    "2": 32768
+  },
+  "weight_sync": "cuda_ipc",
+  "seed": 7,
+  "learning_rate": 1.5e-06,
+  "warmup_steps": 2,
+  "scheduler": "SchedulerType.COSINE",
+  "optimizer": "Streaming pinned-CPU->GPU FP32 master AdamW",
+  "policy_dtype": "bfloat16",
+  "loss": "trl.grpo",
+  "scheduling": "ready mixed microbatches, dynamic per-microbatch padding",
+  "beta": 0.02,
+  "advantage_mode": "drgrpo",
+  "diversity_reward": false,
+  "step_cost_lambda": 0.015,
+  "prompt_mode": "balanced-v2",
+  "reward": "0 if invalid or incorrect; else max(0.1,1-lambda*(K-1))"
+}

@@ -1,0 +1,53 @@
+{
+  "model": "/mnt/shared-storage-user/gpfs2-shared-public/huggingface/zskj-hub/models--Qwen--Qwen2.5-7B-Instruct",
+  "train_data": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/one-step-qwen25-b128-gemma64-093541/train.jsonl.gz",
+  "dataset_sha256": "271eaa8f50c550e07598d09b1c60577045649b7ef448b3259064d77c2f27b7bf",
+  "steps": 1,
+  "batch_size": 128,
+  "questions": 16,
+  "group_size": 8,
+  "train_micro_batch": 4,
+  "accumulation": 32,
+  "worker_model_ids": {
+    "0": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "1": "google/gemma-3-27b-it",
+    "2": "Qwen/Qwen3-32B"
+  },
+  "worker_limits": {
+    "0": 32,
+    "1": 64,
+    "2": 32
+  },
+  "worker_stream": false,
+  "worker_loop_guard": true,
+  "planner_stream": true,
+  "worker_guard_domains": [
+    "dapo",
+    "logiqa",
+    "musique",
+    "taco"
+  ],
+  "taco_guard": "after 4096 reported tokens, 128 identical blank lines outside a Python string",
+  "worker_max_tokens_by_domain": {
+    "taco": 6144,
+    "musique": 4096,
+    "dapo": 4096,
+    "logiqa": 4096
+  },
+  "worker_context_windows": {
+    "0": 32768,
+    "1": 32768,
+    "2": 32768
+  },
+  "weight_sync": "cuda_ipc",
+  "seed": 7,
+  "learning_rate": 1.25e-07,
+  "warmup_steps": 0,
+  "scheduler": "SchedulerType.CONSTANT",
+  "optimizer": "Streaming pinned-CPU->GPU FP32 master AdamW",
+  "policy_dtype": "bfloat16",
+  "loss": "trl.grpo",
+  "scheduling": "ready mixed microbatches, dynamic per-microbatch padding",
+  "beta": 0.0,
+  "reward": "correct + min(0.10, 0.05 * max(0, distinct_successful_models - 1)) if correct else 0"
+}

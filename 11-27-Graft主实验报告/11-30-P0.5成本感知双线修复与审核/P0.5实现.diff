@@ -1,0 +1,1272 @@
+--- /dev/null
++++ b/exp1_7b/balanced_eval.py
+@@ -0,0 +1,51 @@
++"""Strict paired evaluation of the new s60 checkpoint; --dry-run is CPU-only."""
++import argparse
++import fcntl
++import hashlib
++from pathlib import Path
++import sys
++
++from heldout_baselines import atomic, generate, run_workers, verify_sources
++from heldout_table import historical, ids_hash, make_table, paired_stats, panel, read_outcomes, sha, SINGLES
++from p05 import render
++from transformers import AutoTokenizer
++
++ARM='balanced-s60'
++
++def main():
++    ap=argparse.ArgumentParser()
++    for name in ('frozen','singles','output','checkpoint'):ap.add_argument('--'+name,type=Path,required=True)
++    ap.add_argument('--socket');ap.add_argument('--dry-run',action='store_true');a=ap.parse_args()
++    root=a.frozen.resolve();output=a.output.resolve();ck=a.checkpoint.resolve()
++    if any(output==x or x in output.parents for x in (root,a.singles.resolve(),ck)):raise ValueError('isolated output required')
++    p,tasks,prompts=panel(root);verify_sources(root);refs=historical(root,tasks,p)
++    for arm in SINGLES:refs[arm]=read_outcomes(a.singles,arm,tasks,p['test_sha256'])
++    tok=AutoTokenizer.from_pretrained(p['checkpoints']['pure'],local_files_only=True)
++    sys.path.insert(0,str(root.parent/'code/src'))
++    for row,task in zip(prompts,tasks):
++        prompt=tok.apply_chat_template([{'role':'user','content':render(task,'balanced-v2')}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
++        tokens=tok(prompt,add_special_tokens=False)['input_ids']
++        if len(tokens)+p['planner_max_new_tokens']>8192:raise ValueError('overflow for '+task['id'])
++        row.update(tokens=tokens,prompt_sha256=ids_hash(tokens))
++    digest=hashlib.sha256(''.join(r['prompt_sha256'] for r in prompts).encode()).hexdigest()
++    if a.dry_run:
++        print('aligned',len(tasks),'balanced prompts, seeds, five references',digest);return
++    if not a.socket:ap.error('missing served checkpoint socket')
++    weights=sorted(ck.glob('*.safetensors'))
++    if not weights:raise ValueError('missing policy weights')
++    fingerprint=hashlib.sha256(''.join(f.name+sha(f) for f in weights).encode()).hexdigest()
++    output.mkdir(parents=True,exist_ok=True)
++    with (output/'run.lock').open('a') as lock:
++        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        generate(output,p,prompts,ck,a.socket,ARM,fingerprint)
++        run_workers(root,output,p,tasks,prompts,ck,[ARM],96,ARM,fingerprint)
++        fresh=read_outcomes(output,ARM,tasks,p['test_sha256'])
++        result=[r for r in make_table(tasks,{**refs,ARM:fresh}) if r['arm']==ARM]
++        for row in result:
++            for arm in SINGLES:
++                grouped=[[fresh[i]['correct']-refs[arm][i]['correct'] for i,t in enumerate(tasks) if t['domain']==d] for d in p['counts'] if row['domain'] in ('overall','macro',d)]
++                row['vs_'+arm]=paired_stats(grouped,row['domain']=='macro')
++        atomic(output/'comparison.json',dict(rows=result,protocol=p['test_sha256'],prompts=digest,weight_hash=fingerprint))
++
++if __name__=='__main__':main()
++
+--- a/exp1_7b/heldout_baselines.py
++++ b/exp1_7b/heldout_baselines.py
+@@ -49,30 +49,30 @@
+     return checkpoint
+ 
+ 
+-def generate_one(client,tokenizer,ck,p,r):
+-    body=dict(model='step-0',prompt=r['tokens'],n=1,temperature=p['planner_temperature'],
++def generate_one(client,tokenizer,ck,p,r,arm='step-0',weight_hash=STEP0_SHA256):
++    body=dict(model=arm,prompt=r['tokens'],n=1,temperature=p['planner_temperature'],
+               seed=r['planner_seed'],top_p=p['top_p'],top_k=p['top_k'],max_tokens=p['planner_max_new_tokens'],
+               stop_token_ids=p['planner_stop_token_ids'],return_token_ids=True,stream=False)
+     response=client.post('/v1/completions',json=body).raise_for_status().json()
+     ch,=response['choices'];ids=ch['token_ids']
+-    if (response['model']!='step-0' or not ids or len(ids)!=response['usage']['completion_tokens']
++    if (response['model']!=arm or not ids or len(ids)!=response['usage']['completion_tokens']
+         or len(r['tokens'])!=response['usage']['prompt_tokens'] or ch['finish_reason'] not in ('length','stop')
+         or len(ids)>p['planner_max_new_tokens']):raise ValueError('inconsistent planner receipt')
+-    return dict(arm='step-0',index=r['index'],task_id=r['id'],checkpoint=str(ck),checkpoint_sha256=STEP0_SHA256,test_sha256=p['test_sha256'],
++    return dict(arm=arm,index=r['index'],task_id=r['id'],checkpoint=str(ck),checkpoint_sha256=weight_hash,test_sha256=p['test_sha256'],
+                 prompt_sha256=r['prompt_sha256'],planner_seed=r['planner_seed'],token_ids=ids,plan_sha256=ids_hash(ids),
+                 workflow=tokenizer.decode(ids,skip_special_tokens=True),finish_reason=ch['finish_reason'])
+ 
+ 
+-def plan_at(output, p, r, ck):
+-    record=json.loads((output/'step-0/plans'/f"{r['index']:03d}.json").read_text())
+-    match=dict(index=r['index'],arm='step-0',task_id=r['id'],checkpoint=str(ck),checkpoint_sha256=STEP0_SHA256,test_sha256=p['test_sha256'],
++def plan_at(output, p, r, ck,arm='step-0',weight_hash=STEP0_SHA256):
++    record=json.loads((output/arm/'plans'/f"{r['index']:03d}.json").read_text())
++    match=dict(index=r['index'],arm=arm,task_id=r['id'],checkpoint=str(ck),checkpoint_sha256=weight_hash,test_sha256=p['test_sha256'],
+                prompt_sha256=r['prompt_sha256'],planner_seed=r['planner_seed'])
+     if any(record[k]!=v for k,v in match.items()) or ids_hash(record['token_ids'])!=record['plan_sha256']:
+         raise ValueError('incompatible step-0 plan')
+     return record
+ 
+ 
+-def generate(output, p, prompts, ck, socket):
++def generate(output, p, prompts, ck, socket,arm='step-0',weight_hash=STEP0_SHA256):
+     import httpx
+     from transformers import AutoTokenizer
+     # Training aliased PAD to EOS. Use the exact s240 decoder and already-packed
+@@ -82,16 +82,16 @@
+     transport=httpx.HTTPTransport(uds=str(socket),limits=limits)
+     with httpx.Client(transport=transport,base_url='http://localhost',timeout=360,trust_env=False) as client:
+         model,=client.get('/v1/models').raise_for_status().json()['data']
+-        if model['id']!='step-0' or Path(model['root']).resolve()!=ck or model['max_model_len']!=8192:
++        if model['id']!=arm or Path(model['root']).resolve()!=ck or model['max_model_len']!=8192:
+             raise ValueError('server is not the original 9B checkpoint with the frozen context window')
+         def one(r):
+-            path=output/'step-0/plans'/f"{r['index']:03d}.json"
+-            if path.exists():plan_at(output,p,r,ck)
+-            else:atomic(path,generate_one(client,tokenizer,ck,p,r))
++            path=output/arm/'plans'/f"{r['index']:03d}.json"
++            if path.exists():plan_at(output,p,r,ck,arm,weight_hash)
++            else:atomic(path,generate_one(client,tokenizer,ck,p,r,arm,weight_hash))
+         with ThreadPoolExecutor(max_workers=48) as pool:list(pool.map(one,prompts))
+ 
+ 
+-def run_workers(root,output,p,tasks,prompts,ck,arms,concurrency):
++def run_workers(root,output,p,tasks,prompts,ck,arms,concurrency,planner_arm='step-0',weight_hash=STEP0_SHA256):
+     # Use the exact rollout source and production grader that produced the s240 files.
+     sys.path.insert(0,str(root/'source'))
+     from rollout import Workers
+@@ -101,8 +101,8 @@
+         with log_lock,(output/(name+'.jsonl')).open('a') as f:
+             f.write(json.dumps(dict(row,arm=context.arm,task_id=context.id,attempt=context.attempt))+'\n')
+     plans={}
+-    if 'step-0' in arms:
+-        plans={r['index']:plan_at(output,p,r,ck) for r in prompts}
++    if planner_arm in arms:
++        plans={r['index']:plan_at(output,p,r,ck,planner_arm,weight_hash) for r in prompts}
+     w=Workers(root.parent,emit,loop_guard=True,taco_max_tokens=p['worker_max_tokens']['taco'],diversity_reward=False)
+     try:
+         if ({str(k):v for k,v in w.models.items()}!=p['workers'] or
+@@ -110,7 +110,7 @@
+             w.max_tokens!=p['worker_max_tokens']):raise ValueError('worker pool differs from frozen protocol')
+         def one(job):
+             arm,i=job;t=tasks[i];r=prompts[i]
+-            text=plans[i]['workflow'] if arm=='step-0' else direct_plan(SINGLES[arm])
++            text=plans[i]['workflow'] if arm==planner_arm else direct_plan(SINGLES[arm])
+             marker=dict(index=i,arm=arm,task_id=t['id'],domain=t['domain'],test_sha256=p['test_sha256'],
+                         worker_seed=r['worker_seed'],workflow=text)
+             path=output/arm/'outcomes'/f'{i:03d}.json'
+--- /dev/null
++++ b/exp1_7b/p05.py
+@@ -0,0 +1,42 @@
++"""Shared training and held-out policy contract for the 60-step trial."""
++from collections import Counter
++import hashlib
++import math
++
++
++def reward(valid, correct, steps, penalty):
++    if not math.isfinite(penalty) or penalty < 0:
++        raise ValueError('step cost must be nonnegative')
++    if not valid or not correct:return 0.
++    if steps < 1:raise ValueError('a correct workflow must execute a worker')
++    return max(.1,1.-penalty*(steps-1))
++
++
++def demo_routes(task_id):
++    shift=int.from_bytes(hashlib.sha256(task_id.encode()).digest()[:8],'big')%3
++    # Across all three examples each role appears exactly twice.
++    return [[(i+shift)%3 for i in ids] for ids in ((0,),(1,2),(2,0,1))]
++
++
++def render(row, mode):
++    from fugu_ultra_repro.math_training import REFERENCE, planner_prompt
++    if mode=='legacy':return planner_prompt(row['question'],active_ids=(0,1,2),example_ids=(1,2))
++    if mode!='balanced-v2':raise ValueError(mode)
++    hints=[('What is the capital of Spain?',['Answer the factual question directly.'],[[]]),
++           ('Which of two given timelines is longer?',['Calculate both durations.','Compare the durations and answer.'],[[],[0]]),
++           ('Do the two supplied passages support the same conclusion?',['Extract the first claim.','Extract the second claim.','Compare the claims and answer.'],[[],[],[0,1]])]
++    examples=[]
++    for n,(roles,(question,subs,access)) in enumerate(zip(demo_routes(row['id']),hints),1):
++        examples.append(f'EXAMPLE {n}:\nQuestion: {question}\nAssistant Response:\nmodel_id = {roles!r}\nsubtasks = {subs!r}\naccess_list = {access!r}')
++    return (REFERENCE/'figure13.txt').read_text().replace('{few-shot examples}','\n\n'.join(examples)).replace('{available_models}','Model 0\nModel 1\nModel 2').replace('{user_question}',row['question'])
++
++
++def collapse(outcomes,kl):
++    routes=Counter(tuple(r['route']) for r in outcomes if r['valid'])
++    calls=Counter(w for r in outcomes for w in r['route'])
++    n=sum(routes.values());top=routes.most_common(1)
++    return dict(mean_valid_steps=sum(len(r)*v for r,v in routes.items())/max(n,1),
++        single_step_rate=sum(v for r,v in routes.items() if len(r)==1)/max(n,1),
++        unique_valid_sequences=len(routes),top1_sequence=list(top[0][0]) if top else [],
++        top1_sequence_share=top[0][1]/n if n else 0.,worker_call_share={str(i):calls[i]/max(1,sum(calls.values())) for i in range(3)},kl_mean=kl)
++
+--- /dev/null
++++ b/exp1_7b/probe_cpu_reference.py
+@@ -0,0 +1,31 @@
++"""Time the frozen reference on two historical trajectories without accessing CUDA."""
++import gzip
++import json
++import sys
++import time
++from pathlib import Path
++from types import SimpleNamespace
++
++import torch
++from train import model_from
++from trl import GRPOTrainer
++
++def main(root,model_path):
++    torch.set_num_threads(16)
++    model=model_from(model_path).cpu().eval().requires_grad_(False)
++    with gzip.open(root/'prompts.jsonl.gz','rt') as stream:prompts=[json.loads(row) for row in stream]
++    def cost(p):return len(p['tokens'])
++    ordered=sorted(prompts,key=cost)
++    chosen=[ordered[len(ordered)//2],ordered[int(.9*len(ordered))]]
++    times=[]
++    for row in chosen+chosen:
++        plan=json.loads((root/'pure/plans'/f"{row['index']:03d}.json").read_text())
++        ids=torch.tensor([row['tokens']+plan['token_ids']]);mask=torch.ones_like(ids)
++        n=len(plan['token_ids']);start=time.monotonic()
++        with torch.inference_mode():
++            lps,_=GRPOTrainer._get_per_token_logps_and_entropies(SimpleNamespace(model_kwarg_keys={'logits_to_keep'},temperature=1.),model,ids,mask,n,batch_size=1)
++        assert lps.shape==(1,n) and lps.isfinite().all()
++        times.append(dict(input=len(row['tokens']),completion=n,seconds=time.monotonic()-start))
++    print(json.dumps(dict(threads=16,measurements=times,device=str(next(model.parameters()).device))))
++if __name__=='__main__':main(Path(sys.argv[1]),sys.argv[2])
++
+--- a/exp1_7b/rollout.py
++++ b/exp1_7b/rollout.py
+@@ -128,7 +128,7 @@
+ 
+ 
+ class Workers:
+-    def __init__(self, op_root, emit, loop_guard=True, taco_max_tokens=TACO_MAX_TOKENS, *, diversity_reward=True):
++    def __init__(self, op_root, emit, loop_guard=True, taco_max_tokens=TACO_MAX_TOKENS, *, diversity_reward=True, step_cost_lambda=0.):
+         sys.path.insert(0, str(op_root / 'code/src'))
+         sys.path.insert(0, str(op_root / 'smoke-four-domains'))
+         from fugu_ultra_repro.gateway_workers import WORKERS
+@@ -138,6 +138,7 @@
+         self.emit = emit
+         self.loop_guard = loop_guard
+         self.diversity_reward = diversity_reward
++        self.step_cost_lambda=step_cost_lambda
+         if taco_max_tokens < 1:
+             raise ValueError('TACO output budget must be positive')
+         self.max_tokens = {domain: taco_max_tokens if domain == 'taco' else WORKER_MAX_TOKENS for domain in SYSTEM}
+@@ -307,10 +308,12 @@
+             if type(correct) is not bool:
+                 raise ValueError('Expected a boolean grade')
+             valid, error = True, None
++        from p05 import reward
++        route=[c['worker'] for c in calls]
+         unique = len({self.models[call['worker']] for call in calls})
+         bonus = min(0.1, 0.05 * max(0, unique-1)) if correct and self.diversity_reward else 0.0
+         outcome = dict(step=step, candidate=idx, task_id=row['id'], domain=row['domain'], valid=valid,
+-                       correct=correct, distinct_workers=unique, diversity_bonus=bonus, reward=float(correct)+bonus)
++                       correct=correct, route=route, distinct_workers=unique, diversity_bonus=bonus, reward=reward(valid,correct,len(route),getattr(self,'step_cost_lambda',0.))+bonus)
+         self.emit('trajectories', dict(**outcome, calls=calls, error=error, workflow=plan,
+                                        trace=[{k:v for k,v in item.items() if k != 'context'} for item in trace]))
+         return outcome, time.monotonic()
+--- /dev/null
++++ b/exp1_7b/run_p05_60.sh
+@@ -0,0 +1,51 @@
++#!/usr/bin/env bash
++# Run only after the P0.5 review releases training.
++set -Eeuo pipefail
++umask 077
++src=$(cd "$(dirname "$0")" && pwd)
++op=/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base
++frozen="$op/paired-heldout-9b-s240-98imOOJs"
++singles=/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/heldout-output
++model="$op/models/Qwen3.5-9B-text-bf16"
++train="$op/formal-qwen35-9b-16x8-s240-JwrjZtNS/train.jsonl.gz"
++py=/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/bin/python
++vp=/mnt/shared-storage-user/tangjia/miniconda3/envs/qwen35-steer/bin/python
++run=$(mktemp -d "$(dirname "$src")/s60-XXXXXXXX")
++socket_dir=$(mktemp -d /tmp/p05-XXXXXXXX)
++sock="$socket_dir/s.sock"
++pid=
++stop_sampler() {
++    if [[ -n "$pid" ]]; then kill -TERM "$pid" 2>/dev/null || true; wait "$pid" || true; pid=; fi
++    rm -f "$sock"
++}
++cleanup() { stop_sampler; rmdir "$socket_dir"; }
++trap cleanup EXIT
++trap 'exit 143' INT TERM
++export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False
++export CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 NO_PROXY='*' no_proxy='*' PYTHONUNBUFFERED=1
++export PYTHONPATH="$op/code/src:$op/smoke-four-domains"
++check_gpu() { [[ -z $(nvidia-smi -i 0 --query-compute-apps=pid --format=csv,noheader) ]]; }
++start_sampler() {
++    local ck=$1 alias=$2 tok=$3
++    shift 3
++    check_gpu
++    VLLM_SERVER_DEV_MODE=1 VLLM_ALLOW_INSECURE_SERIALIZATION=1 "$vp" -m vllm.entrypoints.openai.api_server \
++      --uds "$sock" --model "$ck" --tokenizer "$tok" --served-model-name "$alias" --dtype bfloat16 --seed 7 \
++      --max-model-len 8192 --max-num-seqs 128 --max-num-batched-tokens 8192 --gpu-memory-utilization .33 \
++      --enable-chunked-prefill --enable-prefix-caching --generation-config vllm \
++      --default-chat-template-kwargs '{"enable_thinking":false}' --no-enable-log-requests "$@" > "$run/${alias##*/}.log" 2>&1 &
++    pid=$!
++    until curl -fsS --max-time 3 --unix-socket "$sock" http://localhost/health >/dev/null 2>&1; do kill -0 "$pid"; sleep 2; done
++}
++sha256sum --check "$op/formal-qwen35-9b-pure-grpo-16x8-s240-e8QoaIIZ/train-data.sha256"
++for port in 18101 18102 18103; do curl -fsS --max-time 8 "http://localhost:$port/health" >/dev/null; done
++start_sampler "$model" Qwen/Qwen3.5-9B "$model" --weight-transfer-config '{"backend":"ipc"}'
++"$py" "$src/train.py" --op-root "$op" --train-data "$train" --model "$model" --out "$run/update" --steps 60 \
++    --sampler-socket "$sock" --served-model-name Qwen/Qwen3.5-9B --prompt-mode balanced-v2 --no-diversity-reward \
++    --kl-beta .02 --step-cost-lambda .03 --taco-worker-max-tokens 6144 > "$run/train.log" 2>&1
++stop_sampler
++ck="$run/update/policy-step-60"
++tokenizer=$("$py" -c 'import json,sys;print(json.load(open(sys.argv[1]))["checkpoints"]["pure"])' "$frozen/protocol.json")
++start_sampler "$ck" balanced-s60 "$tokenizer"
++"$py" "$src/balanced_eval.py" --frozen "$frozen" --singles "$singles" --output "$run/heldout" --checkpoint "$ck" --socket "$sock"
++
+--- /dev/null
++++ b/exp1_7b/test_p05.py
+@@ -0,0 +1,120 @@
++import copy
++from collections import Counter
++from pathlib import Path
++import tempfile
++import unittest
++
++import torch
++from datasets import Dataset
++from tokenizers import Tokenizer
++from tokenizers.models import WordLevel
++from transformers import GPT2Config,GPT2LMHeadModel,PreTrainedTokenizerFast
++from trl import GRPOConfig,GRPOTrainer
++from p05 import collapse,demo_routes,render,reward
++from train import backward,run_micro,reference_logps
++from unittest.mock import patch
++
++
++class Trial(unittest.TestCase):
++    def test_cost_bounds_and_monitor(self):
++        self.assertEqual(reward(True,True,1,.03),1)
++        self.assertEqual(reward(True,True,5,0),1)
++        self.assertAlmostEqual(reward(True,True,3,.03),.94)
++        self.assertEqual(reward(True,True,5,2),.1)
++        for v in (True,False):self.assertEqual(reward(v,False,0,.03),0)
++        self.assertEqual(reward(False,True,0,.03),0)
++        out=collapse([dict(route=[0,1],valid=True),dict(route=[0],valid=True),dict(route=[],valid=False)],.17)
++        self.assertEqual(out['worker_call_share'],{'0':2/3,'1':1/3,'2':0.})
++        self.assertEqual((out['mean_valid_steps'],out['single_step_rate'],out['unique_valid_sequences'],out['top1_sequence_share'],out['kl_mean']),(1.5,.5,2,.5,.17))
++
++    def test_binary_and_legacy_switches(self):
++        from train import options
++        from unittest.mock import patch
++        import sys
++        argv=['train','--op-root','/tmp','--train-data','a','--out','b','--sampler-socket','s','--step-cost-lambda','0']
++        for args in (argv,argv[:-2],argv[:-1]+['.03']):
++            with patch.object(sys,'argv',args):self.assertFalse(options().diversity_reward)
++        with patch.object(sys,'argv',argv+['--diversity-reward']):self.assertTrue(options().diversity_reward)
++
++    def test_examples(self):
++        seen=set()
++        for i in range(385):
++            routes=demo_routes(str(i));seen.add(routes[0][0]);self.assertEqual(routes,demo_routes(str(i)))
++            self.assertEqual([len(a) for a in routes],[1,2,3])
++            self.assertEqual(Counter(w for a in routes for w in a),{0:2,1:2,2:2})
++        self.assertEqual(seen,{0,1,2})
++
++    def test_collect_reference_once_before_backward(self):
++        import time
++        from types import SimpleNamespace as NS
++        import train
++        rows=[dict(id=str(i),planner_prompt=str(i)) for i in range(train.N)]
++        tokens=[[1,2] for _ in range(train.BATCH)]
++        trainer=NS(accelerator=NS(device=torch.device('cpu')),planner_eos_ids=[2],
++                   _tokenize_prompts=lambda _:([[i+1] for i in range(train.N)],None,{}))
++        def emit(client,workers,events,*unused):
++            # A full set of rewards can be queued before the sampled event.
++            for i in range(train.BATCH):
++                outcome=dict(candidate=i,task_id=str(i//train.G),reward=i%2)
++                events.put(('done',(i,tokens[i],outcome,time.monotonic())))
++            events.put(('sampled',(time.monotonic(),tokens)))
++        for beta in (0.,.02):
++            trainer.beta=beta
++            visits=[];cached=[torch.zeros(2) for _ in tokens]
++            def preload(t,p,ts,batches):
++                self.assertEqual(sorted(i for batch in batches for i in batch),list(range(train.BATCH)))
++                self.assertFalse(visits)
++                visits.append('reference')
++                return cached
++            def micro(*args):
++                self.assertIs(args[-1],cached if beta else None)
++                visits.append('backward')
++                return True
++            with patch.object(train,'sample_and_dispatch',emit),patch.object(train,'reference_logps',preload),patch.object(train,'run_micro',micro):
++                b=train.collect_step(trainer,None,None,None,None,rows,1,False,NS(emit=lambda *a:None),time.monotonic(),'trial')
++            self.assertEqual(visits.count('reference'),int(bool(beta)))
++            self.assertEqual(visits.count('backward'),train.BATCH//train.MICRO)
++            self.assertGreaterEqual(b['ref_logps_seconds'],0.)
++
++    def test_cpu_trl_zero_advantage_and_reference_gradient(self):
++        torch.manual_seed(7)
++        with tempfile.TemporaryDirectory() as tmp:
++            tok=PreTrainedTokenizerFast(tokenizer_object=Tokenizer(WordLevel({'<pad>':0,'a':1,'<eos>':2,'b':3},unk_token='a')),pad_token='<pad>',eos_token='<eos>')
++            policy=GPT2LMHeadModel(GPT2Config(vocab_size=4,n_embd=16,n_layer=1,n_head=2,n_positions=24,
++                resid_pdrop=0,attn_pdrop=0,embd_pdrop=0,bos_token_id=1,eos_token_id=2))
++            policy.save_pretrained(tmp);tok.save_pretrained(tmp)
++            cfg=GRPOConfig(output_dir=tmp,use_cpu=True,bf16=False,fp16=False,beta=0.,loss_type='grpo',report_to='none',per_device_train_batch_size=2,num_generations=2)
++            t=GRPOTrainer(model=tmp,args=cfg,reward_funcs=lambda **kw:[0.,0.],train_dataset=Dataset.from_list([{'prompt':'a'},{'prompt':'b'}]),processing_class=tok)
++            model=t.model;model.train();t.planner_eos_ids=[2];t.current_gradient_accumulation_steps=1
++            t.cpu_reference=copy.deepcopy(model).eval().requires_grad_(False)
++            with torch.no_grad():model.transformer.wte.weight[1,0]+=.6
++            prompts=[[1,3]];tokens=[[1,2],[3],[2]];ix=[0,1]
++            with patch.object(t,'_get_per_token_logps_and_entropies',wraps=t._get_per_token_logps_and_entropies) as call:
++                cached=reference_logps(t,prompts,tokens,[ix,[2]])
++                self.assertEqual(call.call_count,2)
++                # The truncated row attends to its real final token and masks only padding.
++                self.assertEqual(call.call_args_list[0].args[2][1].tolist(),[1,1,1,0])
++            for i,row in enumerate(cached):
++                self.assertEqual((row.numel(),row.dtype,row.device.type),(len(tokens[i]),torch.float32,'cpu'))
++            self.assertTrue(all(p.device.type=='cpu' for p in t.cpu_reference.parameters()))
++            with patch.object(t,'_get_per_token_logps_and_entropies',side_effect=ValueError('injected')), patch.object(t.cpu_reference,'to',wraps=t.cpu_reference.to) as move:
++                with self.assertRaisesRegex(ValueError,'injected'):reference_logps(t,prompts,tokens,[ix])
++                self.assertEqual(move.call_args.args,('cpu',))
++            for beta in (0.,.02):
++                t.beta=beta;model.zero_grad(set_to_none=True)
++                work=run_micro(t,model,prompts,tokens,[0.,0.],ix,None)
++                self.assertEqual(work,bool(beta))
++                if beta:
++                    self.assertGreater(sum(float(p.grad.abs().sum()) for p in model.parameters() if p.grad is not None),0.)
++                model.zero_grad(set_to_none=True)
++                backward(t,model,prompts,tokens,torch.tensor([1.,-1.]),ix)
++                grads=[p.grad.clone() for p in model.parameters() if p.grad is not None]
++                model.zero_grad(set_to_none=True)
++                backward(t,model,prompts,tokens,torch.tensor([1.,-1.]),ix,completion_width=4,ref_logps=cached)
++                for actual,expected in zip((p.grad for p in model.parameters() if p.grad is not None),grads):
++                    torch.testing.assert_close(actual,expected,atol=2e-6,rtol=2e-5)
++                model.zero_grad(set_to_none=True)
++                backward(t,model,prompts,tokens,torch.tensor([1.,-1.]),ix,ref_logps=cached)
++                for actual,expected in zip((p.grad for p in model.parameters() if p.grad is not None),grads):
++                    torch.testing.assert_close(actual,expected,atol=0,rtol=0)
++
+--- a/exp1_7b/train.py
++++ b/exp1_7b/train.py
+@@ -47,13 +47,21 @@
+     p.add_argument('--stream-workers', action='store_true')
+     p.add_argument('--no-diversity-reward', dest='diversity_reward', action='store_false',
+                    help='Use a binary correctness reward for GRPO regardless of the workers selected.')
++    p.add_argument('--diversity-reward',dest='diversity_reward',action='store_true',
++                   help='Explicitly enable the historical diversity bonus, including with a zero step penalty.')
++    p.set_defaults(diversity_reward=None)
+     p.add_argument('--no-loop-guard', action='store_true', help='Disable text and TACO repetition guards.')
+     p.add_argument('--taco-worker-max-tokens', type=int, default=TACO_MAX_TOKENS,
+                    help='Maximum new tokens for each TACO worker call, subject to the remaining context.')
+     p.add_argument('--optimizer', choices=('streaming', 'cpu'), default='streaming',
+                    help='Exact FP32 master AdamW backend: streaming (pinned CPU->GPU double-buffered) or legacy cpu.')
+     p.add_argument('--measure-sync', action='store_true', help='Also time one post-update sampler weight sync during --timing.')
++    p.add_argument('--step-cost-lambda',type=float,default=.03)
++    p.add_argument('--kl-beta',type=float,default=.02)
++    p.add_argument('--prompt-mode',choices=('legacy','balanced-v2'),default='legacy')
+     args = p.parse_args()
++    if not all(math.isfinite(x) and x>=0 for x in (args.kl_beta,args.step_cost_lambda)):p.error('invalid KL or step penalty')
++    if args.diversity_reward is None:args.diversity_reward=False
+     if args.model is None:
+         args.model = str(args.op_root / TEXT_MODEL)
+     if args.steps < 1 or ((args.timing or args.verify_gradients) and args.steps != 1):
+@@ -323,11 +331,11 @@
+     return sorted({token for token in [tokenizer.eos_token_id, *model_ids] if token is not None})
+ 
+ 
+-def render_planner_prompts(rows, tokenizer, op_root):
++def render_planner_prompts(rows, tokenizer, op_root, mode='legacy'):
+     sys.path.insert(0, str(op_root/'code/src'))
+-    from fugu_ultra_repro.math_training import planner_prompt
++    from p05 import render
+     for row in rows:
+-        content = planner_prompt(row['question'], active_ids=(0,1,2), example_ids=(1,2))
++        content=render(row,mode)
+         row['planner_prompt'] = tokenizer.apply_chat_template(
+             [{'role':'user','content':content}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
+ 
+@@ -374,8 +382,12 @@
+     trainer = FastFullGRPOTrainer(model=model_from(args.model), args=cfg, reward_funcs=reward_placeholder,
+                                   train_dataset=data, processing_class=tok)
+     trainer.planner_eos_ids = planner_stop_token_ids(trainer.model.config, tok)
+-    if trainer.accelerator.num_processes != 1 or trainer.beta != 0 or trainer.accelerator.gradient_accumulation_steps != 1:
+-        raise RuntimeError('This loop expects one GPU process, TRL loss scaling and no KL.')
++    if trainer.accelerator.num_processes != 1 or trainer.accelerator.gradient_accumulation_steps != 1:
++        raise RuntimeError('This loop expects one GPU process, TRL loss scaling.')
++    # Initialize TRL with beta zero to prevent Accelerate placing a duplicate model on GPU.
++    trainer.beta=args.kl_beta
++    trainer.args.beta=args.kl_beta
++    trainer.cpu_reference=model_from(args.model).to('cpu').eval().requires_grad_(False) if trainer.beta else None
+     trainer.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs=cfg.gradient_checkpointing_kwargs)
+     trainer.model.train()
+     model = trainer.accelerator.prepare_model(trainer.model)
+@@ -385,7 +397,43 @@
+     return trainer, model
+ 
+ 
+-def backward(trainer, model, prompts, tokens, adv, indices, completion_width=None):
++def reference_logps(trainer, prompts, tokens, batches):
++    """Return candidate-indexed FP32 CPU vectors. Attention includes truncated completions."""
++    dev = trainer.accelerator.device
++    reference = trainer.cpu_reference
++    values = [None] * len(tokens)
++
++    def compute(indices):
++        prefix = [torch.as_tensor(prompts[i//G], device=dev) for i in indices]
++        suffix = [torch.as_tensor(tokens[i], device=dev) for i in indices]
++        def packed(parts, side):
++            ids = pad(parts, padding_value=trainer.pad_token_id, padding_side=side)
++            mask = pad([torch.ones_like(x) for x in parts], padding_value=0, padding_side=side)
++            return ids, mask
++        a, am = packed(prefix, 'left')
++        b, bm = packed(suffix, 'right')
++        # TRL's helper sets use_cache=False and extracts next-token log probabilities.
++        logps, _ = trainer._get_per_token_logps_and_entropies(
++            reference, torch.cat((a,b),1), torch.cat((am,bm),1), b.size(1), batch_size=MICRO)
++        host = logps.to(device='cpu', dtype=torch.float32)
++        for j,i in enumerate(indices):
++            row = host[j,:len(tokens[i])].clone()
++            if not row.isfinite().all():
++                raise ValueError(f'Non-finite reference log probabilities for candidate {i}')
++            values[i] = row
++    try:
++        reference.to(dev)
++        with torch.inference_mode():
++            for indices in batches:
++                compute(indices)
++    finally:
++        reference.to('cpu')
++        if dev.type == 'cuda':
++            torch.cuda.empty_cache()
++    return values
++
++
++def backward(trainer, model, prompts, tokens, adv, indices, completion_width=None, ref_logps=None):
+     dev = trainer.accelerator.device
+     ids = [torch.tensor(prompts[i//G], device=dev) for i in indices]
+     completions = [torch.tensor(tokens[i], device=dev) for i in indices]
+@@ -399,6 +447,12 @@
+         length = completion_width - batch['completion_ids'].size(1)
+         batch['completion_ids'] = torch.nn.functional.pad(batch['completion_ids'], (0, length), value=trainer.pad_token_id)
+         batch['completion_mask'] = torch.nn.functional.pad(batch['completion_mask'], (0, length), value=0)
++    if trainer.beta:
++        if ref_logps is None:
++            ref_logps = reference_logps(trainer, prompts, tokens, [indices])
++        ref = pad([ref_logps[i] for i in indices], padding_value=0., padding_side='right')
++        extra = batch['completion_ids'].size(1) - ref.size(1)
++        batch['ref_per_token_logps'] = torch.nn.functional.pad(ref, (0, extra)).to(dev)
+     with trainer.compute_loss_context_manager():
+         loss = trainer._compute_loss(model, batch)
+     if not loss.isfinite():
+@@ -412,13 +466,13 @@
+     return [permutation[i:i+MICRO] for i in range(0, BATCH, MICRO)]
+ 
+ 
+-def run_micro(trainer, model, prompts, tokens, per_id_adv, indices, width, force=False):
++def run_micro(trainer, model, prompts, tokens, per_id_adv, indices, width, force=False, ref_logps=None):
+     dev = trainer.accelerator.device
+     adv = torch.tensor([per_id_adv[j] for j in indices], device=dev, dtype=torch.float32)
+-    if not force and bool((adv == 0).all()):
++    if not force and not trainer.beta and bool((adv == 0).all()):
+         return False
+-    backward(trainer, model, prompts, tokens, adv, indices, width)
+-    torch.cuda.synchronize()
++    backward(trainer, model, prompts, tokens, adv, indices, width, ref_logps)
++    if dev.type=='cuda':torch.cuda.synchronize(dev)
+     return True
+ 
+ 
+@@ -431,6 +485,7 @@
+         step, seed, stream_workers, log.emit, served_model, trainer.planner_eos_ids))
+     producer.start()
+     tokens, sampled, width = None, None, None
++    ref_logps, ref_seconds = None, 0.
+     outcomes, ready_at, per_id_adv = [None]*BATCH, [None]*BATCH, [None]*BATCH
+     counts = [0]*N
+     groups, micros = [], []
+@@ -445,6 +500,10 @@
+                 sampled_at, tokens = obj
+                 sampled = sampled_at-start
+                 width = max(map(len,tokens))
++                if trainer.beta:
++                    before = time.monotonic()
++                    ref_logps = reference_logps(trainer, prompts, tokens, pending.values())
++                    ref_seconds = time.monotonic() - before
+             else:
+                 i, ids, outcome, ready = obj
+                 g = i//G
+@@ -470,7 +529,7 @@
+                     continue
+                 begin = time.monotonic()-start
+                 force = len(pending)==1 and not any(not r['skipped'] for r in micros)
+-                active = run_micro(trainer, model, prompts, tokens, per_id_adv, ix, None, force)
++                active = run_micro(trainer, model, prompts, tokens, per_id_adv, ix, None, force, ref_logps)
+                 item = dict(step=step, microbatch=m, ready=max(group_ready[j//G] for j in ix),
+                             start=begin, end=time.monotonic()-start, skipped=not active)
+                 micros.append(item)
+@@ -479,7 +538,7 @@
+     finally:
+         producer.join()
+     return dict(prompts=prompts, tokens=tokens, outcomes=outcomes, groups=groups, microbatches=micros, sampling_seconds=sampled,
+-                last_reward_seconds=max(ready_at), per_id_adv=per_id_adv)
++                last_reward_seconds=max(ready_at), per_id_adv=per_id_adv, ref_logps=ref_logps, ref_logps_seconds=ref_seconds)
+ 
+ 
+ def reload_sampler(client, path):
+@@ -552,7 +611,7 @@
+     start = time.monotonic()
+     for pos in range(0,BATCH,MICRO):
+         ix = shuffle[pos:pos+MICRO]
+-        backward(trainer, model, batch['prompts'], batch['tokens'], adv[ix], ix, width)
++        backward(trainer, model, batch['prompts'], batch['tokens'], adv[ix], ix, width, batch['ref_logps'])
+     torch.cuda.synchronize()
+     elapsed = time.monotonic()-start
+     ref_norm = float(trainer.accelerator.clip_grad_norm_(model.parameters(), trainer.args.max_grad_norm))
+@@ -590,9 +649,9 @@
+     tok = AutoTokenizer.from_pretrained(args.model,local_files_only=True)
+     tok.pad_token = tok.eos_token
+     tok.padding_side = 'left'
+-    render_planner_prompts(rows, tok, args.op_root)
++    render_planner_prompts(rows, tok, args.op_root,args.prompt_mode)
+     workers = Workers(args.op_root, log.emit, loop_guard=not args.no_loop_guard,
+-                      taco_max_tokens=args.taco_worker_max_tokens, diversity_reward=args.diversity_reward)
++                      taco_max_tokens=args.taco_worker_max_tokens, diversity_reward=args.diversity_reward,step_cost_lambda=args.step_cost_lambda)
+     trainer, model = make_trainer(args,rows,tok)
+     master = trainer.master_adam
+     def master_signature():
+@@ -635,8 +694,8 @@
+             policy_dtype='bfloat16', loss='trl.grpo',
+             scheduling='ready mixed microbatches, dynamic per-microbatch padding', beta=trainer.beta,
+             diversity_reward=workers.diversity_reward,
+-            reward=('correct + min(0.10, 0.05 * max(0, distinct_successful_models - 1)) if correct else 0'
+-                    if workers.diversity_reward else '1 if correct else 0')))
++            step_cost_lambda=args.step_cost_lambda,prompt_mode=args.prompt_mode,
++            reward='0 if invalid or incorrect; else max(0.1,1-lambda*(K-1))'+(' + correct trajectory diversity bonus' if workers.diversity_reward else '')))
+         scratch = Path(scratch)
+         for step in range(1,args.steps+1):
+             batch_rows = rows[(step-1)*N:step*N]
+@@ -644,6 +703,7 @@
+             trainer.state.global_step = step-1
+             lr = master.param_groups[0]['lr']
+             start = time.monotonic()
++            kl_start=len(trainer._metrics['train']['kl']) if trainer.beta else 0
+             batch = collect_step(trainer, model, client, workers, tok, batch_rows, step, args.stream_workers, log, start, served_model)
+             update_start = time.monotonic()-start
+             norm = float(trainer.accelerator.clip_grad_norm_(model.parameters(),trainer.args.max_grad_norm))
+@@ -668,7 +728,7 @@
+             last = batch['last_reward_seconds']
+             active = [m for m in batch['microbatches'] if not m['skipped']]
+             outs = batch['outcomes']
+-            record = dict(step=step, seconds=end, sampling_seconds=batch['sampling_seconds'], last_reward_seconds=last,
++            record = dict(step=step, seconds=end, ref_logps_seconds=batch['ref_logps_seconds'], sampling_seconds=batch['sampling_seconds'], last_reward_seconds=last,
+                 update_start_seconds=update_start, clip_adam_verify_seconds=end-update_start, post_reward_seconds=end-last,
+                 sync_seconds=sync_seconds,
+                 total_step_with_sync_seconds=(end + sync_seconds) if sync_seconds is not None else end,
+@@ -680,6 +740,9 @@
+                 group_completion_order=[g['group'] for g in groups], trainable_parameters_with_grad=master.updated_numel,
+                 policy_before=policy_hash, policy_after=next_policy, master_before=master_hash, master_after=next_master,
+                 lr=lr, preclip_grad_norm=norm)
++            from p05 import collapse
++            kl=trainer._metrics['train']['kl'][kl_start:] if trainer.beta else []
++            record.update(collapse(outs,sum(kl)/len(kl) if kl else 0.))
+             log.emit('steps',record)
+             print('updated', step, 'seconds', round(end,2), 'sync', round(sync_seconds,3) if sync_seconds is not None else None,
+                   'correct', record['correct'], 'grad norm', norm, flush=True)
+--- a/graft_logiqa/adapt.py
++++ b/graft_logiqa/adapt.py
+@@ -6,6 +6,7 @@
+ from fugu_ultra_repro.graft.features import HashedFeatures, Standardizer, FrozenEncoder, FrozenPCAFeatures, restore_features
+ from fugu_ultra_repro.graft.fork import eligible
+ from fugu_ultra_repro.graft.head import BayesianHead
++from fugu_ultra_repro.graft.utility import Utility
+ from fugu_ultra_repro.graft.residual import Residual
+ from fugu_ultra_repro.graft.rl import task_loss, apply_batch
+ 
+@@ -24,29 +25,40 @@
+     x=np.stack([extract(task['question'],steps,k,pr) for k,pr in enumerate(p['probs'])])
+     return steps,[s.worker for s in steps],x
+ 
+-def fit(labels,encoder=None):
++def fit(labels,encoder=None,utility=Utility()):
+     x=np.stack([r['x'] for r in labels])
+     scaler=Standardizer().fit(x)
++    scaler.utility=utility
+     scaler.features=encoder if encoder is not None else features
+-    aa=[r['aa'] for r in labels if r['aa'] is not None]
++    aa=[(1-utility.alpha)*r['aa'] for r in labels if r['aa'] is not None]
+     noise=max(.001,float(np.var(aa,ddof=1)) if len(aa)>1 else .001)
+-    head=BayesianHead(x.shape[1],noise).fit(scaler.transform(x),[r['gain'] for r in labels])
++    grouped=scaler.features.schema=='grouped'
++    head=BayesianHead.grouped(scaler.features,noise) if grouped else BayesianHead(x.shape[1],noise)
++    gains=[utility.difference(r['stay'],r['old_route'],r['swap'],r['new_route']) if 'old_route' in r else r['gain'] for r in labels]
++    if utility.alpha and any('old_route' not in r for r in labels):raise ValueError('restore historical routes before relabeling')
++    head.fit(scaler.transform(x),gains)
+     return scaler,head,Residual(x.shape[1],(3,),.5,.1,{3:head})
+ 
+ def dump(path,scaler,head,model):
+     tmp=path.with_suffix('.tmp')
+     torch.save(dict(mean=scaler.mean,scale=scaler.scale,head=head,model=model.state_dict(),
+-                    features=scaler.features.state()),tmp)
++                    features=scaler.features.state(),utility=vars(getattr(scaler,'utility',Utility()))),tmp)
+     tmp.replace(path)
+ 
+-def load(path,encoder=None):
++def load(path,encoder=None,encoder_cache=None):
+     d=torch.load(path,map_location='cpu',weights_only=False)
++    state=d.get('features',features.state())
++    if encoder_cache is not None and state['kind']=='frozen-pca':
++        path=state['path']
++        if path not in encoder_cache:encoder_cache[path]=FrozenEncoder(path)
++        encoder=encoder_cache[path]
+     sc=Standardizer();sc.mean=d['mean'];sc.scale=d['scale']
++    sc.utility=Utility(**d.get('utility',{}))
+     sc.features=restore_features(d.get('features',features.state()),encoder=encoder)
+     m=Residual(len(sc.mean),(3,),.5,.1,{3:d['head']});m.load_state_dict(d['model'])
+     return sc,d['head'],m
+ 
+-def collect(workers,tasks,ceiling,previous,encoder=None):
++def collect(workers,tasks,ceiling,previous,encoder=None,utility=Utility()):
+     root=workers.path
+     folder=OUT/'plans/base/train'
+     sc,head=(previous[:2] if previous else (None,None))
+@@ -73,7 +85,7 @@
+                 if np.random.default_rng(2981*i+k+7).random()<.15:
+                     repeated=workers.branch(t,steps,old,f'aa-{k}',base,{k})
+                     aa=correct(t,repeated)-u
+-                save(paths[k],dict(task=t['id'],step=k,x=x[k].tolist(),stay=u,swap=v,gain=v-u,aa=aa))
++                save(paths[k],dict(task=t['id'],step=k,x=x[k].tolist(),stay=u,swap=v,gain=v-u,aa=aa,old_route=old,new_route=new,stay_cost=utility.cost(old),swap_cost=utility.cost(new),utility_gain=utility.difference(u,old,v,new)))
+             except Exhausted:return
+     workers.limit=ceiling
+     for offset in range(0,len(tasks),8):
+@@ -82,20 +94,23 @@
+     labels=[json.loads(p.read_text()) for p in sorted((root/'labels').glob('*.json'))]
+     if workers.count<ceiling:raise RuntimeError('Insufficient eligible training positions')
+     save(root/f'collect-{ceiling}.json',dict(calls=workers.count,labels=len(labels),positive=sum(r['gain']>0 for r in labels),negative=sum(r['gain']<0 for r in labels)))
+-    state=fit(labels,encoder);dump(root/f'model-{ceiling}.pt',*state)
++    state=fit(labels,encoder,utility);dump(root/f'model-{ceiling}.pt',*state)
+     return state
+ 
+-def training_encoder(tasks, root, kind, path, dims, batch_size):
++def training_encoder(tasks, root, kind, path, dims, batch_size,utility=Utility(),grouped=False):
+     config_path=root/'training-config.json'
+     spec=dict(features=kind,encoder_path=str(Path(path).resolve()) if path else None,
+               dimensions=dims,batch_size=batch_size,advantage='paired_leave_one_out',
+               training_tasks_sha256=hashlib.sha256(json.dumps(tasks,sort_keys=True).encode()).hexdigest())
++    if grouped or utility.alpha or kind=='struct-only':spec.update(schema='grouped',utility=vars(utility))
+     if config_path.exists() and json.loads(config_path.read_text())!=spec:
+         raise ValueError('incompatible training resume; use a separate run directory')
+     if not config_path.exists() and (any(root.glob('model-*.pt')) or (root/'labels').exists() or (root/'rl-state.pt').exists()):
+         raise ValueError('historical training state lacks this optimizer/feature protocol; use a fresh run directory')
+     save(config_path,spec)
+-    if kind=='hashed':return HashedFeatures(range(3),dims)
++    schema='grouped' if grouped or utility.alpha or kind=='struct-only' else 'legacy'
++    delta=(utility.kappa-1)/utility.maximum
++    if kind in ('hashed','struct-only'):return HashedFeatures(range(3),dims if kind=='hashed' else 0,schema,delta)
+     if not path:raise ValueError('frozen PCA requires --encoder-path')
+     model=FrozenEncoder(path)
+     pca_file=root/'pca-train.pt'
+@@ -109,18 +124,19 @@
+         texts.append(t['question'])
+         if p['valid']:texts.extend(s.subtask for s in parse_workflow(p['text'],range(3)))
+     extractor=FrozenPCAFeatures(model,range(3),dims).fit_train(texts,split='train')
++    extractor.schema=schema;extractor.delta_cost=delta
+     tmp=pca_file.with_suffix('.tmp');torch.save(extractor.state(),tmp);tmp.replace(pca_file)
+     return extractor
+ 
+-def main(feature_kind='hashed', encoder_path=None, dims=64, batch_size=8):
+-    if batch_size<1 or dims<1:raise ValueError('positive batch size and feature dimensions required')
++def main(feature_kind='hashed', encoder_path=None, dims=64, batch_size=8,utility=Utility(),grouped=False):
++    if batch_size<1 or (feature_kind!='struct-only' and dims<1):raise ValueError('positive batch size and feature dimensions required')
+     torch.set_num_threads(1);torch.manual_seed(7)
+     tasks=rows(OUT/'train.jsonl'); workers=Workers('graft');root=workers.path
+-    encoder=training_encoder(tasks,root,feature_kind,encoder_path,dims,batch_size)
++    encoder=training_encoder(tasks,root,feature_kind,encoder_path,dims,batch_size,utility,grouped)
+     state=None
+     for level in LEVELS[:2]:
+         file=root/f'model-{level}.pt'
+-        state=load(file,getattr(encoder,'encoder',None)) if file.exists() else collect(workers,tasks,level,state,encoder)
++        state=load(file,getattr(encoder,'encoder',None)) if file.exists() else collect(workers,tasks,level,state,encoder,utility)
+     scaler,head,model=state
+     reference=copy.deepcopy(model).requires_grad_(False)
+     optimizer=torch.optim.Adam(model.parameters(),lr=.001)
+@@ -153,10 +169,11 @@
+                 try:
+                     base=workers.branch(t,steps,old,'stay')
+                     def evaluate(slot,a):
+-                        return workers.branch(t,steps,a,f'rl-{iteration}-{slot}-'+''.join(map(str,a)),base)
+-                    loss,metrics=task_loss(model,reference,scaler.transform(x),old,correct(t,base),evaluate,
++                        answer=workers.branch(t,steps,a,f'rl-{iteration}-{slot}-'+''.join(map(str,a)),base)
++                        return utility.value(correct(t,base),old)+utility.difference(correct(t,base),old,correct(t,answer),a)
++                    loss,metrics=task_loss(model,reference,scaler.transform(x),old,utility.value(correct(t,base),old),evaluate,
+                         4,.01,model.posterior_offset({3:head},rng) if pending_explore else None,
+-                        concurrency=4,score=lambda c:correct(t,c),indexed=True)
++                        concurrency=4,indexed=True)
+                 except Exhausted:break
+                 losses.append(loss);completed.append(dict(iteration=iteration,task=t['id'],**metrics))
+             if len(losses)<batch_size:
+@@ -175,8 +192,12 @@
+     save(root/'completed.json',dict(calls=workers.count,iterations=iteration))
+ if __name__=='__main__':
+     p=argparse.ArgumentParser()
+-    p.add_argument('--features',choices=('hashed','frozen-pca'),default='hashed')
++    p.add_argument('--features',choices=('hashed','frozen-pca','struct-only'),default='hashed')
+     p.add_argument('--encoder-path',type=Path)
+     p.add_argument('--dims',type=int,default=64)
+     p.add_argument('--batch-size',type=int,default=8)
+-    a=p.parse_args();main(a.features,a.encoder_path,a.dims,a.batch_size)
++    p.add_argument('--alpha',type=float,default=0.)
++    p.add_argument('--kappa',type=float,default=5.)
++    p.add_argument('--cmax',type=float)
++    p.add_argument('--grouped',action='store_true')
++    a=p.parse_args();main(a.features,a.encoder_path,a.dims,a.batch_size,Utility(a.alpha,a.kappa,ceiling=a.cmax),a.grouped)
+--- a/graft_logiqa/evaluate.py
++++ b/graft_logiqa/evaluate.py
+@@ -4,7 +4,7 @@
+ import numpy as np
+ import torch
+ from scipy.stats import binomtest
+-from adapt import read_plan, load
++from adapt import read_plan, load, Utility
+ from runtime import *
+ from fugu_ultra_repro.graft.certify import bounds, betting_sequential_certify, exact_mcnemar_certify
+ 
+@@ -53,12 +53,17 @@
+     eligible=[t for t,row in curve.items() if row['feasible']]
+     return max(eligible,key=lambda t:(curve[t]['p_times_gain'],t)) if eligible else 1e30
+ 
+-def main(split,first_budget=None,criterion='certifiable',certificate='exact',horizon=600,delta=.05):
++def main(split,first_budget=None,criterion='certifiable',certificate='exact',horizon=600,delta=.05,utility=Utility()):
+     torch.set_num_threads(1)
+     tasks=rows(OUT/(split+'.jsonl'));is_val=split=='validation'
+     root=OUT/'evaluation';root.mkdir(exist_ok=True)
+     locked=root/'lock.json'
++    if utility.alpha:
++        if criterion!='certifiable':raise ValueError('continuous utility requires the certifiable validation gate')
++        certificate='betting'
++    encoders={}
+     design=dict(criterion=criterion,certificate=certificate,horizon=horizon,delta=delta)
++    if utility.alpha:design['utility']=vars(utility)
+     if is_val and locked.exists():
+         existing=json.loads(locked.read_text())
+         if existing.get('design',{'criterion':'accuracy','certificate':'legacy','horizon':600,'delta':.05})!=design:
+@@ -89,22 +94,29 @@
+     if is_val:lock['design']=design
+     else:
+         locked_design=lock.get('design',dict(certificate='legacy',delta=.05))
++        if locked_design.get('utility',vars(Utility()))!=vars(utility):raise ValueError('utility differs from locked validation design')
+         certificate=locked_design['certificate'];delta=locked_design['delta']
++    base_u=[utility.value(s,p[1] if p else []) for s,p in zip(base,old)]
++    def utilities(scores,routes):return [utility.value(s,r) for s,r in zip(scores,routes)]
+     for b in LEVELS:
+-        sc,_,m=load(OUT/'graft'/f'model-{b}.pt')
++        sc,_,m=load(OUT/'graft'/f'model-{b}.pt',encoder_cache=encoders)
++        if (sc.utility.alpha or utility.alpha) and sc.utility!=utility:raise ValueError('checkpoint utility differs from evaluation design')
+         feature_plans=[read_plan(t,OUT/'plans/base'/split,encoder=sc.features) for t in tasks]
+         if is_val:
+             vals={}
+-            for theta in (0.,.1,.25,.5,1.,1e30):
++            for theta in ((0.,.025,.05,.1,.25,.5,1.,1e30) if sc.features.schema=='grouped' else (0.,.1,.25,.5,1.,1e30)):
+                 a=gate(m,sc,theta,feature_plans);scores=evaluate(a)
+-                vals[theta]=gate_measure(scores,base,[3 in v for v in a],horizon,delta,criterion,certificate)
++                vals[theta]=gate_measure(utilities(scores,a),base_u,[3 in v for v in a],horizon,delta,criterion,certificate)
++                vals[theta]['utility_sum']=sum(utilities(scores,a))
++                vals[theta]['correct']=sum(scores)
+             best=select_gate(vals,criterion)
+             curves[b]=vals;lock[str(b)]=best
+         else:best=lock[str(b)]
+         key=f'graft-{b}';routes[key]=gate(m,sc,best,feature_plans);pred[key]=evaluate(routes[key])
+     if is_val:
+-        candidates=[b for b in LEVELS if sum(pred[f'graft-{b}'])-sum(base)>=.05*len(base)]
+-        lock['candidate']=min(candidates) if candidates else max(LEVELS,key=lambda b:(sum(pred[f'graft-{b}']),-b))
++        totals={b:sum(utilities(pred[f'graft-{b}'],routes[f'graft-{b}'])) for b in LEVELS}
++        candidates=[b for b in LEVELS if totals[b]-sum(base_u)>=.05*len(base)]
++        lock['candidate']=min(candidates) if candidates else max(LEVELS,key=lambda b:(totals[b],-b))
+         save(root/'validation.json',dict(curves=curves,base=sum(base),n=len(tasks)))
+         save(locked,lock);return
+     def grpo(j,b):
+@@ -142,7 +154,7 @@
+     hits={}
+     for arm in ('graft','grpo'):
+         hits[arm]=next((b for b in (0,*LEVELS) if (s:=stat.get(f'{arm}-{b}')) and s['gain']>=.05 and s['p_holm']<.05),None)
+-    diffs=[v-x for j,(v,x) in enumerate(zip(pred[key],base)) if 3 in routes[key][j]]
++    diffs=[utility.difference(base[j],p[1],pred[key][j],routes[key][j]) for j,p in enumerate(old) if 3 in routes[key][j]]
+     comparisons={name:paired(pred[key],pred[name]) for name in ('last-glm','rate-matched')}
+     holm(comparisons)
+     save(root/'blind-paired.json',dict(ids=[t['id'] for t in tasks],correct=pred,assignments=routes))
+@@ -155,7 +167,8 @@
+         certification.update(lb=None,bound_scope='conditional_win_lb is on discordant-pair win probability')
+     elif certificate=='betting':
+         certification['lb']=chosen['stop_lb'] if chosen['passed'] else chosen['final_lb']
+-    save(root/'results.json',dict(candidate=key,base_accuracy=float(np.mean(base)),budget_points=stat,first_target=hits,call_speedup_on_grid=ratio,meets_twofold=(ratio>=2 if ratio is not None else None),glm_calls_per_question=usage,controls=comparisons,certification=certification,certification_legacy=legacy))
++    utility_summary={name:dict(accuracy=float(np.mean(pred[name])),cost=float(np.mean([utility.cost(a) for a in rr])),utility=float(np.mean(utilities(pred[name],rr)))) for name,rr in routes.items()}
++    save(root/'results.json',dict(utility_design=vars(utility),utility_summary=utility_summary,candidate=key,base_accuracy=float(np.mean(base)),budget_points=stat,first_target=hits,call_speedup_on_grid=ratio,meets_twofold=(ratio>=2 if ratio is not None else None),glm_calls_per_question=usage,controls=comparisons,certification=certification,certification_legacy=legacy))
+     print(json.dumps(hits))
+ if __name__=='__main__':
+     p=argparse.ArgumentParser();p.add_argument('split',choices=['validation','blind'])
+@@ -163,4 +176,5 @@
+     p.add_argument('--gate-selection',choices=('certifiable','corollary','accuracy'),default='certifiable')
+     p.add_argument('--certificate',choices=('exact','betting','legacy'),default='exact')
+     p.add_argument('--cert-horizon',type=int,default=600);p.add_argument('--delta',type=float,default=.05)
+-    args=p.parse_args();main(args.split,args.first_budget,args.gate_selection,args.certificate,args.cert_horizon,args.delta)
++    p.add_argument('--alpha',type=float,default=0.);p.add_argument('--kappa',type=float,default=5.);p.add_argument('--cmax',type=float)
++    args=p.parse_args();main(args.split,args.first_budget,args.gate_selection,args.certificate,args.cert_horizon,args.delta,Utility(args.alpha,args.kappa,ceiling=args.cmax))
+--- /dev/null
++++ b/graft_logiqa/p05_replay.py
+@@ -0,0 +1,182 @@
++"""CPU-only paired replay. A missing dependency never becomes a fabricated answer."""
++import argparse
++from collections import Counter, defaultdict
++from functools import lru_cache
++import hashlib
++import json
++from pathlib import Path
++
++import numpy as np
++import torch
++from adapt import HashedFeatures, FrozenPCAFeatures, FrozenEncoder, Standardizer, BayesianHead
++from fugu_ultra_repro.graft.residual import Residual
++from evaluate import gate_measure, select_gate
++from runtime import parse_workflow, correct, worker_messages, options, INSTRUCTION, MODEL, WORKERS, rows, save
++from fugu_ultra_repro.graft.utility import Utility
++from fugu_ultra_repro.graft.certify import betting_sequential_certify
++from fugu_ultra_repro.graft.fork import affected
++
++
++def files(source,split):
++    result=[]
++    for t in rows(source/(split+'.jsonl')):
++        p=json.loads((source/'plans/base'/split/(t['id']+'.json')).read_text())
++        steps=parse_workflow(p['text'],range(3)) if p['valid'] else []
++        result.append((t,steps,p['probs']))
++    return result
++
++
++def summary(values):
++    x=np.asarray(values)
++    return dict(n=len(x),mean=float(x.mean()),sample_sd=float(x.std(ddof=1)) if len(x)>1 else None,
++                positive=int((x>0).sum()),negative=int((x<0).sum()),zero=int((x==0).sum()))
++
++
++class Cache:
++    def __init__(self,source,split,appendix):
++        self.roots=[source/('eval-'+split)]
++        if split=='blind':self.roots.append(appendix/'eval-blind')
++        self.memo={}
++    def run(self,item,route):
++        t,steps,_=item;key=(t['id'],tuple(route))
++        if key in self.memo:return self.memo[key]
++        old=[s.worker for s in steps]
++        branch='base' if old==route else 'rewrite-'+''.join(map(str,route))
++        changed=affected(steps,{i for i,(a,b) in enumerate(zip(old,route)) if a!=b})
++        answers=[]; missing=blocked=0
++        for k,(s,w) in enumerate(zip(steps,route)):
++            if any(answers[j] is None for j in s.access):
++                blocked+=1;answers.append(None);continue
++            ctx=[dict(step=j,subtask=steps[j].subtask,answer=answers[j]['answer']) for j in s.access]
++            model=MODEL if w==3 else WORKERS[w]
++            params=dict(model=model,messages=[dict(role='system',content=INSTRUCTION)]+worker_messages(t['question'],s.subtask,ctx),
++                        temperature=.2,max_tokens=4096,**options(model))
++            if w==3:params['reasoning_effort']='low'
++            digest=hashlib.sha256(json.dumps([t['id'],branch if k in changed else 'base',k,params],sort_keys=True).encode()).hexdigest()
++            candidates=[r/'responses'/digest[:2]/(digest+'.json') for r in self.roots]
++            p=next((p for p in candidates if p.is_file()),None)
++            answers.append(json.loads(p.read_text()) if p else None)
++            missing+=p is None
++        value=None if missing+blocked else correct(t,answers) if answers else 0
++        self.memo[key]=(value,missing,blocked)
++        return self.memo[key]
++
++
++class TextCache:
++    def __init__(self,path):
++        self.encoder=FrozenEncoder(path);self.path=self.encoder.path;self.fingerprint=self.encoder.fingerprint;self.values={}
++    def __call__(self,texts):
++        uncached=list(dict.fromkeys(t for t in texts if t not in self.values))
++        for j in range(0,len(uncached),24):
++            keys=uncached[j:j+24];self.values.update(zip(keys,self.encoder(keys)))
++        return np.stack([self.values[t] for t in texts])
++
++
++def certify(d):
++    if not len(d):return dict(passed=False,n_used=0)
++    assert max(map(abs,d))<=1+1e-12
++    s=betting_sequential_certify(d,.05)
++    return {k:v for k,v in s.items() if not isinstance(v,list)}
++
++
++def run(source,appendix,out,encoder_path):
++    torch.set_num_threads(2)
++    training=files(source,'train');lookup={t['id']:(t,s,p) for t,s,p in training}
++    labels=[json.loads(f.read_text()) for f in sorted((source/'graft/labels').glob('*.json'))]
++    groups=defaultdict(list);cases=[]
++    for r in labels:
++        t,s,p=lookup[r['task']];k=r['step'];w=s[k].worker;last=int(k==len(s)-1)
++        for key in (f'last={last}',f'worker={w}',f'last={last},worker={w}'):
++            groups[key].append(r['swap']-r['stay'])
++        old=[z.worker for z in s];new=old.copy();new[k]=3
++        cases.append((t,s,p,k,old,new,r))
++    archive=json.loads((source/'evaluation/blind-paired.json').read_text())
++    blind=files(source,'blind');val=files(source,'validation')
++    assert [t['id'] for t,*_ in blind]==archive['ids']
++    assert not(set(lookup)&{t['id'] for t,*_ in val+blind})
++    assert not({t['id'] for t,*_ in val}&set(archive['ids']))
++    heads={}
++    for b in (1024,2048):
++        d=torch.load(source/'graft'/f'model-{b}.pt',map_location='cpu',weights_only=False);head=d['head']
++        assert len(head.m)==138
++        route=archive['assignments'][f'graft-{b}']
++        freq={str(last):[a[k]==3 for a in route for k in range(len(a)) if (k==len(a)-1)==last] for last in (True,False)}
++        heads[b]=dict(groups={name:dict(weight_norm=float(np.linalg.norm(head.m[ix])),posterior_trace_share=float(head.S.diagonal()[ix].sum()/np.trace(head.S))) for name,ix in [('text',slice(0,128)),('structure',slice(128,-1)),('bias',slice(-1,None))]},
++                      replace={k:dict(n=len(v),swapped=sum(v),rate=np.mean(v)) for k,v in freq.items()})
++    save(out/'A1.json',dict(labels=len(labels),groups={k:summary(v) for k,v in groups.items()},heads=heads))
++    controls=json.loads((appendix/'strong-controls.json').read_text())['arms']
++    ref=archive['correct']['base'];old=[[s.worker for s in steps] for _,steps,_ in blind]
++    bv=Cache(source,'validation',appendix);bb=Cache(source,'blind',appendix)
++    vold=[[s.worker for s in steps] for _,steps,_ in val];vbase=[bv.run(i,r)[0] for i,r in zip(val,vold)]
++    assert None not in vbase and [bb.run(i,r)[0] for i,r in zip(blind,old)]==ref
++    def metrics(scores,routes,u):
++        known=[j for j,s in enumerate(scores) if s is not None]
++        delta=[u.difference(ref[j],old[j],scores[j],routes[j]) for j in known]
++        return dict(n=len(scores),complete=len(known),correct_known=sum(scores[j] for j in known),accuracy=sum(scores)/len(scores) if len(known)==len(scores) else None,
++            local_calls=np.mean([sum(w!=3 for w in r) for r in routes]),glm_calls=np.mean([r.count(3) for r in routes]),cost=np.mean([u.cost(r) for r in routes]),
++            utility=np.mean([u.value(scores[j],routes[j]) for j in known]) if len(known)==len(scores) else None,
++            accuracy_on_hits=float(np.mean([scores[j] for j in known])) if known else None,base_accuracy_on_hits=float(np.mean([ref[j] for j in known])) if known else None,
++            certificate=certify(delta) if len(known)==len(scores) else None)
++    baselines=[];sweep=[];fixed=[('base',ref,old)]+[(key,archive['correct'][key],archive['assignments'][key]) for key in ('rate-matched','last-glm')]+[(key,[r['correct'] for r in a['rows']],[[3]*r['steps'] for r in a['rows']]) for key,a in controls.items()]
++    for kappa in (5.,10.):
++        for alpha in (0.,.05,.15,.30):
++            u=Utility(alpha,kappa)
++            for name,scores,routes in fixed:baselines.append(dict(kappa=kappa,alpha=alpha,policy=name,**metrics(scores,routes,u)))
++    save(out/'baselines.json',baselines)
++    encoders={'struct-only':HashedFeatures(range(3),0,'grouped'),'hashed':HashedFeatures(range(3),64,'grouped')}
++    if encoder_path:
++        enc=TextCache(encoder_path)
++        texts=[text for t,s,ps in training for text in [t['question']]+[z.subtask for z in s]]
++        f=FrozenPCAFeatures(enc,range(3),32).fit_train(texts,split='train');f.schema='grouped';encoders['frozen-pca']=f
++        for split in (val,blind):
++            enc([text for t,s,ps in split for text in [t['question']]+[z.subtask for z in s]])
++    for name,f in encoders.items():
++        x=np.array([f(t['question'],s,k,p[k]) for t,s,p,k,*_ in cases])
++        def matrices(items):
++            return [np.stack([f(t['question'],s,k,p[k]) for k in range(len(s))]) if s else np.empty((0,x.shape[1])) for t,s,p in items]
++        vx=matrices(val);bx=matrices(blind)
++        for kappa in (5.,10.):
++            for alpha in (0.,.05,.15,.30):
++                u=Utility(alpha,kappa);delta_cost=(kappa-1)/u.maximum
++                for matrix in [x,*vx,*bx]:matrix[:,-2]=delta_cost
++                y=[u.difference(r['stay'],oldr,r['swap'],newr) for _,_,_,_,oldr,newr,r in cases]
++                aa=[r['aa']*(1-alpha) for *_,r in cases if r['aa'] is not None]
++                noise=max(.001,np.var(aa,ddof=1))
++                sc=Standardizer().fit(x);head=BayesianHead.grouped(f,noise).fit(sc.transform(x),y)
++                # Out-of-fold step-level errors hold out whole training tasks.
++                folds=np.array([int(hashlib.sha256(t['id'].encode()).hexdigest()[:8],16)%5 for t,*_ in cases]);oof=np.zeros(len(x))
++                for i in range(5):
++                    fold=folds==i;scl=Standardizer().fit(x[~fold]);hd=BayesianHead.grouped(f,noise).fit(scl.transform(x[~fold]),np.asarray(y)[~fold])
++                    oof[fold]=hd.predict(scl.transform(x[fold]))[0]
++                policy=Residual(x.shape[1],(3,),.5,.1,{3:head}).eval()
++                def warm_scores(data):
++                    # The stage-2 MLP's final layer is identically zero. Compute
++                    # the deployed float32 logits once and reuse them across thresholds.
++                    with torch.no_grad():
++                        return [[float(policy.logits(z)[1])*policy.alpha for z in sc.transform(m)] for m in data]
++                vscores=warm_scores(vx);bscores=None
++                def routes(scores,oldroutes,threshold):
++                    return [[3 if z>threshold else w for z,w in zip(v,r)] for v,r in zip(scores,oldroutes)]
++                curves={};cover={}
++                for tau in (0.,.025,.05,.10,.25,.5,1.,1e30):
++                    a=routes(vscores,vold,tau);results=[bv.run(t,r)[0] for t,r in zip(val,a)]
++                    cover[tau]=sum(r is not None for r in results)
++                    # Pessimistic validation completion for cache misses, preserving the fixed denominator.
++                    curves[tau]=gate_measure([u.value(r or 0,route) for r,route in zip(results,a)],[u.value(r,route) for r,route in zip(vbase,vold)],[3 in route for route in a],600,.05,'certifiable','betting')
++                tau=select_gate(curves,'certifiable');bscores=warm_scores(bx);rs=routes(bscores,old,tau)
++                # Keep a fixed pre-gate diagnostic even when validation mandates a full fallback.
++                rawroutes=routes(bscores,old,0.);raw=[bb.run(t,r) for t,r in zip(blind,rawroutes)]
++                rawdiag=dict(missing_signatures=sum(r[1] for r in raw),dependent_steps_unknown=sum(r[2] for r in raw),
++                    **metrics([r[0] for r in raw],rawroutes,u))
++                outc=[bb.run(t,r) for t,r in zip(blind,rs)]
++                sweep.append(dict(policy=name,alpha=alpha,kappa=kappa,threshold=tau,validation_hits=cover[tau],validation_curve=curves,validation_coverage=cover,ungated_tau_zero=rawdiag,
++                    training_task_oof_rmse=float(np.sqrt(np.mean((oof-y)**2))),missing_signatures=sum(r[1] for r in outc),dependent_steps_unknown=sum(r[2] for r in outc),
++                    **metrics([r[0] for r in outc],rs,u)))
++                save(out/'sweep.json',sweep)
++    print('labels, baseline rows, fitted policies',len(labels),len(baselines),len(sweep))
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser()
++    for arg in ('source','appendix','out','encoder_path'):p.add_argument(arg,type=Path)
++    a=p.parse_args();run(a.source,a.appendix,a.out,a.encoder_path)
++
+--- /dev/null
++++ b/graft_logiqa/test_p05.py
+@@ -0,0 +1,56 @@
++import itertools
++import unittest
++import numpy as np
++from adapt import HashedFeatures,Standardizer,BayesianHead,Utility,restore_features
++from runtime import parse_workflow
++
++
++class CostAndPrior(unittest.TestCase):
++    def test_utility_range_and_cost(self):
++        for alpha,kappa,cap in itertools.product((0.,.3,.999999),(.1,1.,5.,10.),(.3,25.)):
++            u=Utility(alpha,kappa,ceiling=cap)
++            for r,s,a,b in itertools.product((0,1),(0,1),([], [0]*5,[3]*5),([], [1], [3]*5)):
++                self.assertLessEqual(abs(u.difference(r,a,s,b)),1+1e-12)
++                if not alpha:self.assertEqual(u.difference(r,a,s,b),s-r)
++
++    def test_mocked_cost_pipeline(self):
++        import json
++        from unittest.mock import patch
++        import adapt,evaluate,test_stages
++        pipeline=adapt.main
++        measure=evaluate.main
++        u=Utility(.15,5.)
++        def train():
++            pipeline(feature_kind='struct-only',dims=0,grouped=True,utility=u)
++            labels=list((adapt.OUT/'graft/labels').glob('*.json'))
++            for p in labels:
++                r=json.loads(p.read_text())
++                self.assertAlmostEqual(r['utility_gain'],u.difference(r['stay'],r['old_route'],r['swap'],r['new_route']))
++        def run(split):
++            measure(split,utility=u)
++            lock=json.loads((evaluate.OUT/'evaluation/lock.json').read_text())
++            self.assertEqual(lock['design']['certificate'],'betting')
++            self.assertEqual(lock['design']['utility']['alpha'],.15)
++        with patch.object(adapt,'main',train),patch.object(evaluate,'main',run):
++            test_stages.EndToEnd('test_stages').test_stages()
++
++    def test_zero_text_width_is_specific_to_struct_only(self):
++        from adapt import main
++        for kind in ('hashed','frozen-pca'):
++            with self.assertRaises(ValueError):main(feature_kind=kind,dims=0)
++        with self.assertRaises(ValueError):main(feature_kind='struct-only',dims=0,batch_size=0)
++
++    def test_features_groups_and_precision(self):
++        steps=parse_workflow("model_id = [0,2]\nsubtasks = ['a','b']\naccess_list = [[],[0]]",range(3))
++        for dims in (0,64):
++            f=HashedFeatures(range(3),dims,'grouped',.16)
++            x=np.stack([f('q',steps,k,-.5) for k in range(2)])
++            self.assertEqual(x.shape,(2,f.bias_index+1))
++            np.testing.assert_array_equal(x[1,f.struct_slice],[1,1,1,2,1,0,0,0,1,0,0,1,-.5,.16])
++            np.testing.assert_allclose(restore_features(f.state())('q',steps,1,-.5),x[1])
++            z=Standardizer().fit(x).transform(x);np.testing.assert_equal(z[:,-1],1.)
++            head=BayesianHead.grouped(f,.2).fit(z,[.1,.3])
++            expected=np.linalg.solve(np.diag(head.precision)+z.T@z/.2,z.T@np.array([.1,.3])/.2)
++            np.testing.assert_allclose(head.m,expected)
++            self.assertEqual(head.precision[-1],.0001)
++
+--- a/src/fugu_ultra_repro/graft/features.py
++++ b/src/fugu_ultra_repro/graft/features.py
+@@ -6,16 +6,33 @@
+ from .fork import affected
+ 
+ class HashedFeatures:
+-    def __init__(self, old_ids=(0,1), dims=64): self.old_ids=tuple(old_ids); self.dims=dims
++    def __init__(self, old_ids=(0,1), dims=64, schema='legacy', delta_cost=0.):
++        self.old_ids=tuple(old_ids); self.dims=dims
++        self.schema=schema
++        self.delta_cost=delta_cost
++
++    @property
++    def text_slice(self): return slice(0,2*self.dims)
++    @property
++    def bias_index(self):
++        return 2*self.dims + (8+2*len(self.old_ids) if self.schema=='grouped' else 6+len(self.old_ids))
++    @property
++    def struct_slice(self): return slice(self.text_slice.stop,self.bias_index)
+     def state(self):
+-        return dict(kind='hashed', old_ids=list(self.old_ids), dims=self.dims)
++        return dict(kind='hashed' if self.dims else 'struct-only', old_ids=list(self.old_ids), dims=self.dims, schema=self.schema, delta_cost=self.delta_cost)
+     def encode(self,text):
+         x=np.zeros(self.dims)
++        if self.dims==0:return x
+         for word in re.findall(r'\w+',text.lower()):
+             h=int.from_bytes(hashlib.sha256(word.encode()).digest()[:8],'little'); x[h%self.dims]+=1
+         return x/max(np.linalg.norm(x),1)
+     def __call__(self,question,steps,k,logprob=0.):
+         s=steps[k]
++        if self.schema=='grouped':
++            last=float(k==len(steps)-1)
++            roles=np.array([s.worker==i for i in self.old_ids],dtype=float)
++            structural=[k,k/max(len(steps)-1,1),last,len(steps),len(s.access),len(affected(steps,{k}))-1]
++            return np.r_[self.encode(question),self.encode(s.subtask),structural,roles,last*roles,logprob,self.delta_cost,1.]
+         return np.concatenate([self.encode(question),self.encode(s.subtask),[k,k==len(steps)-1,len(steps),len(s.access),len(affected(steps,{k}))-1], [s.worker==i for i in self.old_ids],[logprob,1.]])
+ 
+ class Standardizer:
+@@ -83,19 +100,20 @@
+         return (self.encoder([text])[0]-self.center)@self.components.T
+ 
+     def state(self):
+-        return dict(kind='frozen-pca',old_ids=list(self.old_ids),dims=self.dims,path=self.encoder.path,
++        return dict(kind='frozen-pca',schema=self.schema,delta_cost=self.delta_cost,old_ids=list(self.old_ids),dims=self.dims,path=self.encoder.path,
+                     encoder_sha256=self.encoder.fingerprint,training_texts_sha256=self.train_hash,
+                     pooling='attention_mask_mean',max_tokens=512,center=self.center,components=self.components)
+ 
+ 
+ def restore_features(state, *, encoder=None):
+-    if state['kind']=='hashed':
+-        return HashedFeatures(state['old_ids'],state['dims'])
++    if state['kind'] in ('hashed','struct-only'):
++        return HashedFeatures(state['old_ids'],state['dims'],state.get('schema','legacy'),state.get('delta_cost',0.))
+     if state['kind']!='frozen-pca': raise ValueError('unknown features')
+     encoder=encoder or FrozenEncoder(state['path'])
+     if encoder.fingerprint!=state['encoder_sha256']:
+         raise ValueError('frozen encoder snapshot changed')
+     features=FrozenPCAFeatures(encoder,state['old_ids'],state['dims'])
++    features.schema=state.get('schema','legacy');features.delta_cost=state.get('delta_cost',0.)
+     features.center=state['center'];features.components=state['components']
+     features.train_hash=state['training_texts_sha256']
+     return features
+--- a/src/fugu_ultra_repro/graft/head.py
++++ b/src/fugu_ultra_repro/graft/head.py
+@@ -1,16 +1,33 @@
+ import numpy as np
+ 
+ class BayesianHead:
+-    def __init__(self,dim,noise=1e-3,prior=1.):
++    def __init__(self,dim,noise=1e-3,prior=1.,precision=None):
+         self.noise=noise; self.prior=prior; self.m=np.zeros(dim); self.S=np.eye(dim)*prior
++        self.precision=None if precision is None else np.asarray(precision,dtype=float)
++        if self.precision is not None:
++            if self.precision.shape!=(dim,) or not np.all(np.isfinite(self.precision)&(self.precision>0)):
++                raise ValueError('expected a positive diagonal precision')
++            self.S=np.diag(1/self.precision)
++
++    @classmethod
++    def grouped(cls,features,noise,struct=.5,text=None):
++        precision=np.full(features.bias_index+1,struct,dtype=float)
++        precision[features.text_slice]=text if text is not None else struct*max(1,features.text_slice.stop/2)
++        precision[-1]=1e-4
++        return cls(len(precision),noise,precision=precision)
++
+     def fit(self,x,y,grid=(.01,.1,1.,10.)):
+         x=np.asarray(x,dtype=float).reshape(-1,len(self.m)); y=np.asarray(y,dtype=float)
+         if len(y)==0:return self
+         def evidence(prior):
+             cov=self.noise*np.eye(len(y))+prior*(x@x.T)
+             return np.linalg.slogdet(cov)[1]+y@np.linalg.solve(cov,y)
+-        self.prior=min(grid,key=evidence)
+-        precision=np.eye(x.shape[1])/self.prior+x.T@x/self.noise
++        if getattr(self,'precision',None) is None:
++            self.prior=min(grid,key=evidence)
++            prior_precision=np.eye(x.shape[1])/self.prior
++        else:
++            prior_precision=np.diag(self.precision)
++        precision=prior_precision+x.T@x/self.noise
+         self.S=np.linalg.solve(precision,np.eye(x.shape[1])); self.m=np.linalg.solve(precision,x.T@y/self.noise)
+         return self
+     def predict(self,x):
+--- /dev/null
++++ b/src/fugu_ultra_repro/graft/utility.py
+@@ -0,0 +1,34 @@
++from dataclasses import dataclass
++from math import isfinite
++
++
++@dataclass(frozen=True)
++class Utility:
++    alpha: float = 0.
++    kappa: float = 5.
++    max_steps: int = 5
++    ceiling: float = None
++
++    def __post_init__(self):
++        if not 0 <= self.alpha < 1 or not isfinite(self.kappa) or self.kappa <= 0 or self.max_steps < 1:
++            raise ValueError("invalid cost configuration")
++        if self.ceiling is not None and (not isfinite(self.ceiling) or self.ceiling <= 0):
++            raise ValueError("invalid cost ceiling")
++
++    @property
++    def maximum(self):
++        return self.ceiling or self.max_steps * max(1., self.kappa)
++
++    def cost(self, route):
++        return sum(self.kappa if role == 3 else 1. for role in route)
++
++    def value(self, correct, route):
++        if correct not in (0, 1):
++            raise ValueError("expected binary correctness")
++        return (1-self.alpha)*correct-self.alpha*min(1., self.cost(route)/self.maximum)
++
++    def difference(self, stay, old, swap, new):
++        value = self.value(swap,new)-self.value(stay,old)
++        assert abs(value) <= 1.+1e-12
++        return value
++

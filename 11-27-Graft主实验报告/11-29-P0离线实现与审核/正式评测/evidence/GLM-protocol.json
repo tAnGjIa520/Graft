@@ -1,0 +1,1 @@
+{"protocol": "legacy-v1", "model": "glm-5.3-flash", "reasoning_effort": "low", "temperature": 0.2, "source": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1", "plans_sha256": "df958538c73ffa31fb95ac46dd5bb67b08b9c8074210c7a3c1a194d7e7a9860d", "blind_sha256": "c4f5d759c834f476266950c321890f3373912ab59300d3c03dfd04556a1c9a0e"}

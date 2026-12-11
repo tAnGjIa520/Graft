@@ -1,0 +1,26 @@
+{
+  "single-glm": {
+    "n": 600,
+    "valid": 600,
+    "correct": 445,
+    "accuracy": 0.7416666666666667,
+    "cache_hits": 600,
+    "generated_calls": 0,
+    "attempted_calls": 0,
+    "missing_questions": 0,
+    "nominal_glm_calls": 600,
+    "missing_calls_upper_bound": 0
+  },
+  "all-glm": {
+    "n": 600,
+    "valid": 595,
+    "correct": 447,
+    "accuracy": 0.745,
+    "cache_hits": 2453,
+    "generated_calls": 0,
+    "attempted_calls": 0,
+    "missing_questions": 0,
+    "nominal_glm_calls": 2453,
+    "missing_calls_upper_bound": 0
+  }
+}

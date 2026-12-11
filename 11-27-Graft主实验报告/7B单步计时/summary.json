@@ -1,0 +1,34 @@
+{
+  "vllm_sampling": {
+    "128": {
+      "seconds": 3.9754272270947695,
+      "tokens": 30376,
+      "length_stops": 0
+    },
+    "256": {
+      "seconds": 3.4619290567934513,
+      "tokens": 30632,
+      "length_stops": 0
+    }
+  },
+  "hf_sampling_seconds": 146.35194848291576,
+  "hf_sampling_and_workers_seconds": 499.56146368198097,
+  "vllm_workers_and_scoring_seconds": 433.8163948748261,
+  "optimization_seconds": 152.2029835395515,
+  "vllm_step_warm_phase_sum_seconds": 589.481307471171,
+  "hf_step_estimated_seconds": 651.7644472215325,
+  "estimated_step_saved_seconds": 62.28313975036144,
+  "estimated_reduction": 0.09556081190969234,
+  "prior_9b_seconds": 792.41694,
+  "worker_calls": {
+    "baseline": 654,
+    "update": 640
+  },
+  "learning_rate": 1.25e-07,
+  "grad_norm": 1.671875,
+  "mixed_groups": 10,
+  "completed_updates": 1,
+  "changed_policy": true,
+  "checkpoint": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/one-step-qwen25-vllm-090156/update/policy-step-1",
+  "bounds": "HF total uses measured HF sampling and worker execution plus the measured vLLM-run optimization phase. Warm vLLM time excludes engine and trainer startup, export, and future synchronization."
+}

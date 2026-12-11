@@ -1,0 +1,16 @@
+{
+  "files": {
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/graft/model-1024.pt": "873276c43c610ec381b3664fc32f622d6cb7eaf599e909704617941eb4b65fc0",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/graft/model-2048.pt": "05ac7b44b7f7fede2987cac575d1fd1ea642b3a118fba19df05dac35ffc90eb6",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/evaluation/blind-paired.json": "6294c7ec47fb10a2fc8908987ed039227de498e9046144660859a148b99cdc1f",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/glm-controls-output/strong-controls.json": "4988d14efb164c64faa47bc27f0157f00d870116e9a548f9458238a664365194",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/paired-heldout-9b-s240-98imOOJs/test.jsonl.gz": "8817d5d19821e377b72c00265dbf54174ebab84ded96bde13340b41c18e7d0ec",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/paired-heldout-9b-s240-98imOOJs/prompts.jsonl.gz": "3657b6f227b59288fa033b5772d0d4a357f15701d0537f0f8499a0ea98e7e877",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/train.jsonl": "be68e7e241a46e3a0eca632260d06de02f7f4825c24fe6f9c495af6a7a22395d",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/validation.jsonl": "8201554510c85850cd6c905abec00bb02f5ad507c7196896fe3f46e01e6836bc",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/blind.jsonl": "c4f5d759c834f476266950c321890f3373912ab59300d3c03dfd04556a1c9a0e"
+  },
+  "label_count": 435,
+  "label_aggregate": "b22089d0f3b3ae364b1c2f9a5e5e71b7c26d840c313aa43aa545684c4b14e7f2",
+  "blind_plan_aggregate": "b6fd605ff57322001773fc40d39273adf5ae3a3f2d0f7f4e65e38e4a809bb70e"
+}

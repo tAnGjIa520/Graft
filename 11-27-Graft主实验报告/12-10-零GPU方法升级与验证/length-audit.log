@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 4916.17it/s]
+frozen length diagnostics complete, clips=122
+101 length diagnostics complete, clips=66
+102 length diagnostics complete, clips=121
+103 length diagnostics complete, clips=122
+104 length diagnostics complete, clips=45
+105 length diagnostics complete, clips=80

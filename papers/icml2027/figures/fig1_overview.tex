@@ -1,0 +1,76 @@
+\begin{figure*}[t]
+\centering
+\resizebox{0.99\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!65, rounded corners=3pt, align=center, inner sep=3.2pt, minimum height=8.2mm, line width=0.65pt},
+  fbox/.style={box, fill=graftLight, draw=graftBlue!80},
+  tbox/.style={box, fill=graftTint, draw=graftTeal!85},
+  wbox/.style={box, fill=graftWarn, draw=graftOrange!85},
+  rbox/.style={box, fill=red!6, draw=graftRed!80},
+  gbox/.style={box, fill=black!4, draw=black!50},
+  arr/.style={-{Stealth[length=2.0mm,width=1.4mm]}, line width=0.8pt, draw=black!75},
+  darr/.style={-{Stealth[length=1.9mm,width=1.35mm]}, line width=0.75pt, dashed, draw=graftBlue!85}
+]
+
+% Top row (Zone A inference pipeline)
+\node[gbox, minimum width=18mm] (task) {\textbf{Task $x$}\\{\scriptsize 4 domains,}\\{\scriptsize 0 labels}};
+\node[fbox, right=6mm of task, minimum width=27mm] (orch) {\textbf{Frozen $\pi_{\text{old}}$}\\{\scriptsize Conductor (9B)}\\{\scriptsize DAG $\sigma$, $a_1\!\dots\!a_K$}};
+\node[wbox, right=6mm of orch, minimum width=24mm] (pre) {\textbf{Pre-Exec Gate}\\{\scriptsize $p_0, p_m^{\text{pre}}(x_{\text{pre}})$}\\{\scriptsize Eqs.~\eqref{eq:bypass}--\eqref{eq:voi}}};
+\node[fbox, right=14mm of pre, minimum width=29mm] (local) {\textbf{Incumbent Pool $\mathcal{W}_{\text{old}}$}\\{\scriptsize Devstral/Gemma/Qwen3}\\{\scriptsize Run $\tau \!\to\! y_{\text{base}}$, \texttt{Tier1+2}}};
+\node[tbox, right=8mm of local, minimum width=34mm] (peer) {\textbf{1-Token Peer Check}\\{\scriptsize Peers $\mathcal{W}_{\text{old}}\!\setminus\!\{a_K\}$}\\{\scriptsize 1-tok $\mathrm{P}(\text{Yes})$ ($c_{\text{ver}}\!=\!.0302$)}};
+\node[wbox, right=8mm of peer, minimum width=30mm] (esc) {\textbf{Residual Head}\\{\scriptsize $g_m\!=\!\hat p_m\!-\!\hat p_{\text{det}}\!-\!\lambda c_m\!-\!\theta$}\\{\scriptsize \textsc{Keep} or $m^\star\!\in\!\mathcal{W}_{\text{new}}$}};
+
+% Bottom row (clean vertical gap = 9.5mm)
+\node[rbox, below=9.5mm of esc, minimum width=32mm] (newpool) {\textbf{New Pool $\mathcal{W}_{\text{new}}$}\\{\scriptsize \texttt{glm-5.3-flash}, \texttt{glm-5.4},}\\{\scriptsize \texttt{deepseek-v4-pro} (+Traps)}};
+\node[gbox, below=9.5mm of peer, minimum width=28mm] (ans) {\textbf{Served Output}\\{\scriptsize $y_{\text{base}}$ (\textsc{Keep}) or}\\{\scriptsize $y_{m^\star}$ (\textsc{Bypass}/\textsc{Casc.})}};
+\node[tbox, below=9.5mm of pre, xshift=-6mm, minimum width=48mm] (cert) {\textbf{Streaming \texttt{BettingLowerCS}}\\{\scriptsize Paired $d_i\!=\!U_\lambda(g)\!-\!U_\lambda(g_{\text{prev}})$ using reward $R$}\\{\scriptsize $\delta_t\!=\!\delta/(t(t\!+\!1))$; promote $\hat g_t\!\leftarrow\!g$ iff $M_n(\tfrac{1}{2})\!\ge\!1/\delta_t$}};
+
+% Shaded zone backgrounds with EXTERNAL headers (zero overlap with nodes!)
+\begin{scope}[on background layer]
+  \node[fit=(task)(orch)(pre)(local)(peer)(esc)(newpool)(ans), draw=graftBlue!35, fill=graftLight!20, rounded corners=4pt, inner sep=5pt] (zoneA) {};
+  \node[anchor=south west, font=\scriptsize\bfseries, text=graftBlue!90!black] at ($(zoneA.north west)+(1mm,0.8mm)$) {A. Per-Task Inference (Frozen $\pi_{\text{old}}, \mathcal{W}_{\text{old}}$)};
+  \node[fit=(cert), draw=graftTeal!55, fill=graftTint!45, dashed, rounded corners=4pt, inner sep=4.5pt] (zoneB) {};
+  \node[anchor=north west, font=\scriptsize\bfseries, text=graftTeal!90!black] at ($(zoneB.south west)+(1mm,-0.5mm)$) {B. Cross-Task Shadow-then-Promote Gate};
+\end{scope}
+
+% Per-task inference arrows (100% semantically exact, ZERO crossing labels!)
+\draw[arr] (task) -- (orch);
+\draw[arr] (orch) -- (pre);
+\draw[arr] (pre) -- node[above, font=\scriptsize]{\textsc{Casc.}/\textsc{Keep}} (local);
+\draw[arr] (local) -- node[above, font=\scriptsize]{$z_{\text{tier}}$} (peer);
+\draw[arr] (peer) -- node[above, font=\scriptsize]{$\hat p_{\text{det}}$} (esc);
+\draw[arr] (esc) -- node[right, font=\scriptsize]{$g_{m^\star}\!>\!0$} (newpool);
+\draw[arr, draw=graftRed!80] (newpool.west) -- node[above, font=\scriptsize, text=graftRed!85!black]{$y_{m^\star}$} (ans.east);
+
+% KEEP from Local Pool (direct path to Served Output)
+\draw[arr, draw=graftTeal!90]
+  (local.south) -- ++(0,-4mm) -|
+  node[pos=0.22, below, font=\scriptsize, text=graftTeal!90!black]{\textsc{Keep} ($y_{\text{base}}$)}
+  ($(ans.north west)+(6mm,0)$);
+
+% KEEP from Residual Head (g_m* <= 0)
+\draw[darr, draw=graftTeal!90]
+  ($(esc.south west)+(4mm,0)$) -- ++(0,-4mm) -|
+  node[pos=0.25, above, font=\scriptsize, text=graftTeal!90!black]{\textsc{Keep} ($g_{m^\star}\!\le\!0$)}
+  ($(ans.north east)+(-5mm,0)$);
+
+% BYPASS leaves Incumbent Pool after local prefix 1..K-1 (skipping step a_K & peer check) -> New Pool!
+\draw[darr]
+  (pre.north) -- ++(0,4.5mm) -|
+  node[pos=0.33, above, font=\scriptsize, text=graftBlue!90]{\textsc{Bypass}: run prefix $1\!\dots\!K\!-\!1$, skip $a_K$}
+  (local.north);
+\draw[darr]
+  ($(local.north)+(3mm,0)$) -- ++(0,4.5mm) -|
+  node[pos=0.25, above, font=\scriptsize, text=graftBlue!90]{prefix context $\to$ defer step $K$}
+  ($(newpool.east)+(3.5mm,0)$) -- (newpool.east);
+
+% Streaming shadow feedback into Zone B (paired g vs g_prev + exact reward R)
+\draw[arr, dashed, draw=graftTeal!90!black]
+  (ans.west) -- node[above, font=\scriptsize, text=graftTeal!90!black]{Shadow $(g, g_{\text{prev}})+R$} (cert.east);
+
+\end{tikzpicture}%
+}
+\caption{\textbf{Overview of Freeze-and-Graft.} \textbf{(A)} Graft freezes $\pi_{\text{old}}$ and $\mathcal{W}_{\text{old}}$: \textsc{Keep} runs $\tau$ locally, \textsc{Bypass} preserves prefix $1\dots K-1$ while deferring step $K$, and \textsc{Cascade} fuses \texttt{Tier1+2} with 1-token local peer $\mathrm{P}(\text{Yes})$ checks ($c_{\text{ver}}=0.0302$). \textbf{(B)} Across a disjoint stream, \texttt{BettingLowerCS} shadows $g$ against $g_{\text{prev}}$ and promotes only on certified gain.}
+\label{fig:overview}
+\end{figure*}

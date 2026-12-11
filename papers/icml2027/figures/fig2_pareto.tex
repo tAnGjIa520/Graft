@@ -1,0 +1,186 @@
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+\centering
+\begin{tikzpicture}[xscale=0.95, yscale=0.68, font=\scriptsize]
+  % Mapping: x in [1.0, 15.5] -> [0, 6.2]; y in [51, 69] -> [0, 4.4]
+  % x_cm = (cost - 1.0) / 14.5 * 6.2
+  % y_cm = (acc - 51.0) / 18.0 * 4.4
+
+  % Grid
+  \foreach \acc/\y in {52/0.244, 56/1.222, 60/2.200, 64/3.178, 68/4.156} {
+    \draw[black!10, line width=0.4pt] (0,\y) -- (6.2,\y);
+    \node[left, font=\scriptsize] at (-0.05,\y) {\acc\%};
+  }
+  \foreach \cst/\x in {2/0.428, 4/1.283, 6/2.138, 8/2.993, 10/3.848, 12/4.703, 14/5.559} {
+    \draw[black!10, line width=0.4pt] (\x,0) -- (\x,4.4);
+    \node[below, font=\scriptsize] at (\x,-0.05) {\cst};
+  }
+  % Axes
+  \draw[black!80, line width=0.7pt] (0,0) rectangle (6.2,4.4);
+  \node[below=4.2mm, font=\footnotesize] at (3.1,0) {Average Cost per Task (Heterogeneous 4/10/15)};
+  \node[rotate=90, anchor=south, font=\footnotesize] at (-0.95,2.2) {Blind Test Accuracy ($n\!=\!760$)};
+
+  % DeOrch CA Tuned: (1.758,52.63),(4.328,61.58),(4.947,63.68),(5.717,64.47),(9.195,65.26),(10.482,66.58)
+  \draw[graftOrange, line width=1.1pt, densely dashed]
+    (0.324,0.398) -- (1.423,2.586) -- (1.688,3.100) -- (2.017,3.293) -- (3.504,3.486) -- (4.054,3.808);
+  \foreach \p in {(1.423,2.586),(1.688,3.100),(2.017,3.293),(3.504,3.486),(4.054,3.808)} {
+    \fill[graftOrange] \p circle (1.5pt);
+  }
+
+  % Cascade Routing (Tier1+2) (nAUACC=0.6342): (1.758,52.63),(2.091,54.61),(3.666,59.34),(5.437,62.63),(6.375,64.87),(7.316,65.26)
+  \draw[graftGray, line width=1.0pt, dotted]
+    (0.324,0.398) -- (0.466,0.881) -- (1.140,2.039) -- (1.897,2.843) -- (2.298,3.390) -- (2.701,3.487);
+  \foreach \p in {(1.140,2.039),(2.298,3.390),(2.701,3.487)} {
+    \fill[graftGray] \p circle (1.3pt);
+  }
+
+  % Domain-Bandit: (1.758,52.63),(2.5,55.92),(3.246,58.95),(6.222,62.76),(8.461,65.53),(11.961,65.66)
+  \draw[graftPurple!80, line width=0.95pt, dash dot]
+    (0.324,0.398) -- (0.641,1.203) -- (0.960,1.943) -- (2.233,2.875) -- (3.190,3.552) -- (4.687,3.584);
+
+  % Graft Hybrid: (1.758,52.63),(2.584,55.66),(2.746,55.79),(4.809,63.16),(7.746,65.53),(8.481,65.79),(9.28,66.45)
+  \draw[graftTeal, line width=1.15pt]
+    (0.324,0.398) -- (0.677,1.139) -- (0.747,1.171) -- (1.629,2.972) -- (2.884,3.552) -- (3.199,3.615) -- (3.540,3.777);
+  \foreach \p in {(0.677,1.139),(1.629,2.972),(2.884,3.552),(3.540,3.777)} {
+    \fill[graftTeal] \p +(-1.4pt,-1.4pt) rectangle +(1.4pt,1.4pt);
+  }
+
+  % Graft Selective-Verify (#1 nAUACC=0.6471): (1.758,52.63),(2.331,54.74),(3.319,58.03),(3.514,59.61),(4.493,61.97),(6.248,63.42),(8.492,67.37)
+  \draw[graftBlue, line width=1.45pt]
+    (0.324,0.398) -- (0.569,0.914) -- (0.992,1.718) -- (1.075,2.105) -- (1.494,2.682) -- (2.244,3.036) -- (3.203,4.002);
+  \foreach \p in {(0.569,0.914),(0.992,1.718),(1.075,2.105),(1.494,2.682),(2.244,3.036),(3.203,4.002)} {
+    \fill[graftBlue] \p circle (1.9pt);
+  }
+
+  % Single & Fixed Markers
+  % Base: (1.758, 52.63) -> (0.324, 0.398)
+  \fill[black] (0.324,0.398) circle (2.2pt);
+  \node[right, font=\tiny] at (0.38,0.34) {Base};
+
+  % Single-flash: (4.0, 55.79) -> (1.283, 1.171)
+  \draw[graftRed, line width=0.8pt] (1.283,1.171) +(-2pt,-2pt) -- +(2pt,2pt) +(-2pt,2pt) -- +(2pt,-2pt);
+  \node[below, font=\tiny, color=graftRed] at (1.28,1.08) {S-flash};
+
+  % Single-glm-5.4: (10.0, 65.66) -> (3.848, 3.584)
+  \draw[graftRed, fill=white, line width=0.9pt] (3.848,3.584) -- +(2.3pt,0) -- +(0,2.3pt) -- +(-2.3pt,0) -- +(0,-2.3pt) -- cycle;
+  \node[below right, font=\tiny, color=graftRed] at (3.85,3.52) {\textbf{Single-glm-5.4}};
+
+  % Single-ds-pro: (15.0, 62.24) -> (5.986, 2.748)
+  \draw[graftRed, line width=0.8pt] (5.986,2.748) +(-2pt,-2pt) -- +(2pt,2pt) +(-2pt,2pt) -- +(2pt,-2pt);
+  \node[left, font=\tiny, color=graftRed] at (5.93,2.74) {S-ds-pro};
+
+  % Last-glm-5.4: (10.711, 66.71) -> (4.152, 3.840)
+  \fill[black!70] (4.152,3.840) +(-2pt,-2pt) rectangle +(2pt,2pt);
+  \node[right, font=\tiny] at (4.20,3.86) {Last-5.4};
+
+  % Highlight Graft top point (8.492, 67.37) -> (3.203, 4.002)
+  \draw[graftBlue, line width=0.8pt] (3.203,4.002) circle (3.5pt);
+  \node[left, font=\tiny, color=graftBlue, align=right] at (3.02,3.96) {\textbf{67.37\% @ 8.49}\\(\textbf{+1.71pp, -15\%})};
+
+  % Legend box bottom right
+  \node[draw=black!35, fill=white, inner sep=2.2pt, anchor=south east, align=left, font=\tiny] at (6.08,0.12) {
+    \textcolor{graftBlue}{\rule[2pt]{7pt}{1.3pt}} Graft Auto / Sel-V (0.6471)\\
+    \textcolor{graftTeal}{\rule[2pt]{7pt}{1.1pt}} Graft Hybrid (0.6410)\\
+    \textcolor{graftOrange}{\rule[2pt]{7pt}{1.0pt}} DeOrch CA Tuned (0.6416)\\
+    \textcolor{graftPurple}{\rule[2pt]{7pt}{0.9pt}} Domain-Bandit (0.6332)\\
+    \textcolor{graftGray}{\rule[2pt]{7pt}{1.0pt}} Cascade Routing T1+2 (0.6342)
+  };
+\end{tikzpicture}
+\caption{Heterogeneous Commercial Pricing (\texttt{4/10/15})}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+\centering
+\begin{tikzpicture}[xscale=0.95, yscale=0.68, font=\scriptsize]
+  % Mapping: x in [1.5, 6.5] -> [0, 6.2]; y in [51, 69] -> [0, 4.4]
+  % x_cm = (cost - 1.5) / 5.0 * 6.2
+  % y_cm = (acc - 51.0) / 18.0 * 4.4
+
+  % Grid
+  \foreach \acc/\y in {52/0.244, 56/1.222, 60/2.200, 64/3.178, 68/4.156} {
+    \draw[black!10, line width=0.4pt] (0,\y) -- (6.2,\y);
+    \node[left, font=\scriptsize] at (-0.05,\y) {\acc\%};
+  }
+  \foreach \cst/\x in {2/0.620, 3/1.860, 4/3.100, 5/4.340, 6/5.580} {
+    \draw[black!10, line width=0.4pt] (\x,0) -- (\x,4.4);
+    \node[below, font=\scriptsize] at (\x,-0.05) {\cst};
+  }
+  % Axes
+  \draw[black!80, line width=0.7pt] (0,0) rectangle (6.2,4.4);
+  \node[below=4.2mm, font=\footnotesize] at (3.1,0) {Average Cost per Task (Equal Pricing 5/5/5)};
+  \node[rotate=90, anchor=south, font=\footnotesize] at (-0.95,2.2) {Blind Test Accuracy ($n\!=\!760$)};
+
+  % DeOrch CA Tuned: (1.758,52.63),(4.9,62.63),(5.547,64.74),(5.684,65.0),(5.721,65.13)
+  \draw[graftOrange, line width=1.1pt, densely dashed]
+    (0.320,0.398) -- (4.216,2.843) -- (5.018,3.359) -- (5.188,3.422) -- (5.234,3.454);
+  \foreach \p in {(4.216,2.843),(5.018,3.359),(5.188,3.422),(5.234,3.454)} {
+    \fill[graftOrange] \p circle (1.5pt);
+  }
+
+  % Cascade Routing (Tier1+2) (nAUACC=0.6110): (1.758,52.63),(2.545,57.37),(5.241,64.61),(5.400,65.39),(5.571,65.53)
+  \draw[graftGray, line width=1.0pt, dotted]
+    (0.320,0.398) -- (1.295,1.557) -- (4.639,3.326) -- (4.836,3.519) -- (5.048,3.551);
+  \foreach \p in {(1.295,1.557),(4.836,3.519),(5.048,3.551)} {
+    \fill[graftGray] \p circle (1.3pt);
+  }
+
+  % Domain-Bandit: (1.758,52.63),(3.742,62.76),(4.737,65.53),(5.737,65.66)
+  \draw[graftPurple!80, line width=0.95pt, dash dot]
+    (0.320,0.398) -- (2.780,2.875) -- (4.014,3.552) -- (5.254,3.584);
+
+  % Graft Hybrid: (1.758,52.63),(3.341,60.53),(3.416,61.84),(5.559,65.39),(5.713,66.18),(5.87,66.45)
+  \draw[graftTeal, line width=1.15pt]
+    (0.320,0.398) -- (2.283,2.330) -- (2.376,2.650) -- (5.033,3.518) -- (5.224,3.711) -- (5.419,3.777);
+
+  % Graft Auto (#2 nAUACC=0.6195): (1.758,52.63),(3.572,61.97),(4.029,63.29),(4.200,63.82),(5.895,66.84),(6.154,67.24)
+  % x_cm = (cost-1.5)/5.0*6.2, y_cm = (acc-51.0)/18.0*4.4
+  \draw[graftBlue!60!cyan, line width=1.1pt, densely dotted]
+    (0.320,0.398) -- (2.569,2.682) -- (3.136,3.004) -- (3.348,3.134) -- (5.450,3.872) -- (5.771,3.970);
+
+  % Graft Cascade (#1 nAUACC=0.6202): (1.758,52.63),(2.89,59.47),(3.575,61.97),(3.897,62.5),(5.897,66.84),(6.154,67.24)
+  \draw[graftBlue, line width=1.45pt]
+    (0.320,0.398) -- (1.724,2.070) -- (2.573,2.682) -- (2.972,2.811) -- (5.452,3.872) -- (5.771,3.970);
+  \foreach \p in {(1.724,2.070),(2.573,2.682),(2.972,2.811),(5.452,3.872),(5.771,3.970)} {
+    \fill[graftBlue] \p circle (1.9pt);
+  }
+
+  % Single & Fixed Markers
+  \fill[black] (0.320,0.398) circle (2.2pt);
+  \node[right, font=\tiny] at (0.37,0.34) {Base};
+
+  % Single-flash: (5.0, 55.79) -> (4.340, 1.171)
+  \draw[graftRed, line width=0.8pt] (4.340,1.171) +(-2pt,-2pt) -- +(2pt,2pt) +(-2pt,2pt) -- +(2pt,-2pt);
+  \node[right, font=\tiny, color=graftRed] at (4.40,1.15) {S-flash};
+
+  % Single-ds-pro: (5.0, 62.24) -> (4.340, 2.748)
+  \draw[graftRed, line width=0.8pt] (4.340,2.748) +(-2pt,-2pt) -- +(2pt,2pt) +(-2pt,2pt) -- +(2pt,-2pt);
+  \node[below right, font=\tiny, color=graftRed] at (4.38,2.72) {S-ds-pro};
+
+  % Single-glm-5.4: (5.0, 65.66) -> (4.340, 3.584)
+  \draw[graftRed, fill=white, line width=0.9pt] (4.340,3.584) -- +(2.3pt,0) -- +(0,2.3pt) -- +(-2.3pt,0) -- +(0,-2.3pt) -- cycle;
+  \node[above=1.5pt, font=\tiny, color=graftRed] at (3.92,3.62) {\textbf{Single-glm-5.4}};
+
+  % Last-glm-5.4: (5.737, 66.71) -> (5.254, 3.840)
+  \fill[black!70] (5.254,3.840) +(-2pt,-2pt) rectangle +(2pt,2pt);
+  \node[above=0.8pt, font=\tiny, fill=white, inner sep=0.4pt] at (5.22,3.93) {Last-5.4};
+
+  % Highlight Graft top point (6.154, 67.24) -> (5.771, 3.970)
+  \draw[graftBlue, line width=0.8pt] (5.771,3.970) circle (3.5pt);
+  \node[below, font=\tiny, color=graftBlue, fill=white, inner sep=0.6pt] at (5.77,3.56) {\textbf{67.24\%}};
+
+  % Legend box top left (empty white space above all curves & markers)
+  \node[draw=black!35, fill=white, inner sep=1.4pt, anchor=north west, align=left, font=\fontsize{5.3}{6.3}\selectfont] at (0.08,4.32) {
+    \textcolor{graftBlue}{\rule[1.8pt]{6pt}{1.2pt}} Graft Cascade (0.6202)\\
+    \textcolor{graftBlue!60!cyan}{\rule[1.8pt]{6pt}{1.0pt}} Graft Auto (0.6195)\\
+    \textcolor{graftTeal}{\rule[1.8pt]{6pt}{1.0pt}} Graft Hybrid (0.6186)\\
+    \textcolor{graftPurple}{\rule[1.8pt]{6pt}{0.9pt}} Domain-Bandit (0.6184)\\
+    \textcolor{graftGray}{\rule[1.8pt]{6pt}{0.9pt}} Cascade Routing T1+2 (0.6110)\\
+    \textcolor{graftOrange}{\rule[1.8pt]{6pt}{1.0pt}} DeOrch CA Tuned (0.5975)
+  };
+\end{tikzpicture}
+\caption{Equal Commercial Pricing (\texttt{5/5/5})}
+\end{subfigure}
+\caption{\textbf{Accuracy--cost Pareto frontiers on 760 sealed blind tasks} ($c_{\text{ver}}=0.0302$; legend shows nAUACC). \textbf{(a)} Heterogeneous pricing: Graft leads ($0.6471$) and beats both \texttt{Single-glm-5.4} and \texttt{Last-glm-5.4} (\textbf{67.37\% @ 8.49}). \textbf{(b)} Equal pricing: Graft sweeps the top three ranks ($0.6202$--$0.6186$) vs.\ all eight DeOrch variants ($\le 0.6003$).}
+\label{fig:pareto}
+\end{figure*}

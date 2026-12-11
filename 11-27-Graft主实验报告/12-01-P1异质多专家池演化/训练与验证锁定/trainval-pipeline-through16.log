@@ -1,0 +1,27 @@
+2026-12-01T09:50:52.426908+00:00 vllm-start 4 34179
+2026-12-01T09:52:18.455834+00:00 vllm-ready 4
+2026-12-01T09:52:18.455960+00:00 collect-start 4 graft_train smoke
+2026-12-01T09:53:03.444773+00:00 coverage 4 graft_train smoke {'last': 8, 'single': 8} think_unclosed 0 nonempty 16 correct 9
+2026-12-01T09:53:03.444928+00:00 collect-start 4 graft_train full
+2026-12-01T10:03:57.510774+00:00 coverage 4 graft_train full {'last': 398, 'single': 400} think_unclosed 0 nonempty 798 correct 374
+2026-12-01T10:03:57.514291+00:00 collect-start 4 graft_val full
+2026-12-01T10:09:29.574312+00:00 coverage 4 graft_val full {'last': 200, 'single': 200} think_unclosed 0 nonempty 400 correct 196
+2026-12-01T10:09:30.330270+00:00 gpu3-released 0 143427 0
+2026-12-01T10:09:30.487811+00:00 vllm-start 5 62835
+2026-12-01T10:11:34.531314+00:00 vllm-ready 5
+2026-12-01T10:11:34.531466+00:00 collect-start 5 graft_train smoke
+2026-12-01T10:17:08.303120+00:00 coverage 5 graft_train smoke {'last': 8, 'single': 8} think_unclosed 6 nonempty 16 correct 6
+2026-12-01T10:17:08.303277+00:00 collect-start 5 graft_train full
+2026-12-01T10:19:17.629859+00:00 gpu3-released 0 143427 0
+Traceback (most recent call last):
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-tNbcgogF/trainval-pipeline.py", line 143, in <module>
+    main()
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-tNbcgogF/trainval-pipeline.py", line 134, in main
+    run_role(role)
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-tNbcgogF/trainval-pipeline.py", line 126, in run_role
+    collect(role,split,smoke)
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-tNbcgogF/trainval-pipeline.py", line 101, in collect
+    subprocess.run(cmd,cwd=ROOT,env=env_gpu,stdout=file,stderr=subprocess.STDOUT,check=True)
+  File "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/bin/python', '-u', 'collect_specialists.py', '--run', '.', '--source', '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP', '--formal', '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/formal-l8PjuQHI', '--test-file', '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/paired-heldout-9b-s240-98imOOJs/test.jsonl.gz', '--score', '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/smoke-four-domains/score.py', '--role', '5', '--split', 'graft_train', '--workers', '16']' died with <Signals.SIGTERM: 15>.

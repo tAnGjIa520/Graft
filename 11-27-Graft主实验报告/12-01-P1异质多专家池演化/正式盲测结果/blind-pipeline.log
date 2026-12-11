@@ -1,0 +1,18 @@
+2026-12-01T11:58:15.595122+00:00 vllm-start 4 191185
+2026-12-01T11:59:11.614916+00:00 vllm-ready 4
+2026-12-01T11:59:11.615044+00:00 collect-start 4 blind full
+2026-12-01T12:12:29.270737+00:00 coverage 4 blind full {'last': 382, 'single': 385} think_unclosed 0 nonempty 767 correct 325
+2026-12-01T12:12:30.051906+00:00 gpu3-released 0 143427 90
+2026-12-01T12:12:30.184813+00:00 vllm-start 5 210173
+2026-12-01T12:13:32.203492+00:00 vllm-ready 5
+2026-12-01T12:13:32.203617+00:00 collect-start 5 blind full
+2026-12-01T13:07:21.062372+00:00 coverage 5 blind full {'last': 382, 'single': 385} think_unclosed 225 nonempty 767 correct 362
+2026-12-01T13:07:21.787260+00:00 gpu3-released 0 143427 72
+2026-12-01T13:07:21.904799+00:00 vllm-start 6 262981
+2026-12-01T13:07:59.918935+00:00 vllm-ready 6
+2026-12-01T13:07:59.919055+00:00 collect-start 6 blind full
+2026-12-01T13:12:19.193052+00:00 coverage 6 blind full {'last': 382, 'single': 385} think_unclosed 0 nonempty 767 correct 228
+2026-12-01T13:12:19.941203+00:00 gpu3-released 0 143427 100
+2026-12-01T13:12:20.057551+00:00 gpu3-released 0 143427 0
+2026-12-01T13:12:20.058413+00:00 blind-evaluation-start
+2026-12-01T13:13:18.334967+00:00 blind-evaluation-done

@@ -1,0 +1,424 @@
+{
+  "warm_step_seconds": 356.3552775327116,
+  "previous_warm_step_seconds": 419.98534699343145,
+  "saved_vs_historical_seconds": 63.630069460719824,
+  "saved_vs_historical_percent": 15.150545112164352,
+  "same_initial_policy": true,
+  "same_questions": 16,
+  "same_sampled_plan_token_sequences": 110,
+  "same_question_groups_of_8": true,
+  "current": {
+    "step": 1,
+    "seconds": 356.3552775327116,
+    "sampling_seconds": 9.828112794086337,
+    "last_reward_seconds": 331.40021176822484,
+    "update_start_seconds": 331.40203197300434,
+    "clip_adam_verify_seconds": 24.953245559707284,
+    "post_reward_seconds": 24.95506576448679,
+    "overlap_backward_seconds": 26.51053280942142,
+    "group_backward_seconds": 26.51053280942142,
+    "skipped_groups": 5,
+    "valid": 101,
+    "correct": 34,
+    "mean_reward": 0.27421875,
+    "reward_histogram": {
+      "0.0": 94,
+      "1.0": 13,
+      "1.05": 20,
+      "1.1": 1
+    },
+    "group_completion_order": [
+      6,
+      2,
+      7,
+      12,
+      13,
+      8,
+      4,
+      1,
+      11,
+      3,
+      9,
+      5,
+      14,
+      0,
+      15,
+      10
+    ],
+    "trainable_parameters_with_grad": 7615616512,
+    "policy_before": "49f39ef1ef40493346c580955b093afb9727a4bfd202421491f7bdb8ed437876",
+    "policy_after": "a9bc2e39dca3c73e1cb99a53622abaac1223abcb5a7b7a8b4ccd34f90d77fc89",
+    "master_before": "813320264fe5bb577fe5000abc5220e8919cb0aec234e47f2aa041ab488cc0bc",
+    "master_after": "b6fc8802d171474fe4c959e76f85b9fa75ffdef9b0e27a9e7075fbf8e1dcfe1b",
+    "lr": 1.25e-07,
+    "preclip_grad_norm": 2.109375
+  },
+  "grad_validation": {
+    "parameters": 7615616512,
+    "max_advantage_abs_error": 0.0,
+    "live_preclip_norm": 2.109375,
+    "reference_preclip_norm": 2.0625,
+    "postclip_relative_l2": 0.2041335692689696,
+    "postclip_cosine": 0.9790846769451438,
+    "reference_backward_seconds": 76.73607013374567,
+    "reference_microbatches": 32,
+    "reference_updates": 0
+  },
+  "measured_grouped_update_passed_legacy_gradient_check": false,
+  "corrected_mixed_batch_schedule": {
+    "frozen_batch": true,
+    "real_optimizer_steps": 0,
+    "last_reward_seconds": 331.40021176822484,
+    "measured_backward_seconds": 74.85170404426754,
+    "estimated_end_backward_seconds": 343.69786153174937,
+    "estimated_live_step_seconds": 368.65110709145665,
+    "baseline_uses_matching_token_ids_rewards_and_mixed_microbatches": true,
+    "extrapolated_epoch_hours": 25.69211432547205
+  },
+  "corrected_gradient_validation": {
+    "parameters": 7615616512,
+    "max_advantage_abs_error": 0.0,
+    "live_preclip_norm": 2.0625,
+    "reference_preclip_norm": 2.078125,
+    "postclip_relative_l2": 0.01709641251407877,
+    "postclip_cosine": 0.9998860271660432,
+    "reference_backward_seconds": 76.85495596192777,
+    "reference_microbatches": 32,
+    "reference_updates": 0
+  },
+  "corrected_gradient_check_passed": true,
+  "worker_tail_counterfactuals": {
+    "total_calls": 298,
+    "total_completion_tokens": 244819,
+    "gemma_calls": 218,
+    "gemma_completion_tokens": 205602,
+    "calls_at_4096": 23,
+    "slowest": [
+      {
+        "candidate": 81,
+        "domain": "taco",
+        "correct": false,
+        "group": 10,
+        "ready": 331.40021176822484,
+        "calls": [
+          {
+            "worker": 1,
+            "seconds": 107.67283320426941,
+            "tokens": 4096,
+            "depends_on": []
+          },
+          {
+            "worker": 1,
+            "seconds": 80.31452107429504,
+            "tokens": 4096,
+            "depends_on": [
+              0
+            ]
+          },
+          {
+            "worker": 1,
+            "seconds": 67.22331094741821,
+            "tokens": 4096,
+            "depends_on": [
+              0,
+              1
+            ]
+          },
+          {
+            "worker": 1,
+            "seconds": 68.91298794746399,
+            "tokens": 4096,
+            "depends_on": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "candidate": 127,
+        "domain": "dapo",
+        "correct": false,
+        "group": 15,
+        "ready": 259.0252486169338,
+        "calls": [
+          {
+            "worker": 1,
+            "seconds": 108.29807710647583,
+            "tokens": 4096,
+            "depends_on": []
+          },
+          {
+            "worker": 1,
+            "seconds": 81.5966374874115,
+            "tokens": 4096,
+            "depends_on": [
+              0
+            ]
+          },
+          {
+            "worker": 1,
+            "seconds": 67.86624956130981,
+            "tokens": 4096,
+            "depends_on": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "cap_scenarios": [
+      {
+        "intermediate_cap": 3072,
+        "domains": [
+          "taco"
+        ],
+        "affected_trajectories": 9,
+        "affected_correct": 2,
+        "affected_worker_calls": 14,
+        "hypothetical_last_reward_seconds": 267.5975453853607,
+        "hypothetical_worker_wall_saving_seconds": 63.80266638286412,
+        "constraint_at_group": 10,
+        "hypothetical_mixed_step_seconds": 307.7317645139992,
+        "hypothetical_epoch_hours": 21.63082482030822
+      },
+      {
+        "intermediate_cap": 3072,
+        "domains": [
+          "dapo",
+          "logiqa",
+          "musique",
+          "taco"
+        ],
+        "affected_trajectories": 11,
+        "affected_correct": 2,
+        "affected_worker_calls": 17,
+        "hypothetical_last_reward_seconds": 267.5975453853607,
+        "hypothetical_worker_wall_saving_seconds": 63.80266638286412,
+        "constraint_at_group": 10,
+        "hypothetical_mixed_step_seconds": 304.84844070859253,
+        "hypothetical_epoch_hours": 21.43860323328111
+      },
+      {
+        "intermediate_cap": 2048,
+        "domains": [
+          "taco"
+        ],
+        "affected_trajectories": 9,
+        "affected_correct": 2,
+        "affected_worker_calls": 14,
+        "hypothetical_last_reward_seconds": 259.02524852752686,
+        "hypothetical_worker_wall_saving_seconds": 72.37496324069798,
+        "constraint_at_group": 15,
+        "hypothetical_mixed_step_seconds": 298.1062504425645,
+        "hypothetical_epoch_hours": 20.989123882212574
+      },
+      {
+        "intermediate_cap": 2048,
+        "domains": [
+          "dapo",
+          "logiqa",
+          "musique",
+          "taco"
+        ],
+        "affected_trajectories": 16,
+        "affected_correct": 2,
+        "affected_worker_calls": 22,
+        "hypothetical_last_reward_seconds": 203.79487919807434,
+        "hypothetical_worker_wall_saving_seconds": 127.6053325701505,
+        "constraint_at_group": 10,
+        "hypothetical_mixed_step_seconds": 241.04577452130616,
+        "hypothetical_epoch_hours": 17.185092154128682
+      },
+      {
+        "intermediate_cap": 1024,
+        "domains": [
+          "taco"
+        ],
+        "affected_trajectories": 11,
+        "affected_correct": 2,
+        "affected_worker_calls": 18,
+        "hypothetical_last_reward_seconds": 259.02524852752686,
+        "hypothetical_worker_wall_saving_seconds": 72.37496324069798,
+        "constraint_at_group": 15,
+        "hypothetical_mixed_step_seconds": 298.1062504425645,
+        "hypothetical_epoch_hours": 20.989123882212574
+      },
+      {
+        "intermediate_cap": 1024,
+        "domains": [
+          "dapo",
+          "logiqa",
+          "musique",
+          "taco"
+        ],
+        "affected_trajectories": 38,
+        "affected_correct": 12,
+        "affected_worker_calls": 65,
+        "hypothetical_last_reward_seconds": 139.99221301078796,
+        "hypothetical_worker_wall_saving_seconds": 191.40799875743687,
+        "constraint_at_group": 10,
+        "hypothetical_mixed_step_seconds": 186.16369481757283,
+        "hypothetical_epoch_hours": 13.526286840546462
+      }
+    ],
+    "assumption": "Frozen log projection. Call duration scales linearly with generated length. Downstream answers, contention, throughput and time spent grading are held fixed. Each final worker keeps its original limit of 4096 tokens."
+  },
+  "estimated_wait_all_then_backward_seconds": 433.0895274616778,
+  "estimated_savings_vs_matched_barrier_seconds": 76.73424992896616,
+  "estimated_savings_vs_matched_barrier_percent": 17.717872417442848,
+  "reconstruction": "current last real reward + measured shuffled whole-batch backward replay (same tokens and rewards) + current timed clip, AdamW and verification",
+  "active_groups_finished_before_last_reward": 11,
+  "first_nonzero_backward_seconds": 1.8548300713300705,
+  "groups_ready_within_100s": 9,
+  "worker_call_count": 298,
+  "previous_worker_call_count": 315,
+  "worker_completion_tokens": 244819,
+  "previous_worker_completion_tokens": 262708,
+  "worker_prompt_tokens": 543904,
+  "api_retry_events": 0,
+  "slowest_trajectory": {
+    "candidate": 81,
+    "task_id": "BAAI/TACO:train:0:127",
+    "domain": "taco",
+    "calls": [
+      {
+        "worker": 1,
+        "completion_tokens": 4096,
+        "seconds": 107.67283320426941
+      },
+      {
+        "worker": 1,
+        "completion_tokens": 4096,
+        "seconds": 80.31452107429504
+      },
+      {
+        "worker": 1,
+        "completion_tokens": 4096,
+        "seconds": 67.22331094741821
+      },
+      {
+        "worker": 1,
+        "completion_tokens": 4096,
+        "seconds": 68.91298794746399
+      }
+    ]
+  },
+  "previous_correct": 33,
+  "old_reward": "correctness only",
+  "new_reward": "correctness + within-trajectory model diversity",
+  "natural_length_worker_ab": {
+    "paired_requests": 96,
+    "concurrency": 48,
+    "streaming_seconds": 160.80940277129412,
+    "buffered_seconds": 153.80811627022922,
+    "saved_seconds": 7.001286501064897,
+    "saved_percent": 4.353779306687833,
+    "streaming_completion_tokens": 90742,
+    "buffered_completion_tokens": 98651,
+    "identical_outputs": 60,
+    "equal_token_counts": 64,
+    "workers": {
+      "2": 24,
+      "0": 3,
+      "1": 69
+    },
+    "blocks": [
+      {
+        "block": 0,
+        "stream": true,
+        "seconds": 81.19028716906905
+      },
+      {
+        "block": 0,
+        "stream": false,
+        "seconds": 73.97104334831238
+      },
+      {
+        "block": 1,
+        "stream": false,
+        "seconds": 79.83707292191684
+      },
+      {
+        "block": 1,
+        "stream": true,
+        "seconds": 79.61911560222507
+      }
+    ]
+  },
+  "fixed_length_worker_ab": {
+    "paired_requests": 96,
+    "concurrency": 48,
+    "streaming_seconds": 46.97301164455712,
+    "buffered_seconds": 42.88305504247546,
+    "saved_seconds": 4.0899566020816565,
+    "saved_percent": 8.707035080122584,
+    "streaming_completion_tokens": 49251,
+    "buffered_completion_tokens": 49251,
+    "identical_outputs": 55,
+    "equal_token_counts": 96,
+    "workers": {
+      "2": 24,
+      "1": 69,
+      "0": 3
+    },
+    "blocks": [
+      {
+        "block": 0,
+        "stream": true,
+        "seconds": 26.410154657438397
+      },
+      {
+        "block": 0,
+        "stream": false,
+        "seconds": 20.14705826714635
+      },
+      {
+        "block": 1,
+        "stream": false,
+        "seconds": 22.735996775329113
+      },
+      {
+        "block": 1,
+        "stream": true,
+        "seconds": 20.56285698711872
+      }
+    ]
+  },
+  "sampler_sync": {
+    "synced_checkpoint": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/timing-overlap-7b-16x8-791520312/update/policy-step-1",
+    "sync_trials": [
+      {
+        "export_seconds": 13.453900035470724,
+        "reload_and_prefix_reset_seconds": 2.9350430872291327,
+        "total_seconds": 16.388943122699857
+      },
+      {
+        "export_seconds": 14.158209579065442,
+        "reload_and_prefix_reset_seconds": 2.8784250617027283,
+        "total_seconds": 17.03663464076817
+      },
+      {
+        "export_seconds": 13.882186384871602,
+        "reload_and_prefix_reset_seconds": 2.9184239488095045,
+        "total_seconds": 16.800610333681107
+      }
+    ],
+    "median_sync_seconds": 16.800610333681107,
+    "verified_prompts": 16,
+    "epoch_questions": 3840,
+    "questions_per_step": 16,
+    "epoch_steps": 240,
+    "inter_step_syncs": 239,
+    "extrapolated_training_seconds": 89540.61247760057,
+    "repeatable_base": false,
+    "repeatable_updated": true,
+    "prompts_with_changed_logprobs": 16
+  },
+  "cluster_run": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/timing-overlap-7b-16x8-791520312",
+  "training_entry": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/exp1_7b/train.py",
+  "checkpoint": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/timing-overlap-7b-16x8-791520312/update/policy-step-1",
+  "timing_scope": "live sampling through one AdamW including weight-change verification; startup, checkpoint export, diagnostic replay and worker A/B excluded"
+}

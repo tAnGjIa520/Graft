@@ -1,0 +1,16 @@
+{"step": 1, "group": 6, "task_id": "2hop__144708_58128", "ready": 3.843197910115123, "zero_advantages": false}
+{"step": 1, "group": 2, "task_id": "3hop1__667316_145054_47459", "ready": 5.662648497149348, "zero_advantages": true}
+{"step": 1, "group": 7, "task_id": "2hop__129642_607800", "ready": 6.059717716649175, "zero_advantages": false}
+{"step": 1, "group": 12, "task_id": "logiqa-en-train-7087", "ready": 18.481662398204207, "zero_advantages": false}
+{"step": 1, "group": 13, "task_id": "4hop3__21483_551941_473969_24137", "ready": 24.396659526973963, "zero_advantages": true}
+{"step": 1, "group": 8, "task_id": "logiqa-en-train-2573", "ready": 25.740756705403328, "zero_advantages": false}
+{"step": 1, "group": 1, "task_id": "logiqa-en-train-1330", "ready": 34.707559587433934, "zero_advantages": false}
+{"step": 1, "group": 4, "task_id": "logiqa-en-train-881", "ready": 41.87893357500434, "zero_advantages": true}
+{"step": 1, "group": 11, "task_id": "BAAI/TACO:train:0:295", "ready": 76.03191698342562, "zero_advantages": false}
+{"step": 1, "group": 3, "task_id": "dapo:8b313ff9-0a61-4766-b733-9e0c19d2e5cc", "ready": 78.53885438479483, "zero_advantages": false}
+{"step": 1, "group": 15, "task_id": "dapo:8fda4ad8-1e67-440a-b1f9-55aeb2b91365", "ready": 118.04159158095717, "zero_advantages": true}
+{"step": 1, "group": 9, "task_id": "dapo:ee45cab4-dfb0-41be-8500-1341fe232f5e", "ready": 139.28663682937622, "zero_advantages": false}
+{"step": 1, "group": 5, "task_id": "dapo:27bdd688-139c-4922-992d-68e2c339fe88", "ready": 165.55883514508605, "zero_advantages": false}
+{"step": 1, "group": 0, "task_id": "BAAI/TACO:train:0:66", "ready": 203.02662351354957, "zero_advantages": false}
+{"step": 1, "group": 14, "task_id": "BAAI/TACO:train:0:313", "ready": 262.4744419734925, "zero_advantages": false}
+{"step": 1, "group": 10, "task_id": "BAAI/TACO:train:0:127", "ready": 330.7019786965102, "zero_advantages": true}

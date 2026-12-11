@@ -1,0 +1,70 @@
+{
+  "step_seconds": 419.98534699343145,
+  "live_planner_sampling_seconds": 2.0473210774362087,
+  "live_sampling_through_reward_seconds": 332.93761419691145,
+  "post_reward_optimization_seconds": 87.04773279652,
+  "first_worker_started_before_last_plan_seconds": 1.2688229084014893,
+  "step_count": 1,
+  "unique_questions": 16,
+  "candidates_per_question": 8,
+  "total_candidates": 128,
+  "dataset_question_ids": [
+    "BAAI/TACO:train:0:66",
+    "logiqa-en-train-1330",
+    "3hop1__667316_145054_47459",
+    "dapo:8b313ff9-0a61-4766-b733-9e0c19d2e5cc",
+    "logiqa-en-train-881",
+    "dapo:27bdd688-139c-4922-992d-68e2c339fe88",
+    "2hop__144708_58128",
+    "2hop__129642_607800",
+    "logiqa-en-train-2573",
+    "dapo:ee45cab4-dfb0-41be-8500-1341fe232f5e",
+    "BAAI/TACO:train:0:127",
+    "BAAI/TACO:train:0:295",
+    "logiqa-en-train-7087",
+    "4hop3__21483_551941_473969_24137",
+    "BAAI/TACO:train:0:313",
+    "dapo:8fda4ad8-1e67-440a-b1f9-55aeb2b91365"
+  ],
+  "correct": 33,
+  "valid": 106,
+  "mixed_groups": 11,
+  "grad_norm": 1.9921875,
+  "lr": 1.25e-07,
+  "policy_changed": true,
+  "fp32_master_changed": true,
+  "trainable_parameters_with_grad": 7615616512,
+  "worker_calls": 315,
+  "models": {
+    "mistralai/Devstral-Small-2-24B-Instruct-2512": {
+      "calls": 5,
+      "peak_inflight": 2,
+      "length_stops": 0
+    },
+    "google/gemma-3-27b-it": {
+      "calls": 226,
+      "peak_inflight": 52,
+      "length_stops": 24
+    },
+    "Qwen/Qwen3-32B": {
+      "calls": 84,
+      "peak_inflight": 22,
+      "length_stops": 2
+    }
+  },
+  "gemma_deployment_probe": {
+    "model": "google/gemma-3-27b-it",
+    "port": 18102,
+    "max_num_seqs": 64,
+    "burst_succeeded": 64,
+    "burst_submitted": 64,
+    "observed_peak_running": 64,
+    "seconds": 3.3566324915736914
+  },
+  "prior_16x16_gemma32_seconds": 589.481307471171,
+  "saved_seconds_vs_prior": 169.49596047773957,
+  "reduction_pct_vs_prior": 28.75340716143554,
+  "policy_checkpoint": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/one-step-qwen25-b128-gemma64-093541/update/policy-step-1",
+  "cluster_run": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/one-step-qwen25-b128-gemma64-093541",
+  "timing_scope": "Uninterrupted live step timer: sampling, asynchronous worker execution, grading, backward, AdamW, weight verification. Model/service startup and checkpoint export excluded. Prior measurement summed warm phases with pre-generated plans. Batch size, scheduling and Gemma limit changed together."
+}

@@ -1,0 +1,40 @@
+2026-12-01T06:51:40Z start acquire --split graft_train
+[transformers] The tokenizer you are loading from '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[transformers] The tokenizer you are loading from '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[transformers] The tokenizer you are loading from '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[transformers] The tokenizer you are loading from '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[transformers] The tokenizer you are loading from '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Traceback (most recent call last):
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP/run.py", line 136, in <module>
+    main()
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP/run.py", line 128, in main
+    acquire(root, args.split, args.workers)
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP/run.py", line 47, in acquire
+    values = list(pool.map(partial(cached_feature, directory, version, client, extraction=extract), rows))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP/telemetry.py", line 265, in cached_feature
+    value = extraction(client, row)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP/telemetry.py", line 180, in tier2
+    role, ids, positions, ans, method = prompt_inputs(row)
+                                        ^^^^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP/telemetry.py", line 92, in prompt_inputs
+    tok = tokenizer(role)
+          ^^^^^^^^^^^^^^^
+  File "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP/telemetry.py", line 85, in tokenizer
+    from transformers import AutoTokenizer
+ImportError: cannot import name 'AutoTokenizer' from 'transformers' (/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/lib/python3.11/site-packages/transformers/__init__.py)

@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,inconsolata,graphicx}
+\usepackage{amsmath,amssymb,booktabs}
+
+\title{Graft: Adapting Trained LLM Orchestrators to Evolving Model Pools without Regression}
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+When a new worker model becomes available, how can a trained orchestrator learn where to use it while retaining its experience with task decomposition and information sharing?
+In a preliminary pool-expansion experiment, a Conductor policy used the new worker in 223 of 3,200 training workflows. Accuracy on a fixed set of 16 questions remained at 8/16 after 50 additional updates.
+We propose Graft, which freezes the orchestrator and learns to revise the worker assignments in its plans. Paired executions measure how changing one assignment affects final task utility. These measurements initialize a residual policy that can subsequently learn interactions among multiple substitutions. A separate certification set determines whether to deploy the resulting policy or retain the baseline. We describe the conditions for this decision to control regression in expected utility and an evaluation for testing adaptation at a fixed worker-call budget.
+\end{abstract}
+
+\section{Introduction}
+
+Systems built on large language models (LLMs) can tackle complex tasks in two ways. In a single-agent system, one agent interprets the task, plans its approach, calls tools, and carries out the plan. Improvements to the underlying model and its reasoning can therefore benefit the entire system. In a multi-agent system, several agents divide the work, check one another's outputs, and combine their findings. These agents may share a model or use different models with complementary capabilities. In a heterogeneous system, an orchestrator decides how to decompose the task, which model should execute each step, and which intermediate results each worker can read.
+
+Learning to make these decisions can pay off. On SWE-bench Pro, the Fugu report gives a resolution rate of 73.7\% for Fugu-Ultra and 69.2\% for the strongest individual model in its comparison, Opus 4.8 \citep{fugu}. Fugu-Ultra builds on Conductor \citep{conductor}, a language model that writes a workflow before the workers execute it. Each step names a subtask, a worker, and a list of earlier outputs the worker can access. The orchestrator learns all three decisions from the outcome of the completed workflow.
+
+What happens when the worker pool changes? Conductor identifies workers by anonymous IDs. A new ID tells the policy that it has another option, but gives it little evidence about when that option is valuable. Consider a plan that asks one worker to locate a pagination bug, another to fix it, and a third to test the fix. The division of work and the flow of evidence may still be appropriate after a new coding model arrives. The decision worth revisiting may be as narrow as who writes the patch. Historical logs identify places to try that substitution, but contain no outcomes for the new worker there.
+
+We propose to reuse the original workflow and spend the adaptation budget on such decisions. Graft branches from a shared execution prefix, changes one assignment, and measures the difference in final utility. These comparisons initialize a small residual policy. A subsequent reinforcement learning (RL) stage can test combinations of substitutions. Before deployment, an independent paired evaluation determines whether the revised policy has enough evidence of benefit to replace the original one. Our empirical starting point is a diagnostic of direct continued training. The sample efficiency and deployment performance of Graft are questions for the proposed comparison.
+
+\section{Background and Motivation}
+\paragraph{Three ways to organize a repair.}
+For the pagination task, Conductor plans the complete workflow in advance. Fugu can select one model per round, using the history available in that round. Fugu-Ultra plans a workflow whose workers can each take multiple tool-using steps and use agent memory \citep{fugu}. These are illustrative execution patterns. Our unit of adaptation is one planned workflow.
+
+\paragraph{Training the orchestrator.}
+Conductor samples several workflows for each training question and executes them with frozen workers. Its reward is 0 for an unparseable workflow, 0.5 for a valid workflow with an incorrect answer, and 1 for a valid workflow with a correct answer \citep{conductor}. Group relative policy optimization (GRPO) standardizes rewards within each question's group \citep{grpo}. Groups with identical rewards give no relative preference signal. The final reward provides indirect supervision for decomposition, assignment, and information sharing.
+
+\paragraph{A pool-expansion diagnostic.}
+We trained Qwen2.5-7B-Instruct as the orchestrator using full-parameter GRPO. For the first 50 updates the workers were Qwen3-Coder-30B-A3B (ID 0), Gemma-3-27B-IT (ID 1), and Qwen3-32B (ID 2). At update 51 we added glm-5.3-flash (ID 3) and continued through update 100. Training used 220 MMLU questions and 220 RLPR questions. Each update sampled four questions and 16 workflows per question.
+
+Of the 3,200 workflows sampled after expansion, 223 included GLM (6.97\%); the other 2,977 used only original workers. The denominator here is workflows: a workflow counts once even if several steps use GLM. On the fixed evaluation set, the original and expanded policies each solved eight questions (Table~\ref{tab:probe}). Removing GLM from the final checkpoint reduced the count to seven. With only 16 questions, these counts leave the size and direction of any population accuracy change unresolved.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Policy and available pool & Correct & Accuracy \\
+\midrule
+Update 50, original pool & 8/16 & 50.00\% \\
+Update 100, expanded pool & 8/16 & 50.00\% \\
+Update 100, GLM removed & 7/16 & 43.75\% \\
+\bottomrule
+\end{tabular}
+\caption{Fixed-set evaluation of continued GRPO. The last row changes the available workers at inference using the update-100 weights.}
+\label{tab:probe}
+\end{table}
+
+The old assignments were already concentrated. During updates 41--50, Gemma appeared in about 99\% of workflows and Qwen3-Coder in about 0.5\%. Counting individual steps, Gemma and Qwen3-32B accounted for roughly 66\% and 34\%, respectively. Low adoption after expansion motivates a substitution experiment: at which of the old policy's decisions would GLM actually have improved the outcome?
+
+\paragraph{Design rationale.}
+Residual policy learning retains a working controller and learns corrections \citep{residual}. Two-stage learning to defer freezes a predictor and learns when to hand a case to another expert \citep{defer,multiple}. Here a handoff changes one worker in a larger computation. Its value depends on the final answer and the cost of downstream work. Safe policy improvement motivates retaining an executable baseline where the evidence for a change is insufficient \citep{safe}. We use these ideas to design the adaptation procedure below.
+
+\section{Graft}
+\subsection{Structure-preserving adaptation}
+Let $x$ be the task and $H$ any frozen history from earlier rounds. The old orchestrator $\pi_{\rm old}$ draws a workflow $\tau=(\sigma,a)$ over worker pool $W$. The structure $\sigma$ specifies $K$ subtasks and their access lists; $a=(a_1,\ldots,a_K)$ assigns workers to those subtasks. An execution yields utility $U=R-\lambda C$ for task reward $R$ and call cost $C$.
+When $W'=W\cup\{D\}$, the frozen orchestrator still sees the old pool. A policy $g$ reads its complete plan and replaces selected assignments with eligible candidates. A decision point $z_k=(x,H,\tau,k)$ contains only information available before execution. Both policies use the same workflow, either decoded greedily or sampled once and shared.
+
+Write $J(g)$ for expected utility under the deployment distribution. The objective is to maximize $J$ over assignment policies while ensuring that the policy selected for deployment has $J(\hat g)\ge J(\pi_{\rm old})$ with probability at least $1-\delta$ over certification data. The structure, subtask texts, and access lists are fixed. At step $k$, the residual chooses from the default $a_k$ and a candidate set $\mathcal C_k$. With temperature $\alpha>0$, its distribution is
+\begin{equation}
+ \pi_\theta(j\mid z_k)\propto
+ \exp\!\left((b(j)+r_\theta(z_k,j))/\alpha\right).
+ \label{eq:policy}
+\end{equation}
+The default has $b(a_k)=r_\theta(z_k,a_k)=0$. Each candidate starts with $b(j)=-c$ for $c>0$. This finite bias provides support for a new worker to which the old policy assigns zero probability. With one candidate, its probability is $\operatorname{sigmoid}((r_\theta-c)/\alpha)$. A zero residual recovers the default under greedy deployment.
+
+\subsection{Paired substitution supervision}
+Our first target is the conditional expected utility gain $\Delta_j(z_k)$ from changing only $a_k$ to $j$. Execute the default workflow and save the state immediately before each step. At a selected step, restore that state, substitute the candidate, and execute the affected suffix. For $L$ paired repetitions, the observed gain is
+\begin{equation}
+ \widehat\Delta_j(z_k)=\frac{1}{L}\sum_{\ell=1}^{L}
+ \left[U_\ell(a_{k\to j})-U_\ell(a)\right],
+ \label{eq:pair}
+\end{equation}
+where $a_{k\to j}$ denotes the complete assignment vector with one edit. A pair shares a realized prefix. Across prefixes the regression target averages over execution randomness. Save the task, plan, step, candidate, features, utilities, and costs of both branches. An existing baseline execution can supply the default side if its state and execution conditions match.
+
+With text-only workers, cache previous outputs and rerun the changed step and its transitive dependents. With a shared tool environment, restore the environment as well and rerun the entire suffix unless independence can be established. A deterministic environment can be reconstructed by replaying recorded tool calls. The same procedure fails when unrecorded external state affects the replay.
+
+We prioritize tasks with intermediate baseline success rates, discard invalid workflows, and sample one or two steps uniformly per task in the first round. At 10--20\% of sampled decisions, independently execute the default suffix twice from the same snapshot. With comparable branch variances, these A/A differences estimate observation noise through $\hat\sigma_\varepsilon^2\simeq\operatorname{Var}(A-A')/L$. When execution is nearly deterministic, one pair per decision allows broader coverage.
+
+\subsection{Supervised warm start}
+For each candidate $j$, regress $\widehat\Delta_j$ on frozen features $\phi(z_k)$. These include task and subtask embeddings, the step index, workflow length, final-step indicator, dependencies, default worker ID, its ID-token log probability, and optionally prior-round history. Worker outputs are unavailable when assignments are chosen. With a Gaussian prior of variance $\sigma_0^2$ and observation variance $\hat\sigma_\varepsilon^2$, Bayesian linear regression on feature matrix $\Phi$ and labels $y$ gives
+\begin{align}
+ S_j^{-1} &= \sigma_0^{-2}I+
+             \hat\sigma_\varepsilon^{-2}\Phi^\top\Phi,\nonumber\\
+ m_j &= \hat\sigma_\varepsilon^{-2}S_j\Phi^\top y,\nonumber\\
+ \mu_j &= m_j^\top\phi,\qquad
+ \sigma_j^2=\phi^\top S_j\phi .
+ \label{eq:warm}
+\end{align}
+After the uniform sampling round, prioritize decisions with small $|\mu_j|/\sigma_j$ and refit until the supervision budget is exhausted. Initialize $r_{\theta_0}=c+\mu_j$ so that a single candidate with positive estimated gain has probability above one half. Regression retains effect magnitude and uncertainty, which a binary imitation target discards.
+
+\subsection{Residual reinforcement learning}
+Single-edit labels do not capture interactions: a new worker may change a file in a way that alters the value of a later substitution. Selecting the largest of several noisy predictions can also yield an optimistic estimate. We therefore sample complete assignment rewrites $a'$ and observe their joint utility. Define
+\begin{align}
+ A(a',a)&=U(x,\tau,a')-U(x,\tau,a),\nonumber\\
+ \mathcal K(\theta)&=\mathbb E\!\sum_k
+ D_{\rm KL}(\pi_\theta(\cdot\mid z_k)\,\|\,\pi_{\theta_0}(\cdot\mid z_k)).
+ \nonumber
+\end{align}
+We maximize $\mathbb E[A(a',a)]-\beta_{\rm KL}\mathcal K(\theta)$, with $\tau$ drawn from frozen $\pi_{\rm old}$ and $a'$ drawn from the residual. For $G$ rewrites of one workflow, the policy-gradient contribution before regularization is
+\begin{equation}
+ \frac{1}{G}\sum_{i=1}^{G}A(a'_i,a)\sum_{k=1}^{K}
+ \nabla_\theta\log\pi_\theta(a'_{i,k}\mid z_k).
+\end{equation}
+Each rewrite shares the default baseline. Unchanged assignments have zero paired gain and require no additional execution. For a changed assignment, fork at the first edited step. A clipped importance ratio can support several updates on the same expensive executions.
+
+The residual adds a small multilayer perceptron (MLP) to the initialized linear head. Its output layer starts at zero. Sampling proceeds in step order, so features can indicate which earlier assignments have already changed. All assignments are still decided before workers run. Early exploration may draw a single linear weight vector per candidate and workflow from $\mathcal N(m_j,S_j)$, then transition to sampling from the learned policy.
+
+\subsection{Gating and independent certification}
+At deployment, choose the highest-scoring candidate $j$ at each step if $b(j)+r_\theta(z_k,j)>\tau_0$; otherwise keep $a_k$. Multiple edits are allowed. Select $\tau_0$ and the cost weight on validation tasks, then fix the candidate policy. The learned margin after RL has no posterior confidence interpretation.
+
+Use a fresh set of tasks sampled independently from the deployment distribution. On each task share the original plan and decide whether a substitution occurs before execution. For an edited task, execute both assignments and record the paired difference $d$. Let $p$ be the probability of editing a task. Identical assignments can share the entire execution, so their difference is zero and
+\begin{equation}
+ J(g)-J(\pi_{\rm old})=p\,\mathbb E[d\mid\mathrm{edit}].
+ \label{eq:conditional}
+\end{equation}
+Assume a fixed utility scale for which $d\in[-1,1]$. On the $n_s$ edited tasks, let $\bar d_s$ and $V_s$ be the sample mean and variance. For $n_s\ge2$ the empirical Bernstein and Hoeffding lower bounds, each with failure probability $\delta/2$, are
+\begin{align}
+ B_{\rm E}&=\bar d_s-\sqrt{\frac{2V_s\ln(4/\delta)}{n_s}}
+                  -\frac{14\ln(4/\delta)}{3(n_s-1)},\nonumber\\
+ B_{\rm H}&=\bar d_s-\sqrt{\frac{2\ln(2/\delta)}{n_s}}.
+ \label{eq:bounds}
+\end{align}
+The first bound uses the empirical Bernstein inequality of \citet{bernstein}. Deploy $g$ if $\max(B_{\rm E},B_{\rm H})\ge0$; retain the baseline if evidence is insufficient. Certification data are used once.
+
+\subsection{Optional consolidation}
+After repeated pool changes, the original representation can become stale, and a fixed plan can prevent a stronger worker from solving a task in fewer steps. To consolidate the residual into one orchestrator, initialize a student with $\pi_{\rm old}$ and list $W'$ in its prompt. Conductor emits worker IDs before subtask texts, so the residual cannot score an ID as the student is generating it. Instead, sample a complete student workflow, apply the gate, then train on the rewritten IDs. This adapts the on-policy distillation principle of \citet{opd}.
+
+Let $I$ contain the worker-ID positions, $y_t$ denote the rewritten token, $s_t$ the original student prefix, and $\tilde s_t$ the prefix with new IDs mapped back to original ones. With $P_t=\pi_{\rm old}(\cdot\mid\tilde s_t)$, the loss on student-sampled plans is
+\begin{align}
+ \mathcal L=\mathbb E\bigg[
+ &-\sum_{t\in I}\log\pi_\psi(y_t\mid s_t)\nonumber\\
+ &+\sum_{t\notin I}D_{\rm KL}
+       (P_t\,\|\,\pi_\psi(\cdot\mid s_t))\bigg].
+\end{align}
+This step uses teacher and student forward passes without worker calls. The resulting student requires its own certification before serving as the baseline for another pool change.
+
+\section{Theoretical Analysis}
+\paragraph{Selection lock-in (local approximation).}
+Consider one worker-ID position, with probability $u=\pi(D)$ and logit $z_D$. GRPO's within-group standardized advantages sum to zero. The score for $z_D$ in one group thus reduces to $\sum_i\hat A_i\mathbf 1[a_i=D]$. Let $q$ denote the fraction of groups with varying rewards. Under a local approximation that treats the candidate sampling frequency in informative groups as $u$, write $\bar A_D$ for its average informative advantage. Holding competing logits fixed and ignoring clipping, the expected logit change scales as $\eta Gq u\bar A_D$. Since $\partial u/\partial z_D=u(1-u)$, growth at small $u$ scales as $u^2$. For approximately constant positive $q\bar A_D$, the time to escape a small initial probability $u_0$ scales as
+\[
+ t_{\rm escape}\approx (\eta Gq\bar A_D u_0)^{-1}.
+\]
+This is a diagnostic approximation for one position, not a convergence rate for full-network GRPO. In the expansion diagnostic, GLM was unused in the update-50 evaluation when offered directly, and roughly 30\% of post-expansion groups had varying rewards, with the fraction declining. Changing the IDs in prompt examples or increasing sampling temperature would test the role of the initial probability. Direct paired sampling can probe the new worker even when $u_0$ is zero. For paired standard deviation $s$, detecting a gain $\Delta$ requires on the order of $(z_{1-\gamma}s/\Delta)^2$ pairs at a fixed testing threshold.
+
+\paragraph{Non-regression under certification.}
+Fix $g$ before certification. Suppose certification tasks are independent draws from the deployment distribution, the shared plan and edit decision precede worker execution, and paired differences are bounded as above. Conditional on the number of edited tasks, their differences are samples from the distribution given an edit. By a union bound, with probability at least $1-\delta$ both lower bounds in Eq.~\ref{eq:bounds} hold. If the candidate passes, Eq.~\ref{eq:conditional} gives $J(g)\ge J(\pi_{\rm old})$. Otherwise the baseline is deployed. The guarantee concerns expected utility and the complete selection procedure; it does not imply that each rewritten task improves.
+
+\paragraph{Certification cost.}
+Write $\bar g=\mathbb E[d\mid\mathrm{edit}]$. With $N$ certification tasks, $n_s\approx pN$. Comparing the expected gain with the single-bound Hoeffding penalty gives the planning rule $p\bar g^2 N\gtrsim 2\ln(1/\delta)$. For $p=0.1$, $\bar g=0.3$, and $\delta=0.05$, this gives roughly 670 tasks before allowance for splitting the error budget or sampling variability. On validation data, seek a high overall gain $p\bar g$ at an edit rate and conditional gain that the available certification budget can resolve.
+
+\section{Proposed Evaluation}
+The central comparison is Graft versus continued GRPO on the expanded pool, starting from the same trained orchestrator and using the same worker-call budget. Report accuracy on the same held-out questions, task utility, workflow-level adoption, step-level worker use, and worker calls spent in supervision, A/A controls, residual RL, and certification. Include the unchanged orchestrator, whole-question soft-label supervised fine-tuning, and a two-stage deferral head without gating or certification.
+
+A supervised-only variant uses the lower-confidence gate $\mu_j-\beta\sigma_j>\tau_0$ and permits at most one edit. Comparing it with Graft tests the extra value of residual RL. Zero-initialized residual RL tests the lock-in hypothesis. A binary imitation warm start tests whether the magnitude of the paired gain matters. Restricting RL to one edit tests interactions between assignments. These comparisons are proposed experiments; Table~\ref{tab:probe} reports the continued-training diagnostic only.
+
+\section*{Limitations}
+Graft can change which worker executes a step while preserving a poor decomposition. Its paired labels require reproducible prefixes; shared external state may prevent faithful branching. Low baseline success alone cannot establish that substitution has no value, and prioritizing intermediate difficulty may miss gains elsewhere. The certification argument is conditional on bounded utility, independent tasks, a fixed candidate policy, and a deployment distribution represented by the certification set. It covers one pool change. It does not extend automatically to distribution shift, repeated policy selection on the same tasks, or a distilled student. The pilot is small, and end-to-end gains in accuracy and adaptation speed remain to be measured.
+
+\bibliography{graft}
+
+\appendix
+\section{Method Details}
+\paragraph{Other pool changes.}
+For removal, mask the retired ID during decoding so the original orchestrator writes subtasks for available workers. This executable masked policy is the comparison baseline. When the retired worker was dominant, preserving structure may itself be too restrictive. For replacement, select a default on validation tasks: use the successor for assignments to the retired worker, or use the masked policy. For drift under a fixed ID, recollect paired labels involving that worker. For successive changes, retire obsolete candidate heads and certify each new policy against its current executable baseline.
+
+\paragraph{Branching and sampling.}
+Store files, preceding outputs, and tool history before the edited step. Test that mutations in one branch cannot affect another. For text-only steps with no path to the final output, skip the branch when only final-answer reward matters. Prefer tasks with estimated default success between 20\% and 80\% during initial collection. Split by task so that decisions from the same question never cross training, validation, and certification sets. As a budget illustration, 600 complete defaults plus two half-workflow suffixes per task amount to about 1,200 full executions before A/A controls, residual RL, and certification.
+
+\paragraph{Noise and representation.}
+Estimate A/A variance separately by decision type if the noise is strongly heterogeneous. An alternative fits two logistic heads for success under the default and candidate workers and uses the probability difference, with Laplace or bootstrap uncertainty. For the linear head, fit dimensionality reduction on training data alone. Candidate inputs include about 32 dimensions per task or subtask embedding and about eight structural features. An optional 32--64 dimensional projection of the frozen orchestrator state uses the final token of the subtask after prefilling the complete plan. The ID-token state precedes the subtask and cannot encode its text. A two-layer MLP with 256 hidden units is one residual architecture. Select the prior variance by cross-validation or marginal likelihood. With $c/\alpha=5$, a zero-initialized residual samples the new worker about 0.7\% of the time at a binary decision.
+
+\paragraph{Validation and certification size.}
+Grid-search $\lambda$ and $\tau_0$ on validation tasks, recording accuracy, cost, and edit rate. At $\delta=0.05$ the Hoeffding penalty in Eq.~\ref{eq:bounds} is approximately 0.19 for 200 edited tasks and 0.12 for 500. The total task count needed for a given number of edited tasks depends inversely on $p$.
+
+\paragraph{Consolidation details.}
+In JSON workflows, rewrite the value of each selected worker field. Successful baseline episodes can receive more weight during distillation. If the consolidated student fails fresh certification, retain the certified two-stage policy. Subsequent KL-constrained RL could relax the frozen workflow structure, but would produce another policy requiring evaluation.
+
+\paragraph{Additional ablations.}
+Replace the paired baseline with a group mean, remove the KL term, or replace posterior sampling with fixed-temperature exploration. Compare margin gating, supervised confidence gating, and certification without a gate. Compare linear and logistic heads on prediction error, interval coverage, and gains and losses at equal edit rates; 16 repeated pairs per decision on a separate subset can provide a reference estimate. Vary text features, encoder size, and access to orchestrator hidden states. Match greedy or sampled baseline decoding to the evaluated policy and examine the effect of collecting sampled plans for greedy deployment.
+
+\paragraph{Residual RL budget.}
+Cap worker calls per task and charge reruns from the first changed step. The default utility is independent of residual parameters; positive covariance between branches can reduce variance. Per-workflow sampling count $G$, learning rate, KL weight, clipping range, number of reuse epochs, and the transition from posterior exploration to policy sampling are hyperparameters for validation.
+\end{document}

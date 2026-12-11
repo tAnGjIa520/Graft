@@ -1,0 +1,13 @@
+2026-12-01T06:54:07Z start acquire --split graft_train
+[transformers] The tokenizer you are loading from '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+2026-12-01T06:56:45Z done acquire --split graft_train
+2026-12-01T06:56:45Z start acquire --split graft_val
+[transformers] The tokenizer you are loading from '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+2026-12-01T06:58:09Z done acquire --split graft_val
+2026-12-01T06:58:09Z start fit
+2026-12-01T06:58:10Z done fit
+2026-12-01T06:58:10Z start acquire --split blind
+[transformers] The tokenizer you are loading from '/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+2026-12-01T07:01:12Z done acquire --split blind
+2026-12-01T07:01:12Z start blind
+2026-12-01T07:01:13Z done blind

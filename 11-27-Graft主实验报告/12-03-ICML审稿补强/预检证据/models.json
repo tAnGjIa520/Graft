@@ -1,0 +1,67 @@
+{
+  "planner": {
+    "name": "conductor-7b",
+    "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200",
+    "devices": [
+      3
+    ],
+    "thinking_option": false
+  },
+  "old": [
+    {
+      "name": "qwen3-coder",
+      "path": "/mnt/shared-storage-user/gpfs2-shared-public/huggingface/hub/models--Qwen--Qwen3-Coder-30B-A3B-Instruct/snapshots/d4add6db775e2ab1471d0dfcd5cd80cc4c541ad7",
+      "devices": [
+        0
+      ],
+      "thinking_option": false
+    },
+    {
+      "name": "gemma-3-27b",
+      "path": "/mnt/shared-storage-user/gpfs2-shared-public/huggingface/hub/models--google--gemma-3-27b-it/snapshots/005ad3404e59d6023443cb575daa05336842228a",
+      "devices": [
+        1
+      ],
+      "thinking_option": false
+    },
+    {
+      "name": "qwen3-32b",
+      "path": "/mnt/shared-storage-user/gpfs2-shared-public/huggingface/hub/models--Qwen--Qwen3-32B/snapshots/30b8421510892303dc5ddd6cd0ac90ca2053478d",
+      "devices": [
+        2
+      ],
+      "thinking_option": true
+    }
+  ],
+  "candidates": [
+    {
+      "name": "llama-3.3-70b",
+      "path": "/mnt/shared-storage-user/gpfs2-shared-public/huggingface/hub/models--meta-llama--Llama-3.3-70B-Instruct",
+      "devices": [
+        0,
+        1
+      ],
+      "thinking_option": false
+    },
+    {
+      "name": "qwen2.5-72b",
+      "path": "/mnt/shared-storage-user/gpfs2-shared-public/huggingface/hub/models--Qwen--Qwen2.5-72B-Instruct/snapshots/495f39366efef23836d0cfae4fbe635880d2be31",
+      "devices": [
+        0,
+        1
+      ],
+      "thinking_option": false
+    },
+    {
+      "name": "glm-5.3-flash",
+      "path": "/mnt/shared-storage-user/gpfs2-shared-public/huggingface/hub/models--zai-org--GLM-5.3-Flash/snapshots/3f1971b7b5f7a528c9c4ef6212c8785298a8c24a",
+      "devices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "thinking_option": true
+    }
+  ]
+}

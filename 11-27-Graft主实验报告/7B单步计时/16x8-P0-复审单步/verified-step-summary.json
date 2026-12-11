@@ -1,0 +1,122 @@
+{
+  "run_dir": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/peer-reviewed-step-QIB4W9Si",
+  "compared_p0": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/timing-p0-7b-16x8-155155",
+  "same_question_ids": 128,
+  "same_plan_token_sequences": 112,
+  "n_questions": 16,
+  "candidates": 128,
+  "domains": {
+    "dapo": {
+      "n": 32,
+      "valid": 30,
+      "correct": 9
+    },
+    "logiqa": {
+      "n": 32,
+      "valid": 28,
+      "correct": 12
+    },
+    "musique": {
+      "n": 32,
+      "valid": 18,
+      "correct": 2
+    },
+    "taco": {
+      "n": 32,
+      "valid": 30,
+      "correct": 10
+    }
+  },
+  "correct": 33,
+  "valid": 106,
+  "mean_reward": 0.26562500000000006,
+  "histogram": {
+    "1.0": 14,
+    "0.0": 95,
+    "1.05": 18,
+    "1.1": 1
+  },
+  "optimizer_steps": 1,
+  "trainable_parameters": 7615616512,
+  "policy_changed": true,
+  "fp32_master_changed": true,
+  "gradient_passed": true,
+  "gradient": {
+    "parameters": 7615616512,
+    "max_advantage_abs_error": 0.0,
+    "live_preclip_norm": 2.09375,
+    "reference_preclip_norm": 2.09375,
+    "postclip_relative_l2": 0.01622951754383034,
+    "postclip_cosine": 0.9998683950565294,
+    "reference_backward_seconds": 58.15679607540369,
+    "reference_microbatches": 32,
+    "reference_updates": 0
+  },
+  "sync_mode": "cuda_ipc",
+  "worker_calls": 315,
+  "api_errors": 0,
+  "taco": {
+    "calls": 94,
+    "usage_sources": {
+      "server_final": 73,
+      "server_at_cancel": 21
+    },
+    "protected_blank_stops": 21,
+    "stopped_guard_tokens": [
+      4096,
+      4096,
+      4096,
+      4096,
+      4096,
+      4096,
+      4096,
+      4096,
+      4115,
+      4115,
+      4115,
+      4115,
+      4115,
+      4099,
+      4121,
+      4121,
+      4121,
+      4102,
+      4096,
+      4096,
+      4096
+    ],
+    "finish_reasons": {
+      "stop": 73,
+      "loop_guard": 21
+    },
+    "natural_over_4096": 0,
+    "capped_at_remaining_context": 0
+  },
+  "seconds": {
+    "total_step_with_sync_seconds": 340.60495771840215,
+    "seconds": 340.48582615330815,
+    "sampling_seconds": 2.122979847714305,
+    "sync_seconds": 0.11913156509399414,
+    "clip_adam_verify_seconds": 1.9475333075970411,
+    "last_reward_seconds": 330.7019786965102,
+    "microbatch_backward_seconds": 52.869520369917154
+  },
+  "hours_240_linear": 22.70699718122681,
+  "vs_original_p0_seconds": 171.54839209467173,
+  "status": {
+    "completed": true,
+    "optimizer_steps": 1,
+    "policy_checkpoint": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/peer-reviewed-step-QIB4W9Si/update/policy-step-1",
+    "gradient_verification": true,
+    "weight_sync": "cuda_ipc"
+  },
+  "clock_scope": "Sampling through one AdamW and IPC; excludes startup, checkpoint export and diagnostics. One warm step extrapolated to 240.",
+  "checkpoint_files": {
+    "model.safetensors": 15231272152,
+    "config.json": 1376,
+    "tokenizer_config.json": 689,
+    "chat_template.jinja": 2507,
+    "tokenizer.json": 11421892,
+    "generation_config.json": 243
+  }
+}

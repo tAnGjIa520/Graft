@@ -1,0 +1,189 @@
+[
+  {
+    "file": "exp1_7b/heldout_baselines.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/exp1_7b/heldout_baselines.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/exp1_7b/heldout_baselines.py",
+    "change": "验证冻结题单、step-0 与解码口径，四臂逐题执行与原子续跑，接入生产判分器。",
+    "sha256": "07f4c151e8f5fd72dab53f683284d03e07082a25911154d63943d40e0e2f802e",
+    "original": null,
+    "original_sha256": null,
+    "added_lines": 196,
+    "removed_lines": 0
+  },
+  {
+    "file": "exp1_7b/heldout_table.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/exp1_7b/heldout_table.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/exp1_7b/heldout_table.py",
+    "change": "按题号连接 CSV 或原始回执，生成四域、总体和宏平均，提供分层配对区间和精确检验。",
+    "sha256": "107fdcaa6dad9f9d42cc67319c27709fa8b46527d9ac83ae8a91844421c6971d",
+    "original": null,
+    "original_sha256": null,
+    "added_lines": 132,
+    "removed_lines": 0
+  },
+  {
+    "file": "exp1_7b/heldout_step0.sh",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/exp1_7b/heldout_step0.sh",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/exp1_7b/heldout_step0.sh",
+    "change": "与 s240 同配置的独立 vLLM 启动入口，使用冻结 tokenizer 和 step-0 权重，生成后释放自己的服务。",
+    "sha256": "fd91781c5064d49ec98ab6acc58cab49fc399e589d6abe6e1d92c985914dfaa3",
+    "original": null,
+    "original_sha256": null,
+    "added_lines": 42,
+    "removed_lines": 0
+  },
+  {
+    "file": "exp1_7b/test_heldout_baselines.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/exp1_7b/test_heldout_baselines.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/exp1_7b/test_heldout_baselines.py",
+    "change": "核对 385 题和历史统计，以模拟 HTTP 经真实解析、调度与判分跑四域四臂，并测试续跑。",
+    "sha256": "a8ef876b4c902e4622d1898a8e8e503b93f132f1b1263b0a45e3d8076f179282",
+    "original": null,
+    "original_sha256": null,
+    "added_lines": 103,
+    "removed_lines": 0
+  },
+  {
+    "file": "graft_logiqa/strong_controls.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/graft_logiqa/strong_controls.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/graft_logiqa/strong_controls.py",
+    "change": "在同一 600 题上读取缓存或独立执行 single/all-GLM，校验历史协议并单独计费记账。",
+    "sha256": "6e6ffc31f12b40fe7880239777a11f05e84e41e4078111050ed8fa151f1421d7",
+    "original": null,
+    "original_sha256": null,
+    "added_lines": 100,
+    "removed_lines": 0
+  },
+  {
+    "file": "graft_logiqa/runtime.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/graft_logiqa/runtime.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/graft_logiqa/runtime.py",
+    "change": "按需连接指定 worker，核验并读取 v1/v2 响应缓存，支持完全离线的缓存盘点和只读历史目录。",
+    "sha256": "e988fbf287c522824f5296c79824ee1a86bab84cb73f0787111e776a9ec56162",
+    "original": "/mnt/shared-storage-user/solution/tangjia/gpfs2/fugu-ultra-repro/operations/graft-logiqa-glm-low-p0-v2/runtime.py",
+    "original_sha256": "e1472985adccaf947c77cb0f951b11c8dc5b301ead474b2144f32284acc5348b",
+    "added_lines": 56,
+    "removed_lines": 17
+  },
+  {
+    "file": "graft_logiqa/certification_replay.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/graft_logiqa/certification_replay.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/graft_logiqa/certification_replay.py",
+    "change": "按改写任务抽取差值，比较固定时点与序贯方法，保留原序及 100 次置换的停止样本数。",
+    "sha256": "70314e3d61d0e4ec00505ebc07402c024594e8d8f83f1a30c8f9a67650339308",
+    "original": null,
+    "original_sha256": null,
+    "added_lines": 55,
+    "removed_lines": 0
+  },
+  {
+    "file": "graft_logiqa/test_certification.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/graft_logiqa/test_certification.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/graft_logiqa/test_certification.py",
+    "change": "覆盖边界、有效停止、风险分摊及四类分布的 2,000 次校准。",
+    "sha256": "d5e2347f981b851755f79d3f424c89d3dd8cabde047242ab8884639398049b55",
+    "original": null,
+    "original_sha256": null,
+    "added_lines": 80,
+    "removed_lines": 0
+  },
+  {
+    "file": "graft_logiqa/adapt.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/graft_logiqa/adapt.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/graft_logiqa/adapt.py",
+    "change": "保存特征/PCA 元数据，梯度按完整任务批聚合，在调用预算边界重放未完成小批次。",
+    "sha256": "2847bf010c3374a159f91b7373a93fc3fa75e01449f5fe543f6a246299fa7d16",
+    "original": "/mnt/shared-storage-user/solution/tangjia/gpfs2/fugu-ultra-repro/operations/graft-logiqa-glm-low-p0-v2/adapt.py",
+    "original_sha256": "50938e3c18fd9255058aaedf9e3e44c3cc7d0bd2b863f43844868f1ae8d92595",
+    "added_lines": 91,
+    "removed_lines": 28
+  },
+  {
+    "file": "graft_logiqa/evaluate.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/graft_logiqa/evaluate.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/graft_logiqa/evaluate.py",
+    "change": "验证集按预期认证能力选门控，支持推论 1 及准确率消融，候选与认证方法在盲测前锁定。",
+    "sha256": "1192f4beaff870ca79c6e0f6078874793245857bd0714befd11db9bd4891f5f4",
+    "original": "/mnt/shared-storage-user/solution/tangjia/gpfs2/fugu-ultra-repro/operations/graft-logiqa-glm-low-p0-v2/evaluate.py",
+    "original_sha256": "e4feede8f94f67edc5f9c03582faf49442d7593c509df9495677e55b45b8d75a",
+    "added_lines": 66,
+    "removed_lines": 11
+  },
+  {
+    "file": "graft_logiqa/plans.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/graft_logiqa/plans.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/graft_logiqa/plans.py",
+    "change": "默认 greedy，支持 sample，逐题及目录绑定解码模式、checkpoint 与 worker 池。",
+    "sha256": "27378d0803f605ec526aeff342b0c49470912a51bcae4537cc406f5ed94f9f8c",
+    "original": "/mnt/shared-storage-user/solution/tangjia/gpfs2/fugu-ultra-repro/operations/graft-logiqa-glm-low-p0-v2/plans.py",
+    "original_sha256": "5fee77b00f7bf20275ef7ba83f622f0049fe537972c136e56bb30bc35a28686c",
+    "added_lines": 33,
+    "removed_lines": 6
+  },
+  {
+    "file": "graft_logiqa/test_p0_alignment.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/graft_logiqa/test_p0_alignment.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/graft_logiqa/test_p0_alignment.py",
+    "change": "核对门控、冻结编码器 PCA、解码缓存、无偏梯度、条件 KL 和 GLM 缓存协议。",
+    "sha256": "8dee0fb8b62b9712ee24643338bd1c5439a361665a3e5a633860714530973162",
+    "original": null,
+    "original_sha256": null,
+    "added_lines": 152,
+    "removed_lines": 0
+  },
+  {
+    "file": "src/fugu_ultra_repro/graft/certify.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/src/fugu_ultra_repro/graft/certify.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/src/fugu_ultra_repro/graft/certify.py",
+    "change": "保留原界，新增固定时点精确单侧 McNemar、在线 betting 下界和多轮风险预算。",
+    "sha256": "3fe0d5ee07693f5390dc0a7ddea34f29e2fe99a73429c67ac431a490680877fb",
+    "original": "/mnt/shared-storage-user/solution/tangjia/fugu/conductor-graft/src/fugu_ultra_repro/graft/certify.py",
+    "original_sha256": "782f0043a056c0b765aeff6e77d5d0dd9317ce42cab084cb9ffaf4233d7d0ea1",
+    "added_lines": 138,
+    "removed_lines": 10
+  },
+  {
+    "file": "src/fugu_ultra_repro/graft/features.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/src/fugu_ultra_repro/graft/features.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/src/fugu_ultra_repro/graft/features.py",
+    "change": "增加本地冻结文本编码器、带训练文本指纹的 PCA 以及特征恢复接口。",
+    "sha256": "2ee210c336088e87c0ef9b834bcc062b1a6f4fd546c22226c4018a91b1e60ee7",
+    "original": "/mnt/shared-storage-user/solution/tangjia/fugu/conductor-graft/src/fugu_ultra_repro/graft/features.py",
+    "original_sha256": "a2257bced2c5265d2628274f8a3fb2cf09a7ea6bce83539d978d6c574d562289",
+    "added_lines": 80,
+    "removed_lines": 0
+  },
+  {
+    "file": "src/fugu_ultra_repro/graft/residual.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/src/fugu_ultra_repro/graft/residual.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/src/fugu_ultra_repro/graft/residual.py",
+    "change": "使序贯策略 KL 梯度包含经过先前动作到达当前状态的概率项。",
+    "sha256": "cfd01a3d62acfac1acc0b2ef5dbeee20200d0ead639e2766176fbdb646214028",
+    "original": "/mnt/shared-storage-user/solution/tangjia/fugu/conductor-graft/src/fugu_ultra_repro/graft/residual.py",
+    "original_sha256": "92f1e8894f672f8b5367648383404610603a239012910757258a9551968b2364",
+    "added_lines": 6,
+    "removed_lines": 1
+  },
+  {
+    "file": "src/fugu_ultra_repro/graft/rl.py",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/src/fugu_ultra_repro/graft/rl.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/src/fugu_ultra_repro/graft/rl.py",
+    "change": "同题采用留一基线，所有采样动作都计入梯度，拆分任务级损失与小批量更新。",
+    "sha256": "810eefc626e39ee1880fdf42bf45239254a7a837a7641d34d9b1a79fe5381bcf",
+    "original": "/mnt/shared-storage-user/solution/tangjia/fugu/conductor-graft/src/fugu_ultra_repro/graft/rl.py",
+    "original_sha256": "73130868844ac6a3aafd53c6d12d0b6fa2bf8301313afd85fde5b2b2c916191a",
+    "added_lines": 37,
+    "removed_lines": 12
+  },
+  {
+    "file": "Method v1-模型池演化下的编排器适配.md",
+    "local": "/Users/tangjia/orca/workspaces/conductor-graft/macmini-conductor-graft/Method v1-模型池演化下的编排器适配.md",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p0-offline-review-l14rFXuz/Method v1-模型池演化下的编排器适配.md",
+    "change": "订正 §3.4 与附录 M.9 中未改写样本、留一基线和 minibatch 的梯度口径。",
+    "sha256": "229815b90b4bd92772dec3bc22541badf77a6f6b785baa411a27372068c64917",
+    "original": "original local working copy",
+    "original_sha256": "f339ef304ee90cb6793f2ccba277a97d1692f0f0877d261fe12ac30445fcf532",
+    "added_lines": 2,
+    "removed_lines": 2
+  }
+]

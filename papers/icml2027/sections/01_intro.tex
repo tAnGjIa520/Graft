@@ -1,0 +1,25 @@
+\section{Introduction}
+\label{sec:intro}
+
+Language-model reasoning advances along two fronts: scaling \emph{single models}, with stronger frontier specialists released every few months, and scaling \emph{multi-model orchestration}, where RL-trained orchestrators such as Conductor~\citep{conductor} and Fugu~\citep{fugu} coordinate heterogeneous workers to beat any single model available at training time.
+
+In deployment, these fronts collide. An RL orchestrator trained on a fixed local pool $\mathcal{W}_{\text{old}}$ addresses workers solely by anonymous IDs, entangling worker preferences with workflow decomposition. When $\mathcal{W}_{\text{old}}$ evolves—via new commercial flagships, price shifts, or silently degraded endpoints—existing adaptation approaches fail in two ways:
+
+\textbf{Failure Mode 1 (Continued RL lock-in).} Appending a worker ID and resuming GRPO~\citep{grpo} rarely explores the newcomer: expanding a 7B Conductor across 50 GRPO updates (3,200 rollouts) adopted an added model in only \textbf{6.97\%} of workflows (99\% locked on one incumbent), while cost-aware Dr.GRPO~\citep{drgrpo} on 9B spent 601 paid calls in 12 updates before hitting HTTP~429 rate limits. Prop.~\ref{prop:lockin} explains why: tabular softmax gradients scale quadratically in $\pi(D)$, imposing an $\Omega(1/\pi_0)$ escape barrier.
+
+\textbf{Failure Mode 2 (Pre-execution bottleneck).} Freezing $\pi_{\text{old}}$ for a \emph{pre-execution} router (static grafting, supervised cloning, or DeOrch's matcher~\citep{deorch}) avoids lock-in but commits blindly. Predicting specialist advantage is noisy even post-execution (flagship heads reach $.58$--$.64$ OOF AUROC, Table~\ref{tab:cap_oof}); without runtime checks, static grafting collapses to \texttt{All-API}, 400 residual RLOO~\citep{rloo} updates overfit to 0 blind rewrites, and pre-exec matchers regress below \texttt{Base} at $\kappa \ge 10$ and leak to traps.
+
+\input{figures/fig1_overview}
+
+\textbf{Key Insight.} Detecting local workflow failure \emph{after execution} is far more reliable than predicting specialist advantage beforehand—especially fusing author telemetry with a \emph{non-author} incumbent family, avoiding self-verification's redundancy ($r=.16$--$.33$ vs.\ $.43$;~\citet{panickssery2024}) with orthogonal signal ($p<5\times 10^{-10}$). We introduce \textbf{Graft} (Figure~\ref{fig:overview}):
+\begin{enumerate}
+  \setlength{\itemsep}{0.1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{1pt}
+  \item \textbf{Frozen Structure + 1-Token Peer Checks (\S\ref{sec:peer_verify}):} Fusing telemetry (\texttt{Tier1+2}) with 1-token prefill $\mathrm{P}(\text{Yes})$ peer checks~\citep{ptrue} ($c_{\text{ver}}=.0302$ RTT; 0 new models) lifts AUROC ($.7305 \to .7623$--$.7688, p \le .022$) and boosts \texttt{Cascade Routing} plug-and-play.
+  \item \textbf{Residual Cascade Routing (\S\ref{sec:policies}):} Extending \textsc{Keep}/\textsc{Bypass}/\textsc{Cascade}~\citep{dekoninck2025} and residual L2D~\citep{residual,multiple} to a frozen multi-step orchestrator, \texttt{Auto-Mode} locks a unified policy under $U_\lambda = R - \lambda C$.
+  \item \textbf{Anytime-Valid Multi-Round Certification (\S\ref{sec:certify}--\ref{sec:theory}):} \texttt{BettingLowerCS}~\citep{waudbysmith2024} enforces cross-round FWER $\le \delta$ via $\delta_t=\delta/(t(t+1))$, tightened by disagreement-conditioned asymmetric ONS betting (Cor.~\ref{cor:dcons}).
+\end{enumerate}
+
+\textbf{Empirical Highlights.} On a 5-seed 985-task historical benchmark, a SHA-256-sealed 1,360-task benchmark (760 blind, 0 overlap), and 5 resplits:
+(i) locked \texttt{Graft} yields significant Equal-frontier gains ($p \le .038$ vs.\ \texttt{DeOrch} matchers and \texttt{Pre-Exec PCA-32}), wins 5/5 historical points (vs.\ \texttt{DeOrch} and \texttt{CR}) and 12/14 fixed-tariff resplit cells (\#1 at $\lambda=.01$ on Hetero/Equal), and preserves prefixes ($+6.62$~pp prefix + $+0.35$~pp routing on $K\ge 2$; cost $-15.1\%/-20.7\%$ vs.\ \texttt{Single}/\texttt{Last-glm-5.4}), while non-significant S1 Hetero margins ($p=.079$--$.371$) reflect single-split variance;
+(ii) we confirm Prop.~\ref{prop:voi}'s boundary ($\lambda \ge .015$), diagnose Token fallback in post-lock \texttt{Graft v2} (Appendix~\ref{app:sweeps}), and sweep prefill fees ($c_{\text{ver}} \le .4492$);
+(iii) Graft holds traps at \textbf{0.00\%}, blocks silent degradation in 200/200 permutations while certifying 200/200 clean streams (vs.\ 33/200 for \texttt{DeOrch} on \texttt{glm-5.4} $\lambda=.01$), and cuts 80\%-power $n$ 12--31\% via \texttt{DC-ONS} (5k FWER $\le 2.54\%$).

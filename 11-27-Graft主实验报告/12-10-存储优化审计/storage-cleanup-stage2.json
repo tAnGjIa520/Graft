@@ -1,0 +1,3382 @@
+{
+  "stage": 2,
+  "completed": true,
+  "stage1_manifest_sha256": "a41c8c3d12924fa781efe683bee70759566f29dca9a29053feec416a526ca655",
+  "remote_ssh": "tangjia-eco.tangjia+root.ailab-ecofde.ws@h.pjlab.org.cn",
+  "candidate_results": [
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/A/checkpoint-224/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 109270263044,
+      "allocated_bytes": 109270269952,
+      "mtime_age_seconds": 1542433.2033891678,
+      "inode": 359795352
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/A/checkpoint-256/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 109270263044,
+      "allocated_bytes": 109270269952,
+      "mtime_age_seconds": 1539748.8870720863,
+      "inode": 2673251575
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/B/checkpoint-224/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 109270263044,
+      "allocated_bytes": 109270269952,
+      "mtime_age_seconds": 1524472.425528288,
+      "inode": 2358223697
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/B/checkpoint-256/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 109270263044,
+      "allocated_bytes": 109270269952,
+      "mtime_age_seconds": 1522514.158869028,
+      "inode": 364889202
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/training/checkpoint-224/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 109270263044,
+      "allocated_bytes": 109270269952,
+      "mtime_age_seconds": 1502299.2165300846,
+      "inode": 2360273948
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/training/checkpoint-256/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 109270263044,
+      "allocated_bytes": 109270269952,
+      "mtime_age_seconds": 1499997.716096878,
+      "inode": 1890369240
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/training/checkpoint-224/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 109270263044,
+      "allocated_bytes": 109270269952,
+      "mtime_age_seconds": 1477227.9427828789,
+      "inode": 2363349404
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/training/checkpoint-256/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 109270263044,
+      "allocated_bytes": 109270269952,
+      "mtime_age_seconds": 1475031.3367927074,
+      "inode": 368989705
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/training/checkpoint-224/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 109270263044,
+      "allocated_bytes": 109270269952,
+      "mtime_age_seconds": 1454487.1799871922,
+      "inode": 3515058773
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/training/checkpoint-256/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 109270263044,
+      "allocated_bytes": 109270269952,
+      "mtime_age_seconds": 1451965.3383319378,
+      "inode": 3206377821
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/preflight/cpu-hf-checkpoints/full/checkpoint-2/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 65839,
+      "allocated_bytes": 131072,
+      "mtime_age_seconds": 1561732.1600489616,
+      "inode": 321864814
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/preflight/cpu-hf-checkpoints/full/checkpoint-4/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 65839,
+      "allocated_bytes": 131072,
+      "mtime_age_seconds": 1561732.1674702168,
+      "inode": 2673251513
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/preflight/cpu-hf-checkpoints/resume/checkpoint-2/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 65839,
+      "allocated_bytes": 131072,
+      "mtime_age_seconds": 1561732.17638278,
+      "inode": 2724552830
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/preflight/cpu-hf-checkpoints/resume/checkpoint-4/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 65839,
+      "allocated_bytes": 131072,
+      "mtime_age_seconds": 1561732.1696984768,
+      "inode": 3230672501
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/preflight/gpu-hf-checkpoints/full/checkpoint-2/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 65839,
+      "allocated_bytes": 131072,
+      "mtime_age_seconds": 1561732.2275407314,
+      "inode": 3230672384
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/preflight/gpu-hf-checkpoints/full/checkpoint-4/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 65839,
+      "allocated_bytes": 131072,
+      "mtime_age_seconds": 1561732.230150938,
+      "inode": 2673251488
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/preflight/gpu-hf-checkpoints/resume/checkpoint-2/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 65839,
+      "allocated_bytes": 131072,
+      "mtime_age_seconds": 1561732.2358145714,
+      "inode": 2673251500
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/preflight/gpu-hf-checkpoints/resume/checkpoint-4/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 65839,
+      "allocated_bytes": 131072,
+      "mtime_age_seconds": 1561732.2439403534,
+      "inode": 321864800
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/update/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 107446124763,
+      "allocated_bytes": 107446140928,
+      "mtime_age_seconds": 1041364.8221337795,
+      "inode": 521077388
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-pure-grpo-16x8-s240-e8QoaIIZ/update/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 107446124763,
+      "allocated_bytes": 107446140928,
+      "mtime_age_seconds": 952594.2127964497,
+      "inode": 3918604279
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 107446124763,
+      "allocated_bytes": 107446140928,
+      "mtime_age_seconds": 875809.7090172768,
+      "inode": 956393411
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/s60-d3tOuELQ/update/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 107446124763,
+      "allocated_bytes": 107446140928,
+      "mtime_age_seconds": 909339.0956506729,
+      "inode": 2739084171
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/s60-d3tOuELQ/update/policy-step-60/model.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 17907663008,
+      "allocated_bytes": 17907712000,
+      "mtime_age_seconds": 909419.5830101967,
+      "inode": 3051014259
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125-smoke/checkpoint-2/model.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 30462505080,
+      "allocated_bytes": 30462574592,
+      "mtime_age_seconds": 1297815.9790005684,
+      "inode": 2088762419
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125-smoke/checkpoint-2/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 60925234052,
+      "allocated_bytes": 60925280256,
+      "mtime_age_seconds": 1297757.8154213428,
+      "inode": 2088762424
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125-smoke/inference-checkpoints/step-000002/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 1297843.479301691,
+      "inode": 3312993592
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125-smoke/inference-checkpoints/step-000002/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 1297841.6777646542,
+      "inode": 3312993593
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125-smoke/inference-checkpoints/step-000002/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 1297840.0126738548,
+      "inode": 3312993594
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125-smoke/inference-checkpoints/step-000002/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 1297839.0895450115,
+      "inode": 3312993563
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125/checkpoint-50/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 60925234052,
+      "allocated_bytes": 60925280256,
+      "mtime_age_seconds": 1282616.569505453,
+      "inode": 3318119348
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-strong-s50-20261125/checkpoint-50/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 60925234052,
+      "allocated_bytes": 60925280256,
+      "mtime_age_seconds": 1265396.9662413597,
+      "inode": 3324270251
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-diversity020-s50-20261125/checkpoint-50/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 60925234052,
+      "allocated_bytes": 60925280256,
+      "mtime_age_seconds": 1252391.5650475025,
+      "inode": 2837386833
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-pure-grpo-s50-v1/checkpoint-50/optimizer.pt",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 60925234052,
+      "allocated_bytes": 60925280256,
+      "mtime_age_seconds": 1112726.2017428875,
+      "inode": 3614079888
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expansion-smoke2-g16-20261019/inference-checkpoints/step-000001/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 4514949.135818005,
+      "inode": 3397020236
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expansion-smoke2-g16-20261019/inference-checkpoints/step-000001/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 4514948.184612274,
+      "inode": 3397020237
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expansion-smoke2-g16-20261019/inference-checkpoints/step-000001/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 4514947.278752804,
+      "inode": 3397020238
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expansion-smoke2-g16-20261019/inference-checkpoints/step-000001/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 4514946.330610037,
+      "inode": 3397020239
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expansion-smoke2-g16-20261019/inference-checkpoints/step-000002/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 4514487.68645978,
+      "inode": 2364733088
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expansion-smoke2-g16-20261019/inference-checkpoints/step-000002/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 4514486.2108466625,
+      "inode": 2364733089
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expansion-smoke2-g16-20261019/inference-checkpoints/step-000002/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 4514484.887737036,
+      "inode": 2364733090
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expansion-smoke2-g16-20261019/inference-checkpoints/step-000002/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 4514483.352059126,
+      "inode": 2364733091
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-pool-add-coder-math45-smoke4-20261019/inference-checkpoints/step-000002/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 4554533.857343674,
+      "inode": 3386768748
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-pool-add-coder-math45-smoke4-20261019/inference-checkpoints/step-000002/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 4554532.952669859,
+      "inode": 3386768749
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-pool-add-coder-math45-smoke4-20261019/inference-checkpoints/step-000002/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 4554532.074634314,
+      "inode": 3386768750
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-pool-add-coder-math45-smoke4-20261019/inference-checkpoints/step-000002/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 4554531.24075222,
+      "inode": 3386768751
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-pool-add-coder-math45-smoke4-20261019/inference-checkpoints/step-000004/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 4553803.853152752,
+      "inode": 3913705326
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-pool-add-coder-math45-smoke4-20261019/inference-checkpoints/step-000004/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 4553802.100496054,
+      "inode": 3913705327
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-pool-add-coder-math45-smoke4-20261019/inference-checkpoints/step-000004/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 4553801.124012232,
+      "inode": 3913705328
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-pool-add-coder-math45-smoke4-20261019/inference-checkpoints/step-000004/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 4553799.940169096,
+      "inode": 3913705329
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-bf16ckpt-20261011-r1/inference-checkpoints/step-000180/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 5098754.318759203,
+      "inode": 3455005568
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-bf16ckpt-20261011-r1/inference-checkpoints/step-000180/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 5098752.998609066,
+      "inode": 3455005575
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-bf16ckpt-20261011-r1/inference-checkpoints/step-000180/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 5098751.310887098,
+      "inode": 3455005584
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-bf16ckpt-20261011-r1/inference-checkpoints/step-000180/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 5098750.3220431805,
+      "inode": 3455005590
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000180/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 4977938.781808138,
+      "inode": 1822728985
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000180/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 4977937.315128326,
+      "inode": 1822728987
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000180/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 4977935.588433981,
+      "inode": 1822728989
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000180/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 1",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 4977934.059081793,
+      "inode": 1822728999
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/A/checkpoint-224/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 18819722392,
+      "allocated_bytes": 18819842048,
+      "mtime_age_seconds": 1542502.2636249065,
+      "inode": 359795347
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/A/checkpoint-256/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 18819722392,
+      "allocated_bytes": 18819842048,
+      "mtime_age_seconds": 1539815.2094042301,
+      "inode": 2674276626
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/B/checkpoint-224/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 18819722392,
+      "allocated_bytes": 18819842048,
+      "mtime_age_seconds": 1524539.6518499851,
+      "inode": 2358223648
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/B/checkpoint-256/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 18819722392,
+      "allocated_bytes": 18819842048,
+      "mtime_age_seconds": 1522581.141654253,
+      "inode": 364889180
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000000/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1519020.3230490685,
+      "inode": 3126869981
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000000/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1519018.9612748623,
+      "inode": 3126869986
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000000/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1519018.0036571026,
+      "inode": 3126869985
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000000/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1519017.1009066105,
+      "inode": 3126869987
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000000/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1519016.1988272667,
+      "inode": 3126869984
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000000/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1519016.0069029331,
+      "inode": 3126869988
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000032/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1516117.7822027206,
+      "inode": 3126869997
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000032/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1516116.2588734627,
+      "inode": 3126869999
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000032/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1516115.2120347023,
+      "inode": 3126869998
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000032/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1516114.153776884,
+      "inode": 3126870000
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000032/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1516113.0793960094,
+      "inode": 3126870001
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000032/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1516112.4114067554,
+      "inode": 3126870004
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000064/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1513506.499981165,
+      "inode": 2359248783
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000064/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1513504.462533474,
+      "inode": 2359248787
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000064/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1513502.6281871796,
+      "inode": 2359248789
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000064/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1513501.426930666,
+      "inode": 2359248791
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000064/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1513500.5613510609,
+      "inode": 2359248805
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000064/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1513500.3756189346,
+      "inode": 2359248807
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000096/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1511262.8023531437,
+      "inode": 3126870013
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000096/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1511261.386514902,
+      "inode": 3126870014
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000096/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1511260.4514064789,
+      "inode": 3126870015
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000096/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1511259.4389760494,
+      "inode": 3127895041
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000096/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1511258.354628563,
+      "inode": 3127895040
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000096/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1511258.1277840137,
+      "inode": 3127895042
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000128/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1509090.384418726,
+      "inode": 1868841019
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000128/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1509088.9983494282,
+      "inode": 1868841020
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000128/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1509088.0660793781,
+      "inode": 1868841021
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000128/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1509087.202729702,
+      "inode": 1868841022
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000128/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1509086.2605085373,
+      "inode": 1868841023
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000128/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1509086.06411314,
+      "inode": 1868841024
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000160/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1506820.195438385,
+      "inode": 2359248892
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000160/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1506818.6842057705,
+      "inode": 2359248894
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000160/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1506817.6196694374,
+      "inode": 2360273921
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000160/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1506816.5583956242,
+      "inode": 2360273934
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000160/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1506815.656885624,
+      "inode": 2351047590
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000160/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1506815.4453966618,
+      "inode": 2348997317
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000192/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1504531.2363445759,
+      "inode": 365914328
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000192/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1504529.8681325912,
+      "inode": 365914330
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000192/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1504528.9089856148,
+      "inode": 365914331
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000192/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1504527.9439415932,
+      "inode": 365914332
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000192/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1504526.9330005646,
+      "inode": 365914334
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000192/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1504526.564941883,
+      "inode": 365914342
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/step-000256/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1499990.017966032,
+      "inode": 1890369247
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/step-000256/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1499988.5740835667,
+      "inode": 1890369248
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/step-000256/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1499987.6671750546,
+      "inode": 1890369249
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/step-000256/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1499986.7423007488,
+      "inode": 1890369250
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/step-000256/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1499985.8197119236,
+      "inode": 1890369251
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/step-000256/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1499985.566097021,
+      "inode": 1890369252
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/training/checkpoint-224/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 18819722392,
+      "allocated_bytes": 18819842048,
+      "mtime_age_seconds": 1502366.6536579132,
+      "inode": 2359248862
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/training/checkpoint-256/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 18819722392,
+      "allocated_bytes": 18819842048,
+      "mtime_age_seconds": 1500059.6630601883,
+      "inode": 1890369235
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000000/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1493991.4400792122,
+      "inode": 3128920307
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000000/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1493990.0779430866,
+      "inode": 3128920308
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000000/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1493989.1618618965,
+      "inode": 3128920309
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000000/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1493988.2432777882,
+      "inode": 3128920310
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000000/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1493987.323098898,
+      "inode": 3128920311
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000000/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1493987.1348712444,
+      "inode": 3128920312
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000032/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1490795.1076729298,
+      "inode": 367964568
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000032/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1490793.512774706,
+      "inode": 367964571
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000032/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1490792.4229047298,
+      "inode": 367964574
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000032/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1490791.3860297203,
+      "inode": 367964576
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000032/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1490790.3300116062,
+      "inode": 367964581
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000032/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1490790.1189215183,
+      "inode": 367964584
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000064/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1488444.1218709946,
+      "inode": 367964594
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000064/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1488442.6972186565,
+      "inode": 367964595
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000064/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1488441.6383275986,
+      "inode": 367964599
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000064/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1488440.6765301228,
+      "inode": 367964602
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000064/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1488439.6274755,
+      "inode": 367964605
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000064/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1488439.194327116,
+      "inode": 367964603
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000096/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1486320.5788395405,
+      "inode": 2361299108
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000096/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1486319.0430908203,
+      "inode": 2361299113
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000096/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1486317.9360501766,
+      "inode": 2361299105
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000096/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1486316.842852831,
+      "inode": 2361299124
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000096/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1486315.7557001114,
+      "inode": 2361299127
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000096/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1486315.5397930145,
+      "inode": 2361299130
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/step-000256/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1475023.8842203617,
+      "inode": 368989717
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/step-000256/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1475022.5702414513,
+      "inode": 368989718
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/step-000256/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1475020.8868441582,
+      "inode": 368989719
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/step-000256/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1475019.8583526611,
+      "inode": 368989720
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/step-000256/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1475018.8275396824,
+      "inode": 368989721
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/step-000256/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1475018.2809033394,
+      "inode": 365914309
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/training/checkpoint-224/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 18819722392,
+      "allocated_bytes": 18819842048,
+      "mtime_age_seconds": 1477295.3454110622,
+      "inode": 2363349382
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/training/checkpoint-256/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 18819722392,
+      "allocated_bytes": 18819842048,
+      "mtime_age_seconds": 1475098.2868762016,
+      "inode": 368989697
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000000/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1474070.6451530457,
+      "inode": 3177102437
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000000/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1474069.265904665,
+      "inode": 3177102438
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000000/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1474068.3142430782,
+      "inode": 3177102439
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000000/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1474067.3999640942,
+      "inode": 3177102440
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000000/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1474066.514748335,
+      "inode": 3177102441
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000000/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1474066.3107848167,
+      "inode": 3177102442
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000032/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1470579.1185059547,
+      "inode": 791628775
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000032/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1470576.985332489,
+      "inode": 791628776
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000032/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1470575.771244049,
+      "inode": 791628777
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000032/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1470574.8684682846,
+      "inode": 791628778
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000032/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1470573.9765923023,
+      "inode": 791628779
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000032/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1470573.5875935555,
+      "inode": 791628780
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000064/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1467957.5170388222,
+      "inode": 798804749
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000064/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1467955.7064578533,
+      "inode": 798804750
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000064/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1467954.729335785,
+      "inode": 798804751
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000064/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1467953.6548833847,
+      "inode": 798804752
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000064/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1467952.5937149525,
+      "inode": 798804753
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000064/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1467952.351778984,
+      "inode": 798804754
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/step-000256/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1451958.1707348824,
+      "inode": 1894469834
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/step-000256/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1451956.6410417557,
+      "inode": 1894469835
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/step-000256/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1451955.694170475,
+      "inode": 1894469836
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/step-000256/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1451954.7245635986,
+      "inode": 1894469837
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/step-000256/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1451953.759800911,
+      "inode": 1894469838
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/step-000256/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1451953.5532877445,
+      "inode": 1894469839
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/training/checkpoint-224/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 18819722392,
+      "allocated_bytes": 18819842048,
+      "mtime_age_seconds": 1454554.2059876919,
+      "inode": 3515058767
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/training/checkpoint-256/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 18819722392,
+      "allocated_bytes": 18819842048,
+      "mtime_age_seconds": 1452033.1735038757,
+      "inode": 3206377816
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000000/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1561007.1715934277,
+      "inode": 2726603048
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000000/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1561005.849663496,
+      "inode": 2725577981
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000000/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1561004.8939926624,
+      "inode": 2726603056
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000000/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1561003.9624257088,
+      "inode": 2726603024
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000000/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1561002.9489021301,
+      "inode": 2726603042
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000000/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1561002.7573888302,
+      "inode": 2726603062
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/step-000256/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1539741.683205843,
+      "inode": 2732754047
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/step-000256/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1539740.330171585,
+      "inode": 2733779080
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/step-000256/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1539739.4156808853,
+      "inode": 2732754040
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/step-000256/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1539738.5149626732,
+      "inode": 2733779081
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/step-000256/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1539737.5541844368,
+      "inode": 2733779088
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/step-000256/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1539737.2128543854,
+      "inode": 2733779096
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000000/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1538812.2255775928,
+      "inode": 2675301783
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000000/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1538810.7224760056,
+      "inode": 2675301784
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000000/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1538809.7653508186,
+      "inode": 2675301785
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000000/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1538808.825400114,
+      "inode": 2675301786
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000000/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1538807.8588080406,
+      "inode": 2675301787
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000000/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1538807.6316878796,
+      "inode": 2675301788
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/step-000256/model-00001-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 2034237568,
+      "allocated_bytes": 2034368512,
+      "mtime_age_seconds": 1522507.2428250313,
+      "inode": 365914240
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/step-000256/model-00002-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3999615808,
+      "allocated_bytes": 3999662080,
+      "mtime_age_seconds": 1522505.8104383945,
+      "inode": 365914241
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/step-000256/model-00003-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997274128,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1522504.8281795979,
+      "inode": 365914246
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/step-000256/model-00004-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3997290904,
+      "allocated_bytes": 3997302784,
+      "mtime_age_seconds": 1522503.8786859512,
+      "inode": 365914248
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/step-000256/model-00005-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3991239264,
+      "allocated_bytes": 3991273472,
+      "mtime_age_seconds": 1522502.9985661507,
+      "inode": 365914249
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/step-000256/model-00006-of-00006.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 800062816,
+      "allocated_bytes": 800063488,
+      "mtime_age_seconds": 1522502.7787005901,
+      "inode": 365914250
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/update/policy-step-240/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 17907663008,
+      "allocated_bytes": 17907712000,
+      "mtime_age_seconds": 1041441.3244214058,
+      "inode": 826061508
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-pure-grpo-16x8-s240-e8QoaIIZ/update/policy-step-240/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 17907663008,
+      "allocated_bytes": 17907712000,
+      "mtime_age_seconds": 952686.0309615135,
+      "inode": 3007848471
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/one-step-qwen25-b128-gemma64-093541/update/policy-step-1/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 15231272152,
+      "allocated_bytes": 15231352832,
+      "mtime_age_seconds": 1106549.585915327,
+      "inode": 743602055
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/one-step-qwen25-vllm-090156/update/policy-step-1/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 15231272152,
+      "allocated_bytes": 15231352832,
+      "mtime_age_seconds": 1108364.5160369873,
+      "inode": 166758178
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/peer-reviewed-step-QIB4W9Si/update/policy-step-1/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 15231272152,
+      "allocated_bytes": 15231352832,
+      "mtime_age_seconds": 1096614.5150699615,
+      "inode": 167783402
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/qwen35-9b-16x8-LzUE37DR/update/policy-step-1/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 17907663008,
+      "allocated_bytes": 17907712000,
+      "mtime_age_seconds": 1094846.3985471725,
+      "inode": 168808473
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/timing-overlap-7b-16x8-791520312/update/policy-step-1/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 15231272152,
+      "allocated_bytes": 15231352832,
+      "mtime_age_seconds": 1105004.0934829712,
+      "inode": 167783298
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/timing-p0-7b-16x8-155155/update/policy-step-1/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 15231272152,
+      "allocated_bytes": 15231352832,
+      "mtime_age_seconds": 1102213.0843660831,
+      "inode": 167783313
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125/checkpoint-50/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 30462505080,
+      "allocated_bytes": 30462574592,
+      "mtime_age_seconds": 1282677.7932446003,
+      "inode": 3318119342
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125/inference-checkpoints/step-000050/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 1282898.651039362,
+      "inode": 3318119331
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125/inference-checkpoints/step-000050/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 1282896.9141151905,
+      "inode": 3318119323
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125/inference-checkpoints/step-000050/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 1282895.1515991688,
+      "inode": 3318119333
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125/inference-checkpoints/step-000050/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 1282894.153806448,
+      "inode": 3318119325
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-strong-s50-20261125/checkpoint-50/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 30462505080,
+      "allocated_bytes": 30462574592,
+      "mtime_age_seconds": 1265455.820596695,
+      "inode": 3324270247
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-strong-s50-20261125/inference-checkpoints/step-000050/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 1265701.74609828,
+      "inode": 3536018959
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-strong-s50-20261125/inference-checkpoints/step-000050/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 1265700.0591323376,
+      "inode": 3536018960
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-strong-s50-20261125/inference-checkpoints/step-000050/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 1265699.110578537,
+      "inode": 3536018961
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-strong-s50-20261125/inference-checkpoints/step-000050/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 1265698.2392175198,
+      "inode": 3536018962
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-diversity020-s50-20261125/checkpoint-50/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 30462505080,
+      "allocated_bytes": 30462574592,
+      "mtime_age_seconds": 1252448.7221474648,
+      "inode": 2837386829
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-diversity020-s50-20261125/inference-checkpoints/step-000050/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 1253056.2787866592,
+      "inode": 2100039129
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-diversity020-s50-20261125/inference-checkpoints/step-000050/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 1253055.388003111,
+      "inode": 2100039125
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-diversity020-s50-20261125/inference-checkpoints/step-000050/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 1253054.5396149158,
+      "inode": 2100039130
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-diversity020-s50-20261125/inference-checkpoints/step-000050/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 1253053.6838433743,
+      "inode": 2100039131
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-pure-grpo-s50-v1/checkpoint-50/model.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 30462505080,
+      "allocated_bytes": 30462574592,
+      "mtime_age_seconds": 1112786.703202486,
+      "inode": 3613054847
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-pure-grpo-s50-v1/inference-checkpoints/step-000050/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 1113216.7324283123,
+      "inode": 739501465
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-pure-grpo-s50-v1/inference-checkpoints/step-000050/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 1113215.7482805252,
+      "inode": 739501466
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-pure-grpo-s50-v1/inference-checkpoints/step-000050/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 1113214.8649206161,
+      "inode": 739501467
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-pure-grpo-s50-v1/inference-checkpoints/step-000050/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 1113213.9549238682,
+      "inode": 739501468
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-1024/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 1184483.9065532684,
+      "inode": 1354511765
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-1024/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 1184482.627666235,
+      "inode": 1354511766
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-1024/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 1184481.5607962608,
+      "inode": 1354511767
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-1024/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 1184480.5788135529,
+      "inode": 1354511768
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-2048/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 1184024.1836242676,
+      "inode": 3425076182
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-2048/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 1184023.0656762123,
+      "inode": 3425076183
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-2048/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 1184022.073331833,
+      "inode": 3425076184
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-2048/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 1184021.1648626328,
+      "inode": 3425076185
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-4096/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 1182064.8763058186,
+      "inode": 3430201927
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-4096/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 1182063.8707408905,
+      "inode": 3430201928
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-4096/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 1182062.9061272144,
+      "inode": 3430201929
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-4096/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 1182061.9820132256,
+      "inode": 3430201930
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-8192/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 1179126.1300106049,
+      "inode": 3439428313
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-8192/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 1179125.0981924534,
+      "inode": 3439428314
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-8192/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 1179124.0584542751,
+      "inode": 3439428315
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/graft-logiqa-glm-low-v1/grpo/model-8192/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 1179123.0617535114,
+      "inode": 3439428316
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expand-u50-mmlu-rlpr-s100-g16-20261019/inference-checkpoints/step-000050/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 4501652.837543726,
+      "inode": 3403171113
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expand-u50-mmlu-rlpr-s100-g16-20261019/inference-checkpoints/step-000050/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 4501651.271830797,
+      "inode": 3403171114
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expand-u50-mmlu-rlpr-s100-g16-20261019/inference-checkpoints/step-000050/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 4501650.152988195,
+      "inode": 3403171115
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expand-u50-mmlu-rlpr-s100-g16-20261019/inference-checkpoints/step-000050/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 4501648.57626152,
+      "inode": 3403171116
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expand-u50-mmlu-rlpr-s100-g16-20261019/inference-checkpoints/step-000100/model-00001-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3989398544,
+      "allocated_bytes": 3989438464,
+      "mtime_age_seconds": 4486636.4095516205,
+      "inode": 3403171125
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expand-u50-mmlu-rlpr-s100-g16-20261019/inference-checkpoints/step-000100/model-00002-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3919792600,
+      "allocated_bytes": 3919839232,
+      "mtime_age_seconds": 4486635.300388336,
+      "inode": 3403171126
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expand-u50-mmlu-rlpr-s100-g16-20261019/inference-checkpoints/step-000100/model-00003-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3864726408,
+      "allocated_bytes": 3864788992,
+      "mtime_age_seconds": 4486633.540807247,
+      "inode": 3403171127
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-glm-expand-u50-mmlu-rlpr-s100-g16-20261019/inference-checkpoints/step-000100/model-00004-of-00004.safetensors",
+      "tier": "DELETE Tier 2",
+      "status": "unlinked",
+      "logical_bytes": 3457354264,
+      "allocated_bytes": 3457417216,
+      "mtime_age_seconds": 4486632.642470121,
+      "inode": 3403171128
+    }
+  ],
+  "tier_totals": {
+    "DELETE Tier 1": {
+      "unlinked": 57,
+      "skipped": 0,
+      "logical_bytes": 1982102897264,
+      "allocated_bytes": 1982105387008
+    },
+    "DELETE Tier 2": {
+      "unlinked": 188,
+      "skipped": 0,
+      "logical_bytes": 987453442432,
+      "allocated_bytes": 987462893568
+    }
+  },
+  "unlinked": {
+    "unlinked": 245,
+    "skipped": 0,
+    "logical_bytes": 2969556339696,
+    "allocated_bytes": 2969568280576
+  },
+  "post_cleanup_roots": [
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro",
+      "logical_bytes": 106358850529,
+      "allocated_bytes": 112569150976
+    },
+    {
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train",
+      "logical_bytes": 11727715169,
+      "allocated_bytes": 15618679808
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1",
+      "logical_bytes": 113757806155,
+      "allocated_bytes": 114210131968
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-router-single",
+      "logical_bytes": 33122464696,
+      "allocated_bytes": 33662270464
+    },
+    {
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/fugu-repro",
+      "logical_bytes": 7627342644,
+      "allocated_bytes": 9549172736
+    },
+    {
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/fugu-ultra-train",
+      "logical_bytes": 6836373532,
+      "allocated_bytes": 9534206464
+    },
+    {
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/fugu-ultra",
+      "logical_bytes": 1817213739,
+      "allocated_bytes": 4236273664
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512",
+      "logical_bytes": 51620260926,
+      "allocated_bytes": 51622061056
+    },
+    {
+      "path": "/mnt/shared-storage-user/solution/tangjia/envs/deorch-author-20261021",
+      "logical_bytes": 46204838,
+      "allocated_bytes": 213060608
+    },
+    {
+      "path": "/mnt/shared-storage-user/solution/tangjia/envs/deorch-author-wheels-20261021",
+      "logical_bytes": 9581652,
+      "allocated_bytes": 9961984
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/services/h-inference-20261011",
+      "logical_bytes": 185692667,
+      "allocated_bytes": 339554304
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/services/h-inference-20261013",
+      "logical_bytes": 278267177,
+      "allocated_bytes": 497715712
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/services/h-inference-20261023",
+      "logical_bytes": 209624053,
+      "allocated_bytes": 400546304
+    }
+  ],
+  "post_cleanup_totals": {
+    "logical_bytes": 333597397777,
+    "allocated_bytes": 352462786048
+  },
+  "capacity_threshold_results": {
+    "decimal_500GB": true,
+    "binary_500GiB": true,
+    "priority_350GiB": true
+  },
+  "du_results": [
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-router-single",
+      "exit_code": 0,
+      "bytes": 33122464696,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-router-single",
+      "exit_code": 0,
+      "bytes": 33662270464,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1",
+      "exit_code": 0,
+      "bytes": 113757806155,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1",
+      "exit_code": 0,
+      "bytes": 114210131968,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/fugu-repro",
+      "exit_code": 0,
+      "bytes": 7627342644,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/fugu-repro",
+      "exit_code": 0,
+      "bytes": 9549172736,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/fugu-ultra-train",
+      "exit_code": 0,
+      "bytes": 6836373532,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512",
+      "exit_code": 0,
+      "bytes": 51620260926,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512",
+      "exit_code": 0,
+      "bytes": 51622061056,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/fugu-ultra-train",
+      "exit_code": 0,
+      "bytes": 9534206464,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-user/solution/tangjia/envs/deorch-author-20261021",
+      "exit_code": 0,
+      "bytes": 213060608,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-user/solution/tangjia/envs/deorch-author-20261021",
+      "exit_code": 0,
+      "bytes": 46204838,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-user/solution/tangjia/envs/deorch-author-wheels-20261021",
+      "exit_code": 0,
+      "bytes": 9581652,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-user/solution/tangjia/envs/deorch-author-wheels-20261021",
+      "exit_code": 0,
+      "bytes": 9961984,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/services/h-inference-20261011",
+      "exit_code": 0,
+      "bytes": 339554304,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/services/h-inference-20261011",
+      "exit_code": 0,
+      "bytes": 185692667,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/services/h-inference-20261013",
+      "exit_code": 0,
+      "bytes": 278267177,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/services/h-inference-20261013",
+      "exit_code": 0,
+      "bytes": 497715712,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro",
+      "exit_code": 0,
+      "bytes": 112569150976,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro",
+      "exit_code": 0,
+      "bytes": 106358850529,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/services/h-inference-20261023",
+      "exit_code": 0,
+      "bytes": 209624053,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/services/h-inference-20261023",
+      "exit_code": 0,
+      "bytes": 400546304,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train",
+      "exit_code": 0,
+      "bytes": 15618679808,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train",
+      "exit_code": 0,
+      "bytes": 11727715169,
+      "stderr": ""
+    },
+    {
+      "mode": "-sB1",
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/fugu-ultra",
+      "exit_code": 0,
+      "bytes": 4236273664,
+      "stderr": ""
+    },
+    {
+      "mode": "-sb",
+      "path": "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/fugu-ultra",
+      "exit_code": 0,
+      "bytes": 1817213739,
+      "stderr": ""
+    }
+  ],
+  "stage1_roots_total": {
+    "logical_bytes": 3303153737473,
+    "allocated_bytes": 3322031066624
+  },
+  "observed_change_from_stage1": {
+    "logical_bytes": 2969556339696,
+    "allocated_bytes": 2969568280576
+  },
+  "observed_change_less_unlink_bytes": {
+    "logical_bytes": 0,
+    "allocated_bytes": 0
+  },
+  "df": {
+    "before": {
+      "exit_code": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\nkataShared       42T   41T  1.9T  96% /mnt/shared-storage-gpfs2/solution-gpfs02/tangjia\nkataShared      500G  282G  219G  57% /mnt/shared-storage-user/tangjia\nkataShared       27T   26T  1.2T  96% /mnt/shared-storage-user/solution/tangjia\n",
+      "stderr": ""
+    },
+    "immediately_after": {
+      "exit_code": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\nkataShared       42T   41T  1.9T  96% /mnt/shared-storage-gpfs2/solution-gpfs02/tangjia\nkataShared      500G  282G  219G  57% /mnt/shared-storage-user/tangjia\nkataShared       27T   26T  1.2T  96% /mnt/shared-storage-user/solution/tangjia\n",
+      "stderr": ""
+    },
+    "after": {
+      "exit_code": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\nkataShared       42T   38T  4.6T  90% /mnt/shared-storage-gpfs2/solution-gpfs02/tangjia\nkataShared      500G  282G  219G  57% /mnt/shared-storage-user/tangjia\nkataShared       27T   26T  1.2T  96% /mnt/shared-storage-user/solution/tangjia\n",
+      "stderr": ""
+    },
+    "before_bytes": {
+      "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia": {
+        "source": "kataShared",
+        "size": 46179488366592,
+        "used": 44130398896128,
+        "available": 2049089470464,
+        "use_percent": "96%"
+      },
+      "/mnt/shared-storage-user/tangjia": {
+        "source": "kataShared",
+        "size": 536870912000,
+        "used": 302535147520,
+        "available": 234335764480,
+        "use_percent": "57%"
+      },
+      "/mnt/shared-storage-user/solution/tangjia": {
+        "source": "kataShared",
+        "size": 29686813949952,
+        "used": 28436710031360,
+        "available": 1250103918592,
+        "use_percent": "96%"
+      }
+    },
+    "after_bytes": {
+      "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia": {
+        "source": "kataShared",
+        "size": 46179488366592,
+        "used": 41160831664128,
+        "available": 5018656702464,
+        "use_percent": "90%"
+      },
+      "/mnt/shared-storage-user/tangjia": {
+        "source": "kataShared",
+        "size": 536870912000,
+        "used": 302535147520,
+        "available": 234335764480,
+        "use_percent": "57%"
+      },
+      "/mnt/shared-storage-user/solution/tangjia": {
+        "source": "kataShared",
+        "size": 29686813949952,
+        "used": 28436710031360,
+        "available": 1250103918592,
+        "use_percent": "96%"
+      }
+    },
+    "available_delta_bytes": {
+      "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia": 2969567232000,
+      "/mnt/shared-storage-user/tangjia": 0,
+      "/mnt/shared-storage-user/solution/tangjia": 0
+    }
+  },
+  "integrity": {
+    "before": {
+      "event": "pre_integrity",
+      "weights": [
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00002-of-00006.safetensors": {
+              "inode": 3126869948,
+              "logical_bytes": 3999615808
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00005-of-00006.safetensors": {
+              "inode": 3126869953,
+              "logical_bytes": 3991239264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00003-of-00006.safetensors": {
+              "inode": 3126869952,
+              "logical_bytes": 3997274128
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00004-of-00006.safetensors": {
+              "inode": 3126869949,
+              "logical_bytes": 3997290904
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00006-of-00006.safetensors": {
+              "inode": 3126869969,
+              "logical_bytes": 800062816
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00001-of-00006.safetensors": {
+              "inode": 3126869955,
+              "logical_bytes": 2034237568
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00002-of-00006.safetensors": {
+              "inode": 367964638,
+              "logical_bytes": 3999615808
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00005-of-00006.safetensors": {
+              "inode": 367964644,
+              "logical_bytes": 3991239264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00003-of-00006.safetensors": {
+              "inode": 367964640,
+              "logical_bytes": 3997274128
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00004-of-00006.safetensors": {
+              "inode": 367964643,
+              "logical_bytes": 3997290904
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00006-of-00006.safetensors": {
+              "inode": 367964645,
+              "logical_bytes": 800062816
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00001-of-00006.safetensors": {
+              "inode": 367964637,
+              "logical_bytes": 2034237568
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00002-of-00006.safetensors": {
+              "inode": 370014900,
+              "logical_bytes": 3999615808
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00005-of-00006.safetensors": {
+              "inode": 370014903,
+              "logical_bytes": 3991239264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00003-of-00006.safetensors": {
+              "inode": 370014901,
+              "logical_bytes": 3997274128
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00004-of-00006.safetensors": {
+              "inode": 370014902,
+              "logical_bytes": 3997290904
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00006-of-00006.safetensors": {
+              "inode": 370014904,
+              "logical_bytes": 800062816
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00001-of-00006.safetensors": {
+              "inode": 370014899,
+              "logical_bytes": 2034237568
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00002-of-00006.safetensors": {
+              "inode": 2673251552,
+              "logical_bytes": 3999615808
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00005-of-00006.safetensors": {
+              "inode": 2673251555,
+              "logical_bytes": 3991239264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00003-of-00006.safetensors": {
+              "inode": 2673251554,
+              "logical_bytes": 3997274128
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00004-of-00006.safetensors": {
+              "inode": 2673251553,
+              "logical_bytes": 3997290904
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00006-of-00006.safetensors": {
+              "inode": 2673251556,
+              "logical_bytes": 800062816
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00001-of-00006.safetensors": {
+              "inode": 2673251550,
+              "logical_bytes": 2034237568
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00002-of-00006.safetensors": {
+              "inode": 2727628208,
+              "logical_bytes": 3999615808
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00005-of-00006.safetensors": {
+              "inode": 2727628260,
+              "logical_bytes": 3991239264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00003-of-00006.safetensors": {
+              "inode": 2727628209,
+              "logical_bytes": 3997274128
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00004-of-00006.safetensors": {
+              "inode": 2727628225,
+              "logical_bytes": 3997290904
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00006-of-00006.safetensors": {
+              "inode": 2728653321,
+              "logical_bytes": 800062816
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00001-of-00006.safetensors": {
+              "inode": 2727628221,
+              "logical_bytes": 2034237568
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/sft/final",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/sft/final/model.safetensors": {
+              "inode": 3125844797,
+              "logical_bytes": 18819722392
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/sft/final/training_args.bin": {
+              "inode": 3125844758,
+              "logical_bytes": 5265
+            }
+          },
+          "expected_count": 2,
+          "observed_count": 2,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/consolidated-00001-of-00002.safetensors": {
+              "inode": 2581585551,
+              "logical_bytes": 19839869982
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00002-of-00006.safetensors": {
+              "inode": 2580560510,
+              "logical_bytes": 4996664584
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00005-of-00006.safetensors": {
+              "inode": 2581585548,
+              "logical_bytes": 4996675032
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00003-of-00006.safetensors": {
+              "inode": 2581585542,
+              "logical_bytes": 4980946432
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00004-of-00006.safetensors": {
+              "inode": 2581585545,
+              "logical_bytes": 4980946416
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/consolidated-00002-of-00002.safetensors": {
+              "inode": 2581585557,
+              "logical_bytes": 5953165906
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00006-of-00006.safetensors": {
+              "inode": 2581585549,
+              "logical_bytes": 930386318
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00001-of-00006.safetensors": {
+              "inode": 2580560500,
+              "logical_bytes": 4907440626
+            }
+          },
+          "expected_count": 8,
+          "observed_count": 8,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/model.safetensors": {
+              "inode": 2397391077,
+              "logical_bytes": 17907663008
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/config.json": {
+              "inode": 2397391075,
+              "logical_bytes": 1982
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/tokenizer_config.json": {
+              "inode": 2397391079,
+              "logical_bytes": 1120
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/chat_template.jinja": {
+              "inode": 2397391078,
+              "logical_bytes": 7756
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/tokenizer.json": {
+              "inode": 2397391080,
+              "logical_bytes": 19989325
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/generation_config.json": {
+              "inode": 2397391076,
+              "logical_bytes": 116
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/model-00003-of-00004.safetensors": {
+              "inode": 204775055,
+              "logical_bytes": 3864726408
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/model-00002-of-00004.safetensors": {
+              "inode": 203749976,
+              "logical_bytes": 3919792600
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/config.json": {
+              "inode": 203749952,
+              "logical_bytes": 1376
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/export.json": {
+              "inode": 217076890,
+              "logical_bytes": 566
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/model-00004-of-00004.safetensors": {
+              "inode": 203750001,
+              "logical_bytes": 3457354264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/tokenizer_config.json": {
+              "inode": 208875734,
+              "logical_bytes": 689
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/chat_template.jinja": {
+              "inode": 205800306,
+              "logical_bytes": 2507
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/model.safetensors.index.json": {
+              "inode": 204775094,
+              "logical_bytes": 27788
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/tokenizer.json": {
+              "inode": 212976331,
+              "logical_bytes": 11421892
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/generation_config.json": {
+              "inode": 203749966,
+              "logical_bytes": 217
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/model-00001-of-00004.safetensors": {
+              "inode": 203749975,
+              "logical_bytes": 3989398544
+            }
+          },
+          "expected_count": 11,
+          "observed_count": 11,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        }
+      ],
+      "inputs": {
+        "lock": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/prospective-1360-paper/eval-lock/policy-lock.json",
+        "policy_sha256": "689f160f855cfa1bda517ef2b5539e7ed4babbfd31792dfa6516f034c030bb48",
+        "peer_sqlite": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v3-review-hZRRodlk/peer-cache/peer-verify.sqlite",
+        "peer_sqlite_bytes": 1761280,
+        "peer_header_ok": true,
+        "pythonpath": {
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/deepseek-flash-probe-HyMI7mZ0": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/deorch-commercial-review-zrv57Dt6": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/smoke-four-domains": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v21-hybrid-revised-pyyaG6QM": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v3-review-hZRRodlk": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/icml2027-rebuttal-upgrade/code": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-iid-diagnostic-eUqxs1B6": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-oof-dmmBc1m8": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/prospective-1360-paper": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/lib": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2": true
+        },
+        "protected": {
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/sft/final": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/deepseek-flash-probe-HyMI7mZ0": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/deorch-commercial-review-zrv57Dt6": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/smoke-four-domains": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v21-hybrid-revised-pyyaG6QM": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v3-review-hZRRodlk": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v3-review-hZRRodlk/eval": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v3-review-hZRRodlk/peer-cache": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/icml2027-cpu-method-v2": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/icml2027-rebuttal-upgrade": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/icml2027-rebuttal-upgrade/code": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-iid-diagnostic-eUqxs1B6": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-oof-dmmBc1m8": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/prospective-1360-paper": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/lib": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512": true,
+          "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train": true
+        },
+        "passed": true
+      }
+    },
+    "after": {
+      "event": "offline_post_integrity",
+      "weights": [
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00002-of-00006.safetensors": {
+              "inode": 3126869948,
+              "logical_bytes": 3999615808
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00005-of-00006.safetensors": {
+              "inode": 3126869953,
+              "logical_bytes": 3991239264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00003-of-00006.safetensors": {
+              "inode": 3126869952,
+              "logical_bytes": 3997274128
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00004-of-00006.safetensors": {
+              "inode": 3126869949,
+              "logical_bytes": 3997290904
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00006-of-00006.safetensors": {
+              "inode": 3126869969,
+              "logical_bytes": 800062816
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224/model-00001-of-00006.safetensors": {
+              "inode": 3126869955,
+              "logical_bytes": 2034237568
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00002-of-00006.safetensors": {
+              "inode": 367964638,
+              "logical_bytes": 3999615808
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00005-of-00006.safetensors": {
+              "inode": 367964644,
+              "logical_bytes": 3991239264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00003-of-00006.safetensors": {
+              "inode": 367964640,
+              "logical_bytes": 3997274128
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00004-of-00006.safetensors": {
+              "inode": 367964643,
+              "logical_bytes": 3997290904
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00006-of-00006.safetensors": {
+              "inode": 367964645,
+              "logical_bytes": 800062816
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224/model-00001-of-00006.safetensors": {
+              "inode": 367964637,
+              "logical_bytes": 2034237568
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00002-of-00006.safetensors": {
+              "inode": 370014900,
+              "logical_bytes": 3999615808
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00005-of-00006.safetensors": {
+              "inode": 370014903,
+              "logical_bytes": 3991239264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00003-of-00006.safetensors": {
+              "inode": 370014901,
+              "logical_bytes": 3997274128
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00004-of-00006.safetensors": {
+              "inode": 370014902,
+              "logical_bytes": 3997290904
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00006-of-00006.safetensors": {
+              "inode": 370014904,
+              "logical_bytes": 800062816
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128/model-00001-of-00006.safetensors": {
+              "inode": 370014899,
+              "logical_bytes": 2034237568
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00002-of-00006.safetensors": {
+              "inode": 2673251552,
+              "logical_bytes": 3999615808
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00005-of-00006.safetensors": {
+              "inode": 2673251555,
+              "logical_bytes": 3991239264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00003-of-00006.safetensors": {
+              "inode": 2673251554,
+              "logical_bytes": 3997274128
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00004-of-00006.safetensors": {
+              "inode": 2673251553,
+              "logical_bytes": 3997290904
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00006-of-00006.safetensors": {
+              "inode": 2673251556,
+              "logical_bytes": 800062816
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032/model-00001-of-00006.safetensors": {
+              "inode": 2673251550,
+              "logical_bytes": 2034237568
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00002-of-00006.safetensors": {
+              "inode": 2727628208,
+              "logical_bytes": 3999615808
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00005-of-00006.safetensors": {
+              "inode": 2727628260,
+              "logical_bytes": 3991239264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00003-of-00006.safetensors": {
+              "inode": 2727628209,
+              "logical_bytes": 3997274128
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00004-of-00006.safetensors": {
+              "inode": 2727628225,
+              "logical_bytes": 3997290904
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00006-of-00006.safetensors": {
+              "inode": 2728653321,
+              "logical_bytes": 800062816
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064/model-00001-of-00006.safetensors": {
+              "inode": 2727628221,
+              "logical_bytes": 2034237568
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/sft/final",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/sft/final/model.safetensors": {
+              "inode": 3125844797,
+              "logical_bytes": 18819722392
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/sft/final/training_args.bin": {
+              "inode": 3125844758,
+              "logical_bytes": 5265
+            }
+          },
+          "expected_count": 2,
+          "observed_count": 2,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/consolidated-00001-of-00002.safetensors": {
+              "inode": 2581585551,
+              "logical_bytes": 19839869982
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00002-of-00006.safetensors": {
+              "inode": 2580560510,
+              "logical_bytes": 4996664584
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00005-of-00006.safetensors": {
+              "inode": 2581585548,
+              "logical_bytes": 4996675032
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00003-of-00006.safetensors": {
+              "inode": 2581585542,
+              "logical_bytes": 4980946432
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00004-of-00006.safetensors": {
+              "inode": 2581585545,
+              "logical_bytes": 4980946416
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/consolidated-00002-of-00002.safetensors": {
+              "inode": 2581585557,
+              "logical_bytes": 5953165906
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00006-of-00006.safetensors": {
+              "inode": 2581585549,
+              "logical_bytes": 930386318
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512/model-00001-of-00006.safetensors": {
+              "inode": 2580560500,
+              "logical_bytes": 4907440626
+            }
+          },
+          "expected_count": 8,
+          "observed_count": 8,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/model.safetensors": {
+              "inode": 2397391077,
+              "logical_bytes": 17907663008
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/config.json": {
+              "inode": 2397391075,
+              "logical_bytes": 1982
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/tokenizer_config.json": {
+              "inode": 2397391079,
+              "logical_bytes": 1120
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/chat_template.jinja": {
+              "inode": 2397391078,
+              "logical_bytes": 7756
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/tokenizer.json": {
+              "inode": 2397391080,
+              "logical_bytes": 19989325
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60/generation_config.json": {
+              "inode": 2397391076,
+              "logical_bytes": 116
+            }
+          },
+          "expected_count": 6,
+          "observed_count": 6,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        {
+          "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200",
+          "files": {
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/model-00003-of-00004.safetensors": {
+              "inode": 204775055,
+              "logical_bytes": 3864726408
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/model-00002-of-00004.safetensors": {
+              "inode": 203749976,
+              "logical_bytes": 3919792600
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/config.json": {
+              "inode": 203749952,
+              "logical_bytes": 1376
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/export.json": {
+              "inode": 217076890,
+              "logical_bytes": 566
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/model-00004-of-00004.safetensors": {
+              "inode": 203750001,
+              "logical_bytes": 3457354264
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/tokenizer_config.json": {
+              "inode": 208875734,
+              "logical_bytes": 689
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/chat_template.jinja": {
+              "inode": 205800306,
+              "logical_bytes": 2507
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/model.safetensors.index.json": {
+              "inode": 204775094,
+              "logical_bytes": 27788
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/tokenizer.json": {
+              "inode": 212976331,
+              "logical_bytes": 11421892
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/generation_config.json": {
+              "inode": 203749966,
+              "logical_bytes": 217
+            },
+            "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200/model-00001-of-00004.safetensors": {
+              "inode": 203749975,
+              "logical_bytes": 3989398544
+            }
+          },
+          "expected_count": 11,
+          "observed_count": 11,
+          "passed": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        }
+      ],
+      "inputs": {
+        "lock": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/prospective-1360-paper/eval-lock/policy-lock.json",
+        "policy_sha256": "689f160f855cfa1bda517ef2b5539e7ed4babbfd31792dfa6516f034c030bb48",
+        "peer_sqlite": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v3-review-hZRRodlk/peer-cache/peer-verify.sqlite",
+        "peer_sqlite_bytes": 1761280,
+        "peer_header_ok": true,
+        "pythonpath": {
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/deepseek-flash-probe-HyMI7mZ0": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/deorch-commercial-review-zrv57Dt6": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/smoke-four-domains": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v21-hybrid-revised-pyyaG6QM": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v3-review-hZRRodlk": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/icml2027-rebuttal-upgrade/code": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-iid-diagnostic-eUqxs1B6": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-oof-dmmBc1m8": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/prospective-1360-paper": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/lib": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2": true
+        },
+        "protected": {
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-C/exports/best/step-000224": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-D-formal/exports/best/step-000224": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/balance-E/exports/best/step-000128": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/A/best/step-000032": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/exports/B/best/step-000064": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/conductor-scale-20261122-v1/sft/final": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/deepseek-flash-probe-HyMI7mZ0": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/deorch-commercial-review-zrv57Dt6": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/smoke-four-domains": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v2-cascade-zj4w2VlP": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v21-hybrid-revised-pyyaG6QM": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v3-review-hZRRodlk": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v3-review-hZRRodlk/eval": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/graft-v3-review-hZRRodlk/peer-cache": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/icml2027-cpu-method-v2": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/icml2027-rebuttal-upgrade": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/icml2027-rebuttal-upgrade/code": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/exp1_7b": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-iid-diagnostic-eUqxs1B6": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p1-multi-graft-oof-dmmBc1m8": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/prospective-1360-paper": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/lib": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200": true,
+          "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/models/Devstral-Small-2-24B-Instruct-2512": true,
+          "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train": true
+        },
+        "passed": true
+      }
+    },
+    "weight_groups_match": true,
+    "locked_inputs_pass": true,
+    "additional": {
+      "remaining_candidates": [],
+      "peer_sqlite_quick_check": [
+        "ok"
+      ],
+      "peer_sqlite_sha256": "d617ed93e95e1e1ec557541eea072d53b83b2b7f091fb872967da7735438721c"
+    }
+  },
+  "offline_cpu_tests": {
+    "phase2": {
+      "expected": 13,
+      "ran": 13,
+      "passed": true,
+      "exit_code": 0,
+      "log": "PHASE2\ntest_all_ons_and_filtered_ons_are_calendar_equivalent (test_phase2.BettingTests.test_all_ons_and_filtered_ons_are_calendar_equivalent) ... ok\ntest_filter_and_calendar_index (test_phase2.BettingTests.test_filter_and_calendar_index) ... ok\ntest_invariants (test_phase2.BettingTests.test_invariants) ... ok\ntest_predictability_and_nested_inversion (test_phase2.BettingTests.test_predictability_and_nested_inversion) ... ok\ntest_stress_range (test_phase2.BettingTests.test_stress_range) ... ok\ntest_tilt (test_phase2.BettingTests.test_tilt) ... ok\ntest_anchored_typed_grading (test_phase2.ProbeTests.test_anchored_typed_grading) ... ok\ntest_dag (test_phase2.ProbeTests.test_dag) ... ok\ntest_final_tags (test_phase2.ProbeTests.test_final_tags) ... ok\ntest_months_years (test_phase2.ProbeTests.test_months_years) ... ok\ntest_length_fold_excludes_holdout_targets (test_phase2.RoutingTests.test_length_fold_excludes_holdout_targets) ... ok\ntest_role_and_ridge (test_phase2.RoutingTests.test_role_and_ridge) ... ok\ntest_signed_evoi_and_sunk_cost (test_phase2.RoutingTests.test_signed_evoi_and_sunk_cost) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 13.230s\n\nOK\nPHASE2_EXIT=0"
+    },
+    "archived": {
+      "expected": 12,
+      "ran": 12,
+      "passed": true,
+      "exit_code": 0,
+      "log": "test_authentication_precedes_prospective_blind_disk_open (test_prospective_paper.PanelTests.test_authentication_precedes_prospective_blind_disk_open) ... ok\ntest_duplicate_normalized_question_rejected (test_prospective_paper.PanelTests.test_duplicate_normalized_question_rejected) ... ok\ntest_exact_sizes_no_overlap_and_reproducible_seal (test_prospective_paper.PanelTests.test_exact_sizes_no_overlap_and_reproducible_seal) ... ok\ntest_blind_switch_starts_after_the_boundary_and_failure_keeps_base (test_prospective_paper.EvaluationTests.test_blind_switch_starts_after_the_boundary_and_failure_keeps_base) ... ok\ntest_empirical_verify_skips_invalid_base_with_no_peer_records (test_prospective_paper.EvaluationTests.test_empirical_verify_skips_invalid_base_with_no_peer_records) ... ok\ntest_joint_ts_reveals_only_selected_and_frozen_pass_stays_frozen (test_prospective_paper.EvaluationTests.test_joint_ts_reveals_only_selected_and_frozen_pass_stays_frozen) ... ok\ntest_no_positive_validation_gain_locks_base_for_all_policy_thresholds (test_prospective_paper.EvaluationTests.test_no_positive_validation_gain_locks_base_for_all_policy_thresholds) ... ok\ntest_real_crossfit_and_native_legacy_pipeline_on_synthetic_features (test_prospective_paper.EvaluationTests.test_real_crossfit_and_native_legacy_pipeline_on_synthetic_features) ... ok\ntest_s4_uses_last_promoted_strategy_as_baseline (test_prospective_paper.EvaluationTests.test_s4_uses_last_promoted_strategy_as_baseline) ... ok\ntest_shared_cost_bound_and_missing_record_conservative (test_prospective_paper.EvaluationTests.test_shared_cost_bound_and_missing_record_conservative) ... ok\ntest_stage_one_never_passes_a_prospective_split_to_loader (test_prospective_paper.EvaluationTests.test_stage_one_never_passes_a_prospective_split_to_loader) ... ok\ntest_token_trap_uses_the_underlying_provider_tariff (test_prospective_paper.EvaluationTests.test_token_trap_uses_the_underlying_provider_tariff) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 18.395s\n\nOK\nARCHIVED_EXIT=0"
+    }
+  },
+  "gpu_commands": 0,
+  "commercial_api_calls": 0,
+  "unlisted_unlinks": 0,
+  "preflight_retry": {
+    "reason": "Remote Python has no hashlib.file_digest. Used streaming SHA-256 instead.",
+    "unlinks_before_retry": 0
+  },
+  "scope": [
+    "The open-FD scan covered the SSH container PID namespace.",
+    "Reclaimed bytes are the sums of the unlinked file lengths and stat-allocated blocks, excluding shared filesystem accounting delays.",
+    "Root totals sum individual GNU du measurements and can conservatively count shared conda hard links in each environment."
+  ]
+}

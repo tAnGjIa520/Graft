@@ -1,0 +1,22 @@
+test_missing_archived_source_fails_closed (test_preflight.DataTest.test_missing_archived_source_fails_closed) ... ok
+test_nfkc_and_archived_eval_are_excluded (test_preflight.DataTest.test_nfkc_and_archived_eval_are_excluded) ... ok
+test_probe_is_balanced_and_deterministic (test_preflight.DataTest.test_probe_is_balanced_and_deterministic) ... ok
+test_four_mib_residual_is_allowed_only_when_no_compute_process_exists (test_preflight.HolderTest.test_four_mib_residual_is_allowed_only_when_no_compute_process_exists) ... ok
+test_host_mismatch_blocks_nvidia_calls (test_preflight.HolderTest.test_host_mismatch_blocks_nvidia_calls) ... ok
+test_no_release_if_foreign_process_present (test_preflight.HolderTest.test_no_release_if_foreign_process_present) ... ok
+test_scope_and_exception_restore (test_preflight.HolderTest.test_scope_and_exception_restore) ... ok
+test_bootstrap_uses_paired_and_complete_rows (test_icml_audit.OfflineAuditTest.test_bootstrap_uses_paired_and_complete_rows) ... ok
+test_symmetric_head_has_exactly_fifteen_features (test_icml_audit.OfflineAuditTest.test_symmetric_head_has_exactly_fifteen_features) ... ok
+test_vectorized_certificate_matches_signed_scalar_implementation (test_icml_audit.OfflineAuditTest.test_vectorized_certificate_matches_signed_scalar_implementation) ... ok
+test_blind_read_requires_policy_and_separate_review_receipt (test_formal_tracks.FormalTest.test_blind_read_requires_policy_and_separate_review_receipt) ... ok
+test_entropy_provides_gradient_when_group_has_no_reward_signal (test_formal_tracks.FormalTest.test_entropy_provides_gradient_when_group_has_no_reward_signal) ... ok
+test_partition_never_reuses_probe_and_only_has_k3_to_k5 (test_formal_tracks.FormalTest.test_partition_never_reuses_probe_and_only_has_k3_to_k5) ... ok
+test_startup_limit_rejects_more_than_600_seconds (test_formal_tracks.FormalTest.test_startup_limit_rejects_more_than_600_seconds) ... ok
+test_symmetric_and_length_head_shapes (test_formal_tracks.FormalTest.test_symmetric_and_length_head_shapes) ... ok
+test_terminal_rewrite_preserves_plan_prefix (test_formal_tracks.FormalTest.test_terminal_rewrite_preserves_plan_prefix) ... ok
+test_verifier_family_controls_have_correct_coverage (test_formal_tracks.FormalTest.test_verifier_family_controls_have_correct_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.136s
+
+OK

@@ -1,0 +1,11 @@
+{
+  "pool": 600,
+  "covered_multistep_ids": 447,
+  "max_example_tokens": 6009,
+  "p95": 3643,
+  "two_epoch_token_bounds": [
+    1305532,
+    1874770
+  ],
+  "eos": 248046
+}

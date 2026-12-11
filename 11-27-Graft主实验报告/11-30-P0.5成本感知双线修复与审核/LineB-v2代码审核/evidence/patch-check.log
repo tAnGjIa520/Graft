@@ -1,0 +1,7 @@
+git apply --check --whitespace=error against released v1: OK
+Byte-identical reconstructed source and bash -n: OK
+exp1_7b/balanced_eval.py
+exp1_7b/run_p05_lineb_v2.sh
+exp1_7b/sft_warmstart.py
+exp1_7b/test_lineb_v2.py
+exp1_7b/train.py

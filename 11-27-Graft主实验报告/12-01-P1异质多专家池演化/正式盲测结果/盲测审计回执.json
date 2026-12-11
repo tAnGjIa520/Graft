@@ -1,0 +1,95 @@
+{
+  "node": "9197487-wqv86",
+  "lock_sha256": "41bca6ff5b50a428684a0941549b46fb01a21c38ad942a6beaf8abe912a5c6b5",
+  "p1_blind_sha256": "9f59769630655e7c9814b8ef1bdb12d2c9d8809c58fde62b4dac197310c00dc6",
+  "gpu_release": {
+    "index": 3,
+    "memory_free_mib": 143427,
+    "memory_used_mib": 0,
+    "time_utc": "2026-12-01T13:12:20.057551+00:00",
+    "utilization_pct": 0,
+    "uuid": "GPU-a18626a4-be9e-480e-e798-b3218256c1e9"
+  },
+  "gpu_final": {
+    "index": 3,
+    "memory_free_mib": 143424,
+    "memory_used_mib": 4,
+    "utilization_pct": 0,
+    "uuid": "GPU-a18626a4-be9e-480e-e798-b3218256c1e9"
+  },
+  "gpu_final_compute_apps": [],
+  "gpu_final_time_utc": "2026-12-01T13:14:51.268776+00:00",
+  "port_18133_listening": false,
+  "original_api_ledger": 3176,
+  "paid_requests": 0,
+  "offline_scoring_vllm_requests": 0,
+  "expected_unique_model_replies": 2301,
+  "timing": [
+    "2026-12-01T11:58:15.595122+00:00 vllm-start 4 191185",
+    "2026-12-01T11:59:11.614916+00:00 vllm-ready 4",
+    "2026-12-01T11:59:11.615044+00:00 collect-start 4 blind full",
+    "2026-12-01T12:12:29.270737+00:00 coverage 4 blind full {'last': 382, 'single': 385} think_unclosed 0 nonempty 767 correct 325",
+    "2026-12-01T12:12:30.051906+00:00 gpu3-released 0 143427 90",
+    "2026-12-01T12:12:30.184813+00:00 vllm-start 5 210173",
+    "2026-12-01T12:13:32.203492+00:00 vllm-ready 5",
+    "2026-12-01T12:13:32.203617+00:00 collect-start 5 blind full",
+    "2026-12-01T13:07:21.062372+00:00 coverage 5 blind full {'last': 382, 'single': 385} think_unclosed 225 nonempty 767 correct 362",
+    "2026-12-01T13:07:21.787260+00:00 gpu3-released 0 143427 72",
+    "2026-12-01T13:07:21.904799+00:00 vllm-start 6 262981",
+    "2026-12-01T13:07:59.918935+00:00 vllm-ready 6",
+    "2026-12-01T13:07:59.919055+00:00 collect-start 6 blind full",
+    "2026-12-01T13:12:19.193052+00:00 coverage 6 blind full {'last': 382, 'single': 385} think_unclosed 0 nonempty 767 correct 228",
+    "2026-12-01T13:12:19.941203+00:00 gpu3-released 0 143427 100",
+    "2026-12-01T13:12:20.057551+00:00 gpu3-released 0 143427 0",
+    "2026-12-01T13:12:20.058413+00:00 blind-evaluation-start",
+    "2026-12-01T13:13:18.334967+00:00 blind-evaluation-done"
+  ],
+  "signed_heldout_file_sha256": "8817d5d19821e377b72c00265dbf54174ebab84ded96bde13340b41c18e7d0ec",
+  "lock_unchanged": true,
+  "model_downloads": 0,
+  "specialist_blind_hashes": {
+    "blind-r4.json": "89c4ae589b20e3b1ad623ac5141cbe03208608e8b267dd73b5adefa595e06f5d",
+    "blind-r5.json": "490cfa5a82468b15503cbf2993859f03868ae9ea8954f065c7c13e9f2f147ceb",
+    "blind-r6.json": "21e34f4d6521c09bb95af75ef30aec9832af4aadce1c29f0505dfd78eca53326"
+  },
+  "acquisition": {
+    "4": {
+      "routes": {
+        "last": 382,
+        "single": 385
+      },
+      "score_sha256": "5af6848052869b198852970f54f1c7af7e12aff972bd75bd8a61dd9c8ca298b3",
+      "think_unclosed": 0
+    },
+    "5": {
+      "routes": {
+        "last": 382,
+        "single": 385
+      },
+      "score_sha256": "5af6848052869b198852970f54f1c7af7e12aff972bd75bd8a61dd9c8ca298b3",
+      "think_unclosed": 225
+    },
+    "6": {
+      "routes": {
+        "last": 382,
+        "single": 385
+      },
+      "score_sha256": "5af6848052869b198852970f54f1c7af7e12aff972bd75bd8a61dd9c8ca298b3",
+      "think_unclosed": 0
+    }
+  },
+  "signed_train_val_specialists": {
+    "graft_train-r4.json": "5ab3202e8df87376528b5604131efecb40315072e641297ad4cb373876d09c16",
+    "graft_train-r5.json": "1117a9061d7b220af861c6c09738faabf85d99444ea6d0e191753dbc0dfad166",
+    "graft_train-r6.json": "a59e4e525f99611306497ac0ade7c1172ab8560ed14146934b566ce08b96d8f4",
+    "graft_val-r4.json": "60ca07a431a0fcb07ed6a32b65c1758f492b706ea6cf3c0f948b02cc96d077a1",
+    "graft_val-r5.json": "35a08bcfd756e0697921c2033fed79f578b13c98b188c0461c2d7c798e94aef5",
+    "graft_val-r6.json": "ca5d249b9ebb636c1d5154353af45c664628e9a7c573ad1583b64647477adb36"
+  },
+  "independent_round_counts": [
+    129,
+    128,
+    128
+  ],
+  "workflow": "existing local model snapshots with vLLM loopback restriction; CPU blind scoring denies network"
+}

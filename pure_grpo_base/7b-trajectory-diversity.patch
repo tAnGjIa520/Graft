@@ -1,0 +1,70 @@
+--- a/train_step.py
++++ b/train_step.py
+@@ -89,20 +89,32 @@
+     'logiqa':'For the final answer, return the option letter inside <answer>...</answer>.',
+ }
+ manifest_hash=hashlib.sha256((ROOT/'train.jsonl.gz').read_bytes()).hexdigest()
++DIVERSITY_PER_EXTRA_MODEL = 0.05
++DIVERSITY_BONUS_CAP = 0.10
+ args_record=dict(steps=1,sampler='live_vllm_completions_sse',questions=16,group_size=8,workflow_threads=64,per_role=limits,seed=7,
+     worker_models=WORKERS,planner=model_path,planner_thinking=False,worker_max_tokens=4096,planner_max_new_tokens=1024,
+     optimizer='CPU FP32 master AdamW',compute_dtype='bf16',attention='sdpa',fast_delta_conv=False,
+     planner_batch_size=128,planner_requests=1,train_micro_batch=4,dataset_sha256=manifest_hash,
++    reward_definition='correct_plus_within_trajectory_diversity',diversity_per_extra_model=DIVERSITY_PER_EXTRA_MODEL,
++    diversity_bonus_cap=DIVERSITY_BONUS_CAP,diversity_requires_correct=True,
+     full_trainable_parameters=sum(p.numel() for p in model.parameters() if p.requires_grad))
+ dump('config.json',args_record)
++def trajectory_reward(correct, calls):
++    distinct = len({WORKERS[call['worker']] for call in calls})
++    extra = max(0, distinct - 1)
++    bonus = min(DIVERSITY_BONUS_CAP, DIVERSITY_PER_EXTRA_MODEL * extra) if correct else 0.0
++    return dict(correct=correct, distinct_workers=distinct, diversity_bonus=bonus,
++                reward=float(correct) + bonus)
++
+ def candidate(step,index,policy,key,raw):
+     t=tasks[key]; calls=[]
+     ident=dict(step=step,candidate=index,policy_sha256=policy,task_id=key,domain=t['domain'],workflow=raw)
+     try:
+         steps=parse_workflow(raw,WORKERS)
+     except InvalidWorkflow as e:
+-        emit(f'trajectories-{step:02d}.jsonl',dict(**ident,valid=False,error=str(e),reward=0,calls=[]))
+-        return 0.
++        outcome=trajectory_reward(False, [])
++        emit(f'trajectories-{step:02d}.jsonl',dict(**ident,valid=False,error=str(e),calls=[],**outcome))
++        return outcome
+     def dispatch(role,question,subtask,context):
+         msgs=[dict(role='system',content=instructions[t['domain']])]+worker_messages(question,subtask,context)
+         with gates[role]:
+@@ -136,9 +148,10 @@
+         value=grade(t,answer)
+     assert type(value) is bool
+     compact_trace=[{k:v for k,v in entry.items() if k!='context'} for entry in trace]
+-    emit(f'trajectories-{step:02d}.jsonl',dict(**ident,valid=True,reward=int(value),calls=calls,trace=compact_trace,
++    outcome=trajectory_reward(value, calls)
++    emit(f'trajectories-{step:02d}.jsonl',dict(**ident,valid=True,**outcome,calls=calls,trace=compact_trace,
+         grade_seconds=time.time()-start))
+-    return float(value)
++    return outcome
+ 
+ class PilotTrainer(full.FullGRPOTrainer):
+     def _generate_and_score_completions(self,inputs):
+@@ -209,12 +222,16 @@
+     assert task_id==trainer.batch_ids and len(completions)==len(trainer.work)==128
+     assert all(a==b for a,(b,_) in zip(completions,trainer.work))
+     status('executing_and_scoring',step=step,generated=128,finished=sum(f.done() for _,f in trainer.work))
+-    vals=[f.result() for _,f in trainer.work]
++    outcomes=[f.result() for _,f in trainer.work]
++    vals=[o['reward'] for o in outcomes]
++    correct=torch.tensor([o['correct'] for o in outcomes]).reshape(16,8)
+     rs=torch.tensor(vals).reshape(16,8)
+     std=rs.std(dim=1,keepdim=True)
+     trainer.expected_adv=((rs-rs.mean(dim=1,keepdim=True))/(std+1e-4)).flatten()
+-    audit.reward_summary=dict(correct=int(rs.sum()),mixed_groups=int((std>0).sum()),
+-        by_domain={d:sum(int(rs[i].sum()) for i,k in enumerate(task_id[::8]) if tasks[k]['domain']==d) for d in instructions},
++    audit.reward_summary=dict(correct=int(correct.sum()),mixed_groups=int((std>0).sum()),
++        mixed_correctness_groups=int((correct.any(dim=1) & ~correct.all(dim=1)).sum()),
++        mean_diversity_bonus=sum(o['diversity_bonus'] for o in outcomes)/len(outcomes),
++        by_domain={d:sum(int(correct[i].sum()) for i,k in enumerate(task_id[::8]) if tasks[k]['domain']==d) for d in instructions},
+         rollout_seconds=time.monotonic()-audit.start)
+     return vals
+ 

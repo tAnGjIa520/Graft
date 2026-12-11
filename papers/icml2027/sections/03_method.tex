@@ -1,0 +1,68 @@
+\section{Method: Freeze-and-Graft at Execution Time}
+\label{sec:method}
+
+\subsection{Structure-Preserving Residual Adaptation}
+\label{sec:problem}
+
+Let $\pi_{\text{old}}$ be a trained orchestrator over an incumbent local pool $\mathcal{W}_{\text{old}} = \{0, 1, 2\}$ of distinct families (\texttt{Devstral-24B}, \texttt{Gemma-27B}, \texttt{Qwen3-32B}). Given task $x \sim \mathcal{D}$, $\pi_{\text{old}}$ emits workflow $\tau = (\sigma, a)$ with $K \le 5$ subtasks, access lists $\sigma$, and worker IDs $a = (a_1,\dots,a_K) \in \mathcal{W}_{\text{old}}^K$, yielding answer $y_{\text{base}}$, programmatic reward $R \in \{0,1\}$, and cost $C_{\text{base}}$. When $\mathcal{W}_{\text{old}}$ expands to $\mathcal{W}' = \mathcal{W}_{\text{old}} \cup \mathcal{W}_{\text{new}}$, we maximize
+\begin{equation}
+  U_\lambda(x, g) = R(x, g) - \lambda C(x, g), \quad J_\lambda(g) = \mathbb{E}[U_\lambda(x, g)],
+  \label{eq:utility}
+\end{equation}
+subject to anytime-valid non-regression $\Pr[J_\lambda(\hat g) \ge J_\lambda(g_{\text{prev}})] \ge 1-\delta$. Following residual policy learning~\citep{residual}, \textbf{Graft} keeps $\pi_{\text{old}}$ and $\mathcal{W}_{\text{old}}$ \emph{frozen}, preserves $\sigma$ and prefix $1\dots K-1$, and learns a lightweight residual router $g$ keeping $y_{\text{base}}$ or deferring step $K$ to $m \in \mathcal{W}_{\text{new}}$. Zero residual recovers $\pi_{\text{old}}$ identically, while paired counterfactuals $(Y_{\text{old}}, \{Y_m\})$ on $\mathcal{D}_{\text{train}}$ ($n=400$) bypass RL lock-in and remove RL entirely (\S\ref{sec:exp_motivation}).
+
+\subsection{Zero-New-Model 1-Token Local Peer Verification}
+\label{sec:peer_verify}
+
+After executing $\tau$ locally, Graft extracts two signals with \emph{zero new local models or verifier training}:
+
+\textbf{Zero-call telemetry (\texttt{Tier1+2}).} From the local trajectory alone, we compute 34-dim $z_{\text{tier}}$ spanning structural/formatting cues (length, finish reason, step count, AST/code fences, upstream agreement) and final-step token log-probability statistics (mean/min/percentile logprobs, entropy, answer-span margin; Appendix~\ref{app:specs}).
+
+\textbf{1-token $\mathrm{P}(\text{Yes})$ local peer verification.} To inject error signal orthogonal to author telemetry~\citep{panickssery2024} without hosting a new verifier, we query non-author incumbents $w \in \mathcal{W}_{\text{old}} \setminus \{a_K\}$ with $(x, y_{\text{base}})$ using a 1-token prefill prompt (\texttt{Yes}/\texttt{No}; Appendix~\ref{app:specs}) for log-odds~\citep{ptrue}:
+\begin{equation}
+  \ell_w(x, y_{\text{base}}) = \log\frac{p_w(\text{"Yes"}\!\mid\! x, y_{\text{base}})}{p_w(\text{"No"}\!\mid\! x, y_{\text{base}})}.
+\end{equation}
+With no autoregressive decoding, each check costs $c_{\text{ver}} = 0.0302$ local calls in median RTT ($0.108$--$0.258$\,s vs.\ $4.56$--$7.07$\,s generation; compute-bound ratios $\le 0.4492$ in \S\ref{sec:exp_ablation}, Appendix~\ref{app:verify_cost}).
+
+\textbf{Fold-local two-stage calibration and fusion.} Raw peer log-odds vary $>4\times$ across families (medians $+7.0/+29.25/+15.5$), and concatenating them into 34-dim $z_{\text{tier}}$ dilutes them. Graft runs \emph{nested fold-local two-stage stacking} on $\mathcal{D}_{\text{train}}$ (5-fold CV, L2-logistic $C \in \{10^{-3}\dots 1\}$, Platt $C=0.1$):
+(1) \emph{Stage 1} fits per-family $q_w = \sigma(\alpha_w \ell_w + \beta_w + \gamma_w^\top \mathbf{1}_{\text{avail},w})$ (0.00\% missing across 4,059 checks) and $\hat p_{\text{tier}} = \hat P(Y_{\text{old}}\!=\!1\mid z_{\text{tier}})$;
+(2) \emph{Stage 2} fuses $(\mathrm{logit}(\hat p_{\text{tier}}), \{\mathrm{logit}(q_w)\}_{w\in\mathcal{S}})$ + author one-hots into $\hat p_{\text{det}}(z_{\text{exec}})$ for author (\texttt{Fusion-SelfVerify}), 1 peer (\texttt{Fusion-1Peer}, deterministic lowest-index non-author in $(0,1,2)$), 2 peers (\texttt{Fusion-2Peer}, default), or all 3 (\texttt{Fusion-All3}).
+
+\textbf{Compact specialist capability heads.} To avoid 384-dim dilution at $n=400$, we fit $K_c=6$ spherical $k$-means prototypes on frozen \texttt{all-MiniLM-L6-v2} embeddings strictly on $\mathcal{D}_{\text{train}}$ (temp.\ $0.15$) and build 15-dim $\phi_{\text{cap}}$: nested OOF pre-exec logits ($z_{\text{pre,base}}, z_{\text{pre},m}$), runtime logit $\mathrm{logit}(\hat p_{\text{det}})$ and shift $\mathrm{logit}(\hat p_{\text{det}}) - z_{\text{pre,base}}$, 5 workflow cues (steps, $\log(1\!+\!\text{chars})$, 3 author one-hots; Appendix~\ref{app:specs}), and 6 cluster affinities (+3 peer stats $\mathrm{mean}/\min/\max\{\mathrm{logit}(q_w)\}$ = 18d; 15d controls in \S\ref{sec:exp_ablation}). For each $m \in \mathcal{W}_{\text{new}}$, we fit \emph{Joint} $\hat P(Y_m\!=\!1\mid\phi_{\text{cap}})$ and \emph{Conditional} $\hat p_m^{\text{cond}} = \hat p_{\text{det}}\hat P(Y_m\!=\!1 \!\mid\! Y_{\text{old}}\!=\!1, \phi_{\text{cap}}) + (1\!-\!\hat p_{\text{det}})\hat P(Y_m\!=\!1 \!\mid\! Y_{\text{old}}\!=\!0, \phi_{\text{cap}})$, locking whichever gives lower nested OOF Brier on $\mathcal{D}_{\text{train}}$.
+
+\subsection{Cost-Aware Residual Grafting Policies}
+\label{sec:policies}
+
+Given $\lambda$, estimated specialist cost $c_m$ (fixed tariff under hetero/equal pricing; training-estimated output tokens $\times$ rate under token pricing), $c_{\text{ver}}$, and validation-locked margin $\theta \in \{0, 0.005, 0.01, 0.02, 0.04, 0.06, 0.10, \infty\}$, Graft offers three nested modes (default \texttt{Fusion-2Peer}):
+
+\textbf{1. Cascade.} Run $\tau$ + 2-peer check ($2c_{\text{ver}}$) and escalate step $K$ to $m^\star = \arg\max_m g_m$ iff $g_{m^\star} > 0$, else \textsc{Keep}, where
+\begin{equation}
+  g_m(z_{\text{exec}}) = \hat p_m(z_{\text{exec}}) - \hat p_{\text{det}}(z_{\text{exec}}) - \lambda c_m - \theta.
+  \label{eq:cascade_gain}
+\end{equation}
+
+\textbf{2. Selective-Verify.} Run 2-peer checks \emph{only} when $\hat p_{\text{tier}} \in [w_L, w_H] \in \{[0.35, 0.65], [0.25, 0.75], [0.15, 0.85]\}$; otherwise fall back to the independent 15-dim \texttt{Tier1+2} detector and capability head (zero peer stats or verification fee) in Eq.~\eqref{eq:cascade_gain}.
+
+\textbf{3. Hybrid and Hybrid-Greedy.} Before local step $K$, estimate $p_0(x_{\text{pre}}), p_m^{\text{pre}}(x_{\text{pre}})$ on 390-dim $x_{\text{pre}}$ (MiniLM + 6 plan features; Appendix~\ref{app:specs}) and compare
+\begin{align}
+  V_{\text{bypass}}(m) &= p_m^{\text{pre}} - p_0 - \lambda\big(c_m - c_{\text{loc}}(a_K)\big) - \theta, \label{eq:bypass}\\
+  V_{\text{casc}}(x_{\text{pre}}) &= \frac{1}{k}\!\sum_{i \in \mathcal{N}_k(p_0)} \!\max\!\Big(0, \max_{m} (\Delta_{i,m}^{\text{oof}} - \lambda c_m - \theta)\Big) \nonumber\\
+  &\quad - 2\lambda c_{\text{ver}}, \label{eq:voi}
+\end{align}
+with $\Delta_{i,m}^{\text{oof}} := \hat p_m^{\text{oof}}(z_i) - \hat p_{\text{det}}^{\text{oof}}(z_i)$ over the $k=48$ nearest OOF neighbors $\mathcal{N}_k(p_0)$ (1D $p_0$ curbs variance at $n=400$; 14d EVOI and native \textsc{Bypass} are evaluated in post-lock \texttt{Graft v2}, Appendix~\ref{app:sweeps}). \texttt{Hybrid} picks \textsc{Bypass} to $m^\star = \arg\max_m V_{\text{bypass}}(m)$ if $V_{\text{bypass}}(m^\star) > \max(0, V_{\text{casc}})$, \textsc{Keep} if $V_{\text{casc}} \le 0$, else \textsc{Cascade} (Eq.~\ref{eq:cascade_gain}; $\theta=0$ gives \texttt{Hybrid-Greedy}). Unified \textbf{\texttt{Graft (Auto-Mode)}} jointly locks $(\text{mode}, \theta, [w_L, w_H])$ maximizing paired gain on $\mathcal{D}_{\text{val}}$ ($n=200$), reverting to $\theta=\infty$ (\texttt{Base}) if $\le 0$.
+
+\subsection{Anytime-Valid Certification and Multi-Round Gating}
+\label{sec:certify}
+
+To block validation optimism or pre-promotion drift, Graft monitors paired differences $d_i = U_\lambda(x_i, g) - U_\lambda(x_i, g_{\text{prev}})$ on a disjoint stream with pre-committed span $S = 1 + \lambda\Delta C_{\max}$ under hard caps ($T_{\max}=6{,}144$ TACO, $4{,}096$ others; Appendix~\ref{app:specs}). Rescaling $z_i = (d_i + S)/(2S) \in [0, 1]$, we run \texttt{BettingLowerCS} (Eq.~\ref{eq:betting_martingale}) at $\delta_t = \delta/(t(t+1))$ ($\delta=0.05$ single-round), or its disagreement-conditioned asymmetric ONS refinement (\texttt{DC-ONS-Betting}, Cor.~\ref{cor:dcons}), which skips duplicate shadow execution on identical-path queries. \textbf{Shadow-then-Promote} serves $g_{\text{prev}}$ while shadowing $g$ until $n_{\text{stop}} = \inf\{n : M_n(\frac{1}{2}) \ge 1/\delta_t\}$, promoting from $n_{\text{stop}}+1$ onward (Algorithm~\ref{alg:graft}). Certification requires observable reward $R$ (or labeled buffer); post-promotion drift needs periodic canary shadowing.
+
+\begin{algorithm}[tb]
+\caption{Graft Adaptation, Locking, and Shadow-then-Promote}
+\label{alg:graft}
+\begin{algorithmic}
+\STATE {\bfseries Input:} Frozen $\pi_{\text{old}}, \mathcal{W}_{\text{old}}, \mathcal{W}_{\text{new}}, \mathcal{D}_{\text{train}}/\mathcal{D}_{\text{val}}, \lambda, \delta_t$.
+\STATE {\bfseries 1. Adapt ($\mathcal{D}_{\text{train}}$):} Collect $z_{\text{tier}}$, peer $\{\ell_w\}$, counterfactual $\{Y_m\}$; fit fold-local calibrators, stacker $\hat p_{\text{det}}$, 6-cluster heads $\{\hat p_m\}$, $c_{\text{ver}}$.
+\STATE {\bfseries 2. Lock ($\mathcal{D}_{\text{val}}$):} Lock unified $(\text{mode}, \theta, [w_L, w_H])$ (\texttt{Auto-Mode}) maximizing paired gain ($\theta\!=\!\infty$ if $\le 0$); commit SHA-256 lock and $S$.
+\STATE {\bfseries 3. Certify ($x_1, x_2, \dots$):} Serve $g_{\text{prev}}$, shadow $g$ (Eqs.~\ref{eq:cascade_gain}--\ref{eq:voi}), update $M_n(\frac{1}{2})$ (Eq.~\ref{eq:betting_martingale}); promote $\hat g_t \leftarrow g$ after first $M_n(\frac{1}{2}) \ge 1/\delta_t$.
+\end{algorithmic}
+\end{algorithm}

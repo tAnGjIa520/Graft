@@ -1,0 +1,192 @@
+[
+  {
+    "relative": "11-30-Step2四域CostAwareGraft代码审核单.md",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/11-30-Step2四域CostAwareGraft代码审核单.md",
+    "sha256": "ef9651a665dbeb88b611aa555cd4356246b4b474eb842029dc1e99170df5b482"
+  },
+  {
+    "relative": "Step2-Continued原基座重训.diff",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/Step2-Continued原基座重训.diff",
+    "sha256": "6c77f7735b98199fa0aa3c8971c493b553315a23457712ff5e297fadc3783e47"
+  },
+  {
+    "relative": "Step2-Devstral空历史与续跑.diff",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/Step2-Devstral空历史与续跑.diff",
+    "sha256": "f7aadd54791f5561e5e22b80994a5c1387f8b3a3088e1039a75d93f49ff0b0e2"
+  },
+  {
+    "relative": "Step2-限流与冻结盲测.diff",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/Step2-限流与冻结盲测.diff",
+    "sha256": "ab6bb32f65bc4c9ee2e2aa0673cdd75fa7e2e247a5de1649148653df9157b40a"
+  },
+  {
+    "relative": "Step2实现.diff",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/Step2实现.diff",
+    "sha256": "1fa47f1cff1a25846b27f60057413b2f2c2afc01eb961e6c80644d1d36921f9f"
+  },
+  {
+    "relative": "Step2拒答与并发续跑.diff",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/Step2拒答与并发续跑.diff",
+    "sha256": "d045c251e544a020aa37dac5f502f7fd2e2bc201f8376533f107f7e1432eb121"
+  },
+  {
+    "relative": "evidence/audit.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/audit.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "relative": "evidence/budget-audit.json",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/budget-audit.json",
+    "sha256": "7e36a56fb8cc18c79ddb8470c23eff0ed1aa0d4be3e2904bf4016f631301115a"
+  },
+  {
+    "relative": "evidence/checkpoint.json",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/checkpoint.json",
+    "sha256": "0a92e20e17666b7b6eef56976006fab00a87fdcbb333acf48593c32098a0f662"
+  },
+  {
+    "relative": "evidence/continued-clean-restart-tests.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/continued-clean-restart-tests.log",
+    "sha256": "75357c814e442e7bdfa9674ae6ec2e30d6997b5754209532e1f0016257e90467"
+  },
+  {
+    "relative": "evidence/continued-replay-preflight.json",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/continued-replay-preflight.json",
+    "sha256": "0a13652612f3e709bd35569b084a67a5b77ebb7ceab5872abcb395e66ccff426"
+  },
+  {
+    "relative": "evidence/continued-replay-tests.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/continued-replay-tests.log",
+    "sha256": "b8c2ce99d3866924beec20807feb4c5df8a41e6dc1bb1101539fa8ee0c0abd8a"
+  },
+  {
+    "relative": "evidence/frozen-blind-state.json",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/frozen-blind-state.json",
+    "sha256": "003159b910e20d1c4989a8593df3427bab64dc9af15484771b26191a4c2fd284"
+  },
+  {
+    "relative": "evidence/frozen-blind-tests.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/frozen-blind-tests.log",
+    "sha256": "53756a2e7dd91434e959a38cc0ed8cbfb302fadade3044c4f40fc36abc5d2431"
+  },
+  {
+    "relative": "evidence/graft-compat.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/graft-compat.log",
+    "sha256": "859bfec48e02cc6deb117dc6a26fea30c9d0e0b55f3e99b134aee26d439cb12a"
+  },
+  {
+    "relative": "evidence/line-a.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/line-a.log",
+    "sha256": "085383a3a18de30f58f385b9a09dda09f3a2a666fdd0a1013a2ba375dcf40de5"
+  },
+  {
+    "relative": "evidence/line-b.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/line-b.log",
+    "sha256": "c2cfbf0b84ba726222228a980b773ef901a9755b2e504e38cbe350261305d0a5"
+  },
+  {
+    "relative": "evidence/patch-check.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/patch-check.log",
+    "sha256": "d9521e0091d16ceb47136572caae6660bd8edd0764ee5a98d3a987d976012906"
+  },
+  {
+    "relative": "evidence/production-cpu.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/production-cpu.log",
+    "sha256": "5156cb2d5de7adc3b4b6d1236da6cd060edd2d71ca228156e2cc0b0ea4c08731"
+  },
+  {
+    "relative": "evidence/refusal-parallel-tests.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/refusal-parallel-tests.log",
+    "sha256": "5b02ee99635274a5814b51605fd78483d0436c171eb2bd8f3cf0e32bf2627445"
+  },
+  {
+    "relative": "evidence/refusal-resume-check.json",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/refusal-resume-check.json",
+    "sha256": "8b82ab3ef0fa1d9eec78a69132da3899ed377676b79a0c0e089904e459049323"
+  },
+  {
+    "relative": "evidence/split-audit.json",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/split-audit.json",
+    "sha256": "1dd4423a5b02fbca93f83905de3b3e6ddcb7bfef5339a7d7a740cf40384663a6"
+  },
+  {
+    "relative": "evidence/step2-tests.log",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/evidence/step2-tests.log",
+    "sha256": "1b39becd32abec883da99c2c5127685937d311b3d524a0d3c823ba450ad570ac"
+  },
+  {
+    "relative": "source/exp1_7b/train.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/exp1_7b/train.py",
+    "sha256": "e758b80a673a4f9ea2fef0651c9c62cba61e78062227a03c4cc340000efb49ed"
+  },
+  {
+    "relative": "source/prepare_node.sh",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/prepare_node.sh",
+    "sha256": "a0b39dd33b4a8a617ece4f41df4c85f86cea4d86a6f9072fb89dbe9c28f5cccc"
+  },
+  {
+    "relative": "source/src/fugu_ultra_repro/graft/head.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/src/fugu_ultra_repro/graft/head.py",
+    "sha256": "6c009f3897c0b7a1591977e08dee9131162e2a8e96fcbc5a5ee2d28bd2060ccb"
+  },
+  {
+    "relative": "source/step2/continued.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/continued.py",
+    "sha256": "c4f5f936793694bc1a24b5473c6cfa901e6d5ec54fa1e09b8306ea46d78724a2"
+  },
+  {
+    "relative": "source/step2/driver.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/driver.py",
+    "sha256": "c5aa412ec3d2e3a85d1394d4ac4120ecafa723e3f7cb44e37f0f9c2ad0ea930c"
+  },
+  {
+    "relative": "source/step2/executor.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/executor.py",
+    "sha256": "3a9a0d9586c8598e5c936f028820c1aa74321432ef273d5400d6b0acfde7ced4"
+  },
+  {
+    "relative": "source/step2/experiment.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/experiment.py",
+    "sha256": "1ec5a981a97768c1e47c90b8b2ca566bcd275e042a11b74b976733766e810c62"
+  },
+  {
+    "relative": "source/step2/method.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/method.py",
+    "sha256": "c0d8c47114ecbe9c1bc1c116e3ca1910d2bf45da450d84fdd9c88385ab52e7d4"
+  },
+  {
+    "relative": "source/step2/planner.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/planner.py",
+    "sha256": "ef150eb0a071df9406eaab72220ce07179eed4ecb316e1347279ab27ba9c0605"
+  },
+  {
+    "relative": "source/step2/protocol.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/protocol.py",
+    "sha256": "8c256fd934f6d39b1ec5041ca9b022ba2534e1f5c0be917546ce8c1c0896dbad"
+  },
+  {
+    "relative": "source/step2/recovery.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/recovery.py",
+    "sha256": "1809a7a6c4349b11df84a74ff8dd33f65f471a6f2218ec393b480b3aa09a1b3a"
+  },
+  {
+    "relative": "source/step2/responses.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/responses.py",
+    "sha256": "1b943dcf40e049539a842c157d35f36f1fe05c3c0fb979d9cc1366d59211b5c8"
+  },
+  {
+    "relative": "source/step2/run_step2.sh",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/run_step2.sh",
+    "sha256": "ed14e606c9354873a6b7ebc0bfbf7b4d15dab68c9cf6e7f878be018f85b185a6"
+  },
+  {
+    "relative": "source/step2/test_continued.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/test_continued.py",
+    "sha256": "80368697bcf2fe3a8c940f0af86e8ada3ca96aae0602ecd82472b51a3d7260dd"
+  },
+  {
+    "relative": "source/step2/test_step2.py",
+    "node": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/step2-graft-4dom-oe8F7Owh/step2/test_step2.py",
+    "sha256": "5bb3819b0e26d9a30bfc1a48c132791b962cffc0ad51881d976985f2e7ec4fe1"
+  }
+]

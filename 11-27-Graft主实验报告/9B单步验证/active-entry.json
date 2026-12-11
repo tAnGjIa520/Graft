@@ -1,0 +1,9 @@
+{
+  "model_path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/models/Qwen3.5-9B-text-bf16",
+  "served_model_name": "Qwen/Qwen3.5-9B",
+  "eos_ids": [
+    248044,
+    248046
+  ],
+  "model_type": "qwen3_5_text"
+}

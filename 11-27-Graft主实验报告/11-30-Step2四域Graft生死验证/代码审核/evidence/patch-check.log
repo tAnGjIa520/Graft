@@ -1,0 +1,16 @@
+Cumulative and Devstral recovery patches applied to their corresponding clean baselines. All source files reconstructed byte-for-byte, both shell scripts passed bash -n.
+exp1_7b/train.py
+prepare_node.sh
+src/fugu_ultra_repro/graft/head.py
+step2/continued.py
+step2/driver.py
+step2/executor.py
+step2/experiment.py
+step2/method.py
+step2/planner.py
+step2/protocol.py
+step2/recovery.py
+step2/responses.py
+step2/run_step2.sh
+step2/test_continued.py
+step2/test_step2.py

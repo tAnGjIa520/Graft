@@ -1,0 +1,23 @@
+test_cache_content_resume_and_local_decode_budget (test_multi_graft.Tests.test_cache_content_resume_and_local_decode_budget) ... ok
+test_calibration_report_conditional_denominators (test_multi_graft.Tests.test_calibration_report_conditional_denominators) ... ok
+test_direct_selection_and_execution_tie_break_are_oof_only (test_multi_graft.Tests.test_direct_selection_and_execution_tie_break_are_oof_only) ... ok
+test_exact_cost_and_token_scope (test_multi_graft.Tests.test_exact_cost_and_token_scope) ... ok
+test_features_are_label_free_and_bypass_uses_selected_conditionals (test_multi_graft.Tests.test_features_are_label_free_and_bypass_uses_selected_conditionals) ... ok
+test_fit_has_per_expert_copula_and_subset_audits (test_multi_graft.Tests.test_fit_has_per_expert_copula_and_subset_audits) ... ok
+test_fit_opens_only_train_and_validation (test_multi_graft.Tests.test_fit_opens_only_train_and_validation) ... ok
+test_locked_point_emits_strong_controls_and_certificate (test_multi_graft.Tests.test_locked_point_emits_strong_controls_and_certificate) ... ok
+test_multiaction_uses_same_penalty_and_cost_units (test_multi_graft.Tests.test_multiaction_uses_same_penalty_and_cost_units) ... ok
+test_nested_marginal_excludes_outer_labels (test_multi_graft.Tests.test_nested_marginal_excludes_outer_labels) ... ok
+test_offline_no_network_sockets (test_multi_graft.Tests.test_offline_no_network_sockets) ... ok
+test_plackett_fits_positive_association (test_multi_graft.Tests.test_plackett_fits_positive_association) ... ok
+test_plackett_frechet_marginals_and_odds (test_multi_graft.Tests.test_plackett_frechet_marginals_and_odds) ... ok
+test_qwq_reasoning_and_grading (test_multi_graft.Tests.test_qwq_reasoning_and_grading) ... ok
+test_representation_is_fixed_and_train_only (test_multi_graft.Tests.test_representation_is_fixed_and_train_only) ... ok
+test_round_certification_uses_disjoint_rows_and_previous_deployment (test_multi_graft.Tests.test_round_certification_uses_disjoint_rows_and_previous_deployment) ... ok
+test_synthetic_stage_points_and_model_metadata (test_multi_graft.Tests.test_synthetic_stage_points_and_model_metadata) ... ok
+test_trap_is_ignored_in_joint_pool (test_multi_graft.Tests.test_trap_is_ignored_in_joint_pool) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.776s
+
+OK

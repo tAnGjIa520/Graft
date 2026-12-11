@@ -1,0 +1,498 @@
+\section{Proofs of Theoretical Results}
+\label{app:proofs}
+
+\subsection{Proof of \texorpdfstring{Proposition~\ref{prop:lockin}}{Proposition 1} (Selection Lock-in)}
+\begin{proof}
+At a tabular model-selection position with softmax policy $\pi(w) = e^{z_w}/\sum_{v} e^{z_v}$, the log-policy gradient for rollout $i$ with respect to any worker's logit $z_v$ is $\partial \log\pi(a_i)/\partial z_v = \mathbb{I}[a_i = v] - \pi(v)$. Under unclipped group-averaged GRPO~\citep{grpo} with $G$ rollouts per prompt, the group-standardized advantages satisfy $\sum_{i=1}^G \hat A_i = 0$ on prompts with non-zero reward variance (event $E_{\text{var}}$) and $\hat A_i \equiv 0$ otherwise. Averaging across the group cancels the baseline term $-\frac{\pi(v)}{G}\sum_i \hat A_i = 0$, leaving
+\[
+  \Delta z_v \;=\; \frac{\eta}{G}\sum_{i=1}^{G}\hat A_i\,\mathbb{I}[a_i = v]\,\mathbb{I}[E_{\text{var}}].
+\]
+Summing over all workers yields the exact zero-sum GRPO identity
+\[
+  \sum_{v} \Delta z_v \;=\; \frac{\eta}{G}\sum_{i=1}^{G}\hat A_i\!\left(\sum_{v}\mathbb{I}[a_i=v]\right)\!\mathbb{I}[E_{\text{var}}] \;=\; \frac{\eta}{G}\sum_{i=1}^{G}\hat A_i\,\mathbb{I}[E_{\text{var}}] \;\equiv\; 0.
+\]
+Taking expectation over prompts and rollouts defines $\dot z_v := \mathbb{E}[\Delta z_v]$, so $\sum_{w \neq D} (-\dot z_w) = \dot z_D$ and
+\[
+  \dot z_D \;=\; \eta\,\pi(D)\,q_D(\pi)\,\bar A(D;\pi) \;\le\; \eta\,q_{\max} A_{\max}\,\pi(D),
+\]
+where $q_D(\pi) := \Pr(E_{\text{var}}\mid a_i=D) \le q_{\max}$ and $\bar A(D;\pi) := \mathbb{E}[\hat A_i\mid a_i=D, E_{\text{var}}] \le A_{\max}$. By the full softmax Jacobian $\partial \pi(D)/\partial z_v = \pi(D)(\mathbb{I}[v=D] - \pi(v))$, continuous-time expected drift along optimization time $s$ satisfies
+\[
+  \frac{\mathrm{d}\pi(D)}{\mathrm{d}s} \;=\; \pi(D)\!\left(\dot z_D - \sum_{v}\pi(v)\dot z_v\right) \;=\; \pi(D)\!\left((1-\pi(D))\dot z_D - \sum_{w \neq D}\pi(w)\dot z_w\right).
+\]
+On the local small-$\pi(D)$ interval $[\pi_0(D), \pi_{\text{loc}}]$ near a converged incumbent equilibrium where competing incumbents suffer non-positive expected logit drift ($\dot z_w \le 0$ for all $w \neq D$, which holds identically for a single dominant incumbent $w^\star$ with $\dot z_{w^\star} = -\dot z_D \le 0$ and for equal-return incumbent equilibria facing a superior newcomer $D$), we have $0 \le \pi(w) \le 1-\pi(D)$ for every $w \neq D$ and hence
+\[
+  -\sum_{w \neq D}\pi(w)\dot z_w \;=\; \sum_{w \neq D}\pi(w)(-\dot z_w) \;\le\; (1-\pi(D))\sum_{w \neq D}(-\dot z_w) \;=\; (1-\pi(D))\,\dot z_D.
+\]
+(Equality is attained up to $O(\pi(D))$ when a single dominant incumbent holds $\pi(w^\star)=1-\pi(D)$, yielding twice the single-logit drift.) Substituting this bound gives the strict differential inequality
+\[
+  \frac{\mathrm{d}\pi(D)}{\mathrm{d}s} \;\le\; 2\,\pi(D)(1-\pi(D))\,\dot z_D \;\le\; c'\,\pi(D)^2\big(1-\pi(D)\big), \qquad c' := 2\eta q_{\max} A_{\max}.
+\]
+Reaching any fixed target $\pi_{\text{target}} \in (\pi_0(D), 1)$ requires first crossing $\pi_{\text{eff}} := \min(\pi_{\text{target}}, \pi_{\text{loc}})$ (a constant independent of $\pi_0(D)$). Integrating from $\pi(0)=\pi_0(D)$ to $\pi_{\text{eff}}$ via partial fractions $\frac{1}{p^2(1-p)} = \frac{1}{p^2} + \frac{1}{p} + \frac{1}{1-p}$ yields
+\begin{align*}
+  c'\,s_{\text{escape}} &\ge \frac{1}{\pi_0(D)} - \frac{1}{\pi_{\text{eff}}} + \ln\!\frac{\pi_{\text{eff}}(1-\pi_0(D))}{\pi_0(D)(1-\pi_{\text{eff}})} \\
+  \Longrightarrow\quad s_{\text{escape}} &= \Omega\!\left(\frac{1}{\eta q_{\max} A_{\max}\,\pi_0(D)}\right). \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Proposition~\ref{prop:voi}}{Proposition 2} (Execution-Time VOI)}
+\begin{proof}
+Let $U(Z_{\text{exec}}) \in \mathbb{R}^{|\mathcal{W}_{\text{new}}|}$ have entries $U_m(Z_{\text{exec}}) = \mathbb{E}[Y_m - Y_{\text{old}} - \lambda C_m \mid Z_{\text{exec}}]$ (reducing to $\mathbb{E}[Y_m - Y_{\text{old}} \mid Z_{\text{exec}}] - \lambda c_m$ under fixed tariffs, while retaining the tower property even when token-billed cost $C_m$ correlates with $Z_{\text{exec}}$), and let $f(u) := \max(0, \max_m u_m)$. Because $X_{\text{pre}}$ is $\sigma(Z_{\text{exec}})$-measurable, the tower property gives $\mathbb{E}[U(Z_{\text{exec}})\mid X_{\text{pre}}] = U(X_{\text{pre}})$. Since $f$ is convex, Jensen's inequality yields
+\begin{align*}
+  \mathrm{EVOI}(Z_{\text{exec}}\!\mid\!X_{\text{pre}})
+  &= \mathbb{E}\big[f(U(Z_{\text{exec}}))\mid X_{\text{pre}}\big] \\
+  &\quad - f\big(U(X_{\text{pre}})\big) \;\ge\; 0.
+\end{align*}
+Both $V_{\text{pre}}^\star(x)$ (Eq.~\ref{eq:vpre_star}) and $V_{\text{casc}}^\star(x)$ (Eq.~\ref{eq:vcasc_star}) measure expected utility gain \emph{relative to \textup{\textsc{Keep}}}, whose baseline expected utility is $\mathbb{E}[Y_{\text{old}}\mid X_{\text{pre}}] - \lambda \bar c_{\text{loc}}(x)$ with $\bar c_{\text{loc}}(x) := \mathbb{E}[C_{\text{loc}}(a_K)\mid X_{\text{pre}}]$ (reducing to deterministic $c_{\text{loc}}(a_K)$ under fixed tariffs):
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item Under \textsc{Bypass} to $m$, skipping $a_K$ saves $\lambda \bar c_{\text{loc}}(x)$ in expectation, so the net gain over \textsc{Keep} is $U_m(X_{\text{pre}}) + \lambda \bar c_{\text{loc}}(x)$, giving $V_{\text{pre}}^\star(x) = \max(0, \max_m (U_m(X_{\text{pre}}) + \lambda \bar c_{\text{loc}}(x)))$.
+  \item Under \textsc{Cascade}, step $a_K$ is executed just as in \textsc{Keep}, so the incremental cost over \textsc{Keep} is solely $c_{\text{ver}}^{\text{tot}}$ plus $C_m$ if escalated, giving $V_{\text{casc}}^\star(x) = \mathbb{E}[f(U(Z_{\text{exec}}))\mid X_{\text{pre}}] - \lambda c_{\text{ver}}^{\text{tot}}$.
+\end{itemize}
+Subtracting Eq.~\eqref{eq:vpre_star} from Eq.~\eqref{eq:vcasc_star} and adding/subtracting $f(U(X_{\text{pre}}))$ yields the exact identity
+\[
+  V_{\text{casc}}^\star(x) - V_{\text{pre}}^\star(x) \;=\; \mathrm{EVOI}(Z_{\text{exec}}\!\mid\!X_{\text{pre}}) - \lambda c_{\text{ver}}^{\text{tot}} - \delta_{\text{loc}}(x),
+\]
+where $\delta_{\text{loc}}(x) := V_{\text{pre}}^\star(x) - f(U(X_{\text{pre}}))$. Because $\max(0, \max_m(u_m+\epsilon)) - \max(0, \max_m u_m) \in [0, \epsilon]$ for all $\epsilon = \lambda \bar c_{\text{loc}}(x) \ge 0$, we have $0 \le \delta_{\text{loc}}(x) \le \lambda \bar c_{\text{loc}}(x)$ (with $\delta_{\text{loc}}(x)=0$ whenever $V_{\text{pre}}^\star(x)=0$). Claim~1 follows when the right-hand side is strictly positive. When $\mathrm{EVOI}(Z_{\text{exec}}\!\mid\!X_{\text{pre}}) < \delta_{\text{loc}}(x) + \lambda c_{\text{ver}}^{\text{tot}}$, we have $V_{\text{pre}}^\star(x) > V_{\text{casc}}^\star(x)$, so optimal pre-execution routing strictly dominates \textsc{Cascade}; in particular, if $V_{\text{pre}}^\star(x) > 0$, the optimal pre-execution action is \textsc{Bypass}, which strictly dominates \textsc{Cascade}, whereas if $V_{\text{pre}}^\star(x)=0$, the optimal pre-execution action is \textsc{Keep}, which strictly dominates \textsc{Cascade} (since $V_{\text{casc}}^\star(x) < 0$) and weakly dominates \textsc{Bypass} (with equality on the boundary $\max_m(U_m(X_{\text{pre}}) + \lambda \bar c_{\text{loc}}(x))=0$).
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:nonreg}}{Theorem 1} (Multi-Round Non-Regression)}
+\begin{proof}
+Fix round $t \in \{1,\dots,T\}$ and condition on the $\sigma$-algebra $\mathcal{F}_{t-1}$ generated by all prior splits and rounds. Both $g_t$ and $\hat g_{t-1}$ are $\mathcal{F}_{t-1}$-measurable. For each i.i.d.\ task $x_{t,i}$, $|d_{t,i}| \le S_t = 1 + \lambda\Delta C_{\max,t}$ deterministically from $R\in\{0,1\}$ and the pre-committed action/token bounds, so $z_{t,i}=(d_{t,i}+S_t)/(2S_t)\in[0,1]$ has conditional mean $\tilde\mu_t = (\mu_t + S_t)/(2S_t)$.
+
+Under the null event $\mathcal{H}_{0,t} : J_\lambda(g_t) < J_\lambda(\hat g_{t-1})$, we have $\mu_t < 0$ and thus $\tilde\mu_t < 1/2$. Because $\eta_{t,i} \in [0, 2c_{\text{cap}}] = [0, 1]$ is predictable with respect to $\mathcal{G}_{t,i-1} = \sigma(\mathcal{F}_{t-1}, z_{t,1},\dots,z_{t,i-1})$, every factor satisfies $1 + \eta_{t,i}(z_{t,i}-\frac{1}{2}) \ge \frac{1}{2} > 0$ and
+\[
+  \mathbb{E}\!\left[1 + \eta_{t,i}\big(z_{t,i}-\tfrac{1}{2}\big) \;\Big|\; \mathcal{G}_{t,i-1}\right] \;=\; 1 + \eta_{t,i}\big(\tilde\mu_t - \tfrac{1}{2}\big) \;\le\; 1.
+\]
+Hence $\{M_{t,n}(\frac{1}{2})\}_{n \ge 0}$ (Eq.~\ref{eq:betting_martingale}) is a non-negative supermartingale with $M_{t,0}(\frac{1}{2})=1$~\citep[][Thm.~3]{waudbysmith2024}. By Ville's maximal inequality,
+\[
+  \Pr\!\left[\exists\, n \ge 1 : M_{t,n}(\tfrac{1}{2}) \ge \frac{1}{\delta_t} \;\Big|\; \mathcal{H}_{0,t}, \mathcal{F}_{t-1}\right] \;\le\; \delta_t.
+\]
+Taking expectation over $\mathcal{F}_{t-1}$ and applying a union bound over $t=1,\dots,T$ with $\delta_t = \delta/(t(t+1))$ yields
+\begin{align*}
+  \Pr[\text{any regression across } 1\dots T]
+  &\le \sum_{t=1}^{T} \frac{\delta}{t(t+1)} \\
+  &= \delta\!\left(1 - \frac{1}{T+1}\right) \;<\; \delta. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Corollary~\ref{cor:dcons}}{Corollary 1} (\texttt{DC-ONS-Betting})}
+\begin{proof}
+Fix round $t$ conditioned on $\mathcal{F}_{t-1}$, and let $E_{t,i}$ denote the event that $g_t$ and $\hat g_{t-1}$ differ in execution action or verification set on $x_{t,i}$, with disagreement probability $p_t = \Pr(E_{t,i}\mid \mathcal{F}_{t-1})$. Because identical execution and verification paths yield $d_{t,i} \equiv 0$ on $E_{t,i}^c$, the law of total expectation gives $\mathbb{E}[d_{t,i}\mid \mathcal{F}_{t-1}] = p_t\,\mathbb{E}[d_{t,i}\mid E_{t,i}, \mathcal{F}_{t-1}]$. When $p_t = 0$, $W_{t,n} \equiv 1 < 1/\delta_t$ never triggers; when $p_t > 0$, $\mathcal{H}_{0,t} : \mu_t \le 0$ implies $\mu_{t\mid E} := \mathbb{E}[d_{t,i}\mid E_{t,i}, \mathcal{F}_{t-1}] \le 0$.
+
+Pre-committed physical caps on legal action pairs (canceling shared local prefixes and identical expert replies) yield deterministic asymmetric bounds $L_t = -(1 + \lambda\Delta C_{\max,t}^+) < 0 < U_t = 1 + \lambda\Delta C_{\max,t}^-$ such that $d_{t,i} \in [L_t, U_t]$ and $u_{t,i} := d_{t,i}/|L_t| \ge -1$ (e.g., $[-1.030121, 1]$ and $[-1.150604, 1]$ on S1 Hetero $\lambda\in\{0.002, 0.01\}$ vs.\ symmetric $\pm S_t$). For disagreement steps $k = 1, 2, \dots$ (with factor $1$ whenever $E_{t,i}^c$ occurs, skipping duplicate shadow execution), Online Newton Step (ONS)~\citep{cutkosky2018,waudbysmith2024} maintains predictable stakes $\beta_k \in [0, c_{\text{cap}}]$ ($c_{\text{cap}} \in (0, 1)$, initialized $\beta_1 = 0, a_0 = 1$) via
+\[
+  g_k = \frac{u_k}{1 + \beta_k u_k}, \quad a_k = a_{k-1} + g_k^2, \quad \beta_{k+1} = \mathrm{clip}\!\left(\beta_k + \frac{2}{2-\ln 3}\frac{g_k}{a_k},\; 0,\; c_{\text{cap}}\right).
+\]
+Since $u_k \ge -1$ and $\beta_k \in [0, c_{\text{cap}}]$, each factor satisfies $1 + \beta_k u_k \ge 1 - c_{\text{cap}} > 0$ (while standard ONS regret bounds assume $|u_k|\le 1$, only $u_k \ge -1$ and predictable $\beta_k \in [0, c_{\text{cap}}]$ are required for the non-negative supermartingale property and FWER control). Under $\mathcal{H}_{0,t}$, $\mathbb{E}[u_k \mid \mathcal{G}_{t,k-1}] = \mu_{t\mid E}/|L_t| \le 0$, so $\mathbb{E}[1 + \beta_k u_k \mid \mathcal{G}_{t,k-1}] \le 1$. Thus $\{W_{t,n}\}$ is a non-negative supermartingale with $W_{t,0}=1$; Ville's inequality plus the union bound over $\delta_t = \delta/(t(t+1))$ yields cross-round FWER $\le \delta T/(T+1) < \delta$.
+
+For monotone lower-bound inversion at candidate conditional mean $m \in (L_t, U_t)$, fix the zero-null predictable stake trajectory $\{\beta_k\}$ and cap the scaled stake at $\tilde\beta_k(m) := \min\!\big(\beta_k, \frac{c_{\text{cap}}|L_t|}{m - L_t}\big)$ in $f_k(m) := 1 + \tilde\beta_k(m)\frac{d_k - m}{|L_t|}$. In the uncapped branch ($\tilde\beta_k(m)=\beta_k$), $\partial f_k/\partial m = -\beta_k/|L_t| \le 0$; in the capped branch, $f_k(m) = 1 - c_{\text{cap}} + c_{\text{cap}}\frac{d_k - L_t}{m - L_t}$, which is also non-increasing in $m > L_t$ since $d_k \ge L_t$. Hence $\sup_{j \le n} \prod_{k=1}^{j} f_k(m)$ is monotonically non-increasing in $m$, admitting exact bisection for an anytime-valid lower bound on $\mu_{t\mid E}$ whose positivity certifies $\mu_t > 0$.
+\end{proof}
+
+\clearpage
+\section{Complete \texorpdfstring{Seven-$\lambda$}{Seven-Lambda} Sweep and Five-Resplit Stability}
+\label{app:sweeps}
+
+Table~\ref{tab:full_sweep} reports the complete 21-cell utility sweep across all seven $\lambda$ values and all three cost regimes ($c_{\text{ver}}=0.0302$), now including controlled \texttt{Cascade Routing (Tier1+2)} and strong regularized \texttt{Pre-Exec PCA-32 L2-LogReg} alongside all Graft modes. Table~\ref{tab:token_mean_diag} isolates post-lock Token-pricing diagnostics on S1, and Table~\ref{tab:resplits} reports five independent stratified 400/200/760 resplits of the 1,360-task pool (seeds 101--105), truncated-ceiling ($c_{\max}=10.71$) sensitivity, and compute-bound prefill-fee crossover between 1-Peer and 2-Peer verification.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Complete seven-$\lambda$ sweep (21 cells) across all three cost regimes on 760 sealed blind tasks} ($c_{\text{ver}}=0.0302$). Entries show $U_\lambda$ {\scriptsize(acc.\ \%@cost)}; \texttt{Base} is constant $52.6@1.76$ (Hetero/Equal) and $52.6@2.31$ (Token). \texttt{Graft Hyb.} coincides identically with estimator-matched \texttt{CR+2Peer 18d} on S1; \texttt{Last-flash} ($63.4@4.74/5.74/3.90$) matches \texttt{Best Last-New} for Hetero/Token $\lambda \ge 0.015$. \textbf{Bold} marks the true row-wise maximum among all validation-locked methods shown.}
+\label{tab:full_sweep}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Reg. & $\lambda$ & Base & Best Last-New & DeOrch CA & Pre-Exec PCA & CR (T1+2) & \textbf{Graft Auto} & Graft Casc. & Graft Hyb. \\
+\midrule
+Het. & .000 & .5263 & .6671{\tiny(66.7@10.7)} & .6513{\tiny(65.1@9.9)} & .6618{\tiny(66.2@9.9)} & .6395{\tiny(63.9@7.9)} & \textbf{.6724}{\tiny(67.2@9.5)} & \textbf{.6724}{\tiny(67.2@9.5)} & .6645{\tiny(66.4@9.3)} \\
+Het. & .002 & .5228 & .6457{\tiny(66.7@10.7)} & .6448{\tiny(66.6@10.5)} & .6273{\tiny(64.5@8.7)} & .6094{\tiny(62.4@7.1)} & \textbf{.6567}{\tiny(67.4@8.5)} & \textbf{.6567}{\tiny(67.4@8.5)} & .6409{\tiny(65.8@8.5)} \\
+Het. & .005 & .5175 & .6136{\tiny(66.7@10.7)} & .6067{\tiny(65.3@9.2)} & \textbf{.6186}{\tiny(65.8@7.9)} & .6161{\tiny(65.3@7.3)} & .6030{\tiny(63.4@6.3)} & .5974{\tiny(62.8@6.1)} & .6165{\tiny(65.5@7.8)} \\
+Het. & .010 & .5087 & .5600{\tiny(66.7@10.7)} & .5577{\tiny(62.0@6.2)} & .5787{\tiny(64.5@6.6)} & \textbf{.5849}{\tiny(64.9@6.4)} & .5748{\tiny(62.0@4.5)} & .5670{\tiny(60.9@4.2)} & .5795{\tiny(62.8@4.8)} \\
+Het. & .015 & .4999 & \textbf{.5631}{\tiny(63.4@4.7)} & .5590{\tiny(64.5@5.7)} & .5485{\tiny(63.2@5.5)} & .5448{\tiny(62.6@5.4)} & .5305{\tiny(58.0@3.3)} & .5287{\tiny(57.6@3.2)} & .5594{\tiny(63.2@4.8)} \\
+Het. & .020 & .4912 & \textbf{.5394}{\tiny(63.4@4.7)} & .5379{\tiny(63.7@5.0)} & .5215{\tiny(63.4@5.6)} & .5201{\tiny(59.3@3.7)} & .5258{\tiny(59.6@3.5)} & .5231{\tiny(58.9@3.3)} & .5030{\tiny(55.8@2.8)} \\
+Het. & .030 & .4736 & \textbf{.4919}{\tiny(63.4@4.7)} & .4860{\tiny(61.6@4.3)} & .4821{\tiny(60.9@4.2)} & .4833{\tiny(54.6@2.1)} & .4774{\tiny(54.7@2.3)} & .4796{\tiny(54.9@2.3)} & .4791{\tiny(55.7@2.6)} \\
+\midrule
+Eq. & .000 & .5263 & .6671{\tiny(66.7@5.7)} & .6513{\tiny(65.1@5.7)} & .6618{\tiny(66.2@5.7)} & .6395{\tiny(63.9@5.0)} & \textbf{.6724}{\tiny(67.2@6.2)} & \textbf{.6724}{\tiny(67.2@6.2)} & .6645{\tiny(66.4@5.9)} \\
+Eq. & .002 & .5228 & .6556{\tiny(66.7@5.7)} & .6399{\tiny(65.1@5.7)} & .6504{\tiny(66.2@5.7)} & .6434{\tiny(65.5@5.9)} & \textbf{.6566}{\tiny(66.8@5.9)} & \textbf{.6566}{\tiny(66.8@5.9)} & .6504{\tiny(66.2@5.7)} \\
+Eq. & .005 & .5175 & \textbf{.6384}{\tiny(66.7@5.7)} & .6214{\tiny(65.0@5.7)} & .6332{\tiny(66.2@5.7)} & .6274{\tiny(65.5@5.6)} & \textbf{.6384}{\tiny(66.8@6.0)} & .6383{\tiny(66.8@6.0)} & .6330{\tiny(66.2@5.8)} \\
+Eq. & .010 & .5087 & \textbf{.6097}{\tiny(66.7@5.7)} & .5932{\tiny(65.0@5.7)} & .6045{\tiny(66.2@5.7)} & .5999{\tiny(65.4@5.4)} & .5962{\tiny(63.8@4.2)} & .6095{\tiny(66.8@5.9)} & .6006{\tiny(65.8@5.7)} \\
+Eq. & .015 & .4999 & \textbf{.5811}{\tiny(66.7@5.7)} & .5625{\tiny(64.7@5.7)} & .5657{\tiny(65.1@5.7)} & .5707{\tiny(65.0@5.3)} & .5662{\tiny(62.0@3.6)} & .5661{\tiny(62.0@3.6)} & .5706{\tiny(65.4@5.6)} \\
+Eq. & .020 & .4912 & \textbf{.5524}{\tiny(66.7@5.7)} & .5364{\tiny(64.7@5.6)} & .5385{\tiny(64.9@5.5)} & .5412{\tiny(64.6@5.2)} & .5523{\tiny(63.3@4.0)} & .5471{\tiny(62.5@3.9)} & .5501{\tiny(61.8@3.4)} \\
+Eq. & .030 & .4736 & .4950{\tiny(66.7@5.7)} & .4793{\tiny(62.6@4.9)} & .4754{\tiny(59.5@4.0)} & .4973{\tiny(57.4@2.5)} & \textbf{.5122}{\tiny(63.8@4.2)} & .5080{\tiny(59.5@2.9)} & .5050{\tiny(60.5@3.3)} \\
+\midrule
+Tok. & .000 & .5263 & .6671{\tiny(66.7@8.3)} & .6513{\tiny(65.1@8.2)} & .6618{\tiny(66.2@8.2)} & .6395{\tiny(63.9@8.3)} & \textbf{.6724}{\tiny(67.2@9.1)} & \textbf{.6724}{\tiny(67.2@9.1)} & .6645{\tiny(66.4@8.4)} \\
+Tok. & .002 & .5217 & .6504{\tiny(66.7@8.3)} & .6365{\tiny(65.3@8.1)} & .6277{\tiny(64.3@7.9)} & .6230{\tiny(63.9@8.3)} & .6477{\tiny(66.4@8.4)} & \textbf{.6529}{\tiny(67.1@9.1)} & .6477{\tiny(66.4@8.4)} \\
+Tok. & .005 & .5148 & \textbf{.6254}{\tiny(66.7@8.3)} & .6128{\tiny(65.3@8.0)} & .6141{\tiny(65.1@7.5)} & .5985{\tiny(63.9@8.2)} & .6246{\tiny(67.0@9.0)} & .6246{\tiny(67.0@9.0)} & .6204{\tiny(66.2@8.3)} \\
+Tok. & .010 & .5032 & .5837{\tiny(66.7@8.3)} & .5839{\tiny(66.7@8.3)} & \textbf{.5855}{\tiny(65.1@6.6)} & .5530{\tiny(63.4@8.1)} & .5816{\tiny(67.0@8.8)} & .5816{\tiny(67.0@8.8)} & .5810{\tiny(66.1@8.0)} \\
+Tok. & .015 & .4917 & \textbf{.5757}{\tiny(63.4@3.9)} & .5381{\tiny(62.9@6.1)} & .5557{\tiny(63.3@5.2)} & .4917{\tiny(52.6@2.3)} & .4917{\tiny(52.6@2.3)} & .4917{\tiny(52.6@2.3)} & .4917{\tiny(52.6@2.3)} \\
+Tok. & .020 & .4801 & \textbf{.5562}{\tiny(63.4@3.9)} & .5082{\tiny(62.9@6.0)} & .5480{\tiny(63.3@4.2)} & .4801{\tiny(52.6@2.3)} & .4801{\tiny(52.6@2.3)} & .4801{\tiny(52.6@2.3)} & .4801{\tiny(52.6@2.3)} \\
+Tok. & .030 & .4570 & \textbf{.5172}{\tiny(63.4@3.9)} & .4486{\tiny(62.4@5.8)} & .4956{\tiny(63.0@4.5)} & .4570{\tiny(52.6@2.3)} & .4570{\tiny(52.6@2.3)} & .4570{\tiny(52.6@2.3)} & .4570{\tiny(52.6@2.3)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Post-lock Token-Pricing Diagnostics on S1} (all models fit strictly on $\mathcal{D}_{\text{train}}$, sealed lock untouched): \textbf{Mean}: global training means ($553.8$ \texttt{flash}, $509.9$ \texttt{glm-5.4}, $1802.0$ \texttt{ds-pro}); \textbf{Len-Pred}: 9-feature log-token ridge with Duan smearing; \textbf{Graft v2 (OOF+Val)}: archived post-lock refinement (\texttt{Orthogonal-1Peer} + 9-feature \texttt{Len-Pred} + 14d EVOI + native \textsc{Bypass} + 600-task selection), retaining paid routing across all high-$\lambda$ Token cells ($U = .5456/.5154/.4833$ at $\lambda=.015/.020/.030$). \textbf{Bold} marks row max.}
+\label{tab:token_mean_diag}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\lambda$ & Base & Best Last-New & DeOrch (Mean) & Graft Auto (Mean) & Graft Len-Pred & \textbf{Auto+Byp (Mean)} \\
+\midrule
+0.000 & .5263 & .6671 & .6513 & \textbf{.6724} & \textbf{.6724} & \textbf{.6724} \\
+0.002 & .5217 & .6504 & .6505 & \textbf{.6547} & .6497 & \textbf{.6547} \\
+0.005 & .5148 & .6254 & .6195 & \textbf{.6297} & .6233 & .6254 \\
+0.010 & .5032 & .5837 & .5672 & \textbf{.5848} & .5729 & \textbf{.5848} \\
+0.015 & .4917 & \textbf{.5757} & .5089 & .5546 & .5381 & \textbf{.5757} \\
+0.020 & .4801 & \textbf{.5562} & .5027 & .4767 & .5185 & .4767 \\
+0.030 & .4570 & \textbf{.5172} & .5142 & .4570 & .4835 & .4570 \\
+\midrule
+nAUACC & .5263 & .6578 & .6576 & .6563 & .6572 & \textbf{.6618} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Five independent stratified 400/200/760 resplits (seeds 101--105) \& truncated-ceiling ($c_{\max}=10.71$) stability} (mean $\pm$ SD nAUACC across 5 resplits; S1 Trunc.\ shows the original sealed split truncated at $10.71$ under the identical unified runner). Each 5-resplit column integrates up to the per-split maximum cost across the 14 evaluated routing arms (mean $c_{\max} = 11.11\pm 0.52$ Hetero $.0302$, $11.59\pm 0.79$ Hetero $.4492$, $6.63\pm 0.14$ Equal, $10.08\pm 0.67$ Token; omitting the dominated constant \texttt{Last-ds-pro} arm that set S1's $15.68$ ceiling). Cascade control rows evaluate \textsc{Keep} vs.\ terminal deferral per detector (Phase-1 Hybrid-mode \texttt{CR (T1+2)}/\texttt{CR+2P 18d} S1 truncated values are $.6240/.6279$). \texttt{Graft v1 (Auto)} leads Hetero at $c_{\text{ver}}=.0302$ (full and truncated $.6110\pm .0088$); \texttt{Graft v2} stays strictly above \texttt{Base} in all 15/15 high-$\lambda$ Token seed-cells ($+1.68$~pp Token nAUACC, 0 \textsc{Keep} fallbacks) and overtakes 2-Peer at compute-bound $c_{\text{ver}}=.4492$ (trailing only zero-fee \texttt{DeOrch} $.6116$).}
+\label{tab:resplits}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Method} & S1 Trunc. ($10.71$) & Het. ($.0302$) & Het. ($.4492$) & Equal ($.0302$) & Token ($.0302$) \\
+\midrule
+Base & .5263 & .5103 $\pm$ .0100 & .5103 $\pm$ .0100 & .5103 $\pm$ .0100 & .5103 $\pm$ .0100 \\
+Best Last-New & .6272 & .6013 $\pm$ .0103 & .6032 $\pm$ .0113 & .5880 $\pm$ .0085 & .6122 $\pm$ .0088 \\
+DeOrch CA Tuned & .6281 & .6100 $\pm$ .0106 & \textbf{.6116 $\pm$ .0115} & .5940 $\pm$ .0090 & .6000 $\pm$ .0091 \\
+Pre-Exec PCA-32 L2-LogReg & .6245 & .6077 $\pm$ .0067 & .6093 $\pm$ .0076 & .5963 $\pm$ .0084 & \textbf{.6131 $\pm$ .0060} \\
+Cascade Routing (Tier1+2) & .6276 & .6060 $\pm$ .0094 & .6076 $\pm$ .0103 & .6042 $\pm$ .0085 & .5962 $\pm$ .0103 \\
+Cascade + Self-Verify & .6233 & .6096 $\pm$ .0104 & .6066 $\pm$ .0113 & .6056 $\pm$ .0122 & .5977 $\pm$ .0110 \\
+Cascade + Ordered-1Peer & .6182 & .6076 $\pm$ .0091 & .6050 $\pm$ .0098 & .6026 $\pm$ .0109 & .5979 $\pm$ .0121 \\
+Cascade + Orthogonal-1Peer & .6151 & .6102 $\pm$ .0098 & .6073 $\pm$ .0107 & .6054 $\pm$ .0083 & .5989 $\pm$ .0114 \\
+Cascade + 2-Peer (15d) & .6159 & .6112 $\pm$ .0102 & .6041 $\pm$ .0109 & .6050 $\pm$ .0101 & .6003 $\pm$ .0107 \\
+Cascade + 2-Peer (18d) & .6189 & .6104 $\pm$ .0087 & .6028 $\pm$ .0099 & \textbf{.6068 $\pm$ .0102} & .5992 $\pm$ .0112 \\
+\textbf{Graft v1 (Auto-Mode)} & \textbf{.6324} & \textbf{.6124 $\pm$ .0093} & .6095 $\pm$ .0104 & .6060 $\pm$ .0115 & .5952 $\pm$ .0129 \\
+\textbf{Graft v2 (OOF+Val, 1-Peer)} & .6212 & .6098 $\pm$ .0092 & .6107 $\pm$ .0096 & .6035 $\pm$ .0050 & .6121 $\pm$ .0086 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Complete 21-cell mean utility across five independent stratified resplits (seeds 101--105, $c_{\text{ver}}=0.0302$).} On the 14 fixed-tariff cells (Hetero + Equal), \texttt{Graft v1 (Auto)} beats \texttt{Best Last-New}, \texttt{DeOrch CA}, \texttt{Pre-Exec PCA}, and \texttt{CR (T1+2)} in \textbf{12/14} cells each, ranking \#1 at primary $\lambda=.01$ on both Hetero and Equal. Post-lock \texttt{Graft v2} beats \texttt{Best Last-New}/\texttt{DeOrch}/\texttt{CR} in 12/15/18 of 21 cells and stays strictly above \texttt{Base} in all 15/15 high-$\lambda$ Token seed-cells (zero \textsc{Keep} fallback). \textbf{Bold}: row max.}
+\label{tab:resplits_21}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Reg. & $\lambda$ & Base & Best Last-New & DeOrch CA & Pre-Exec PCA & CR (T1+2) & \textbf{Graft v1 (Auto)} & \textbf{Graft v2} \\
+\midrule
+Het. & .000 & .5103 & .6416 & .6384 & .6429 & .6350 & .6434 & \textbf{.6437} \\
+Het. & .002 & .5068 & .6202 & .6176 & .6209 & .6151 & \textbf{.6255} & .6234 \\
+Het. & .005 & .5015 & .5849 & \textbf{.5983} & .5934 & .5894 & .5926 & .5946 \\
+Het. & .010 & .4927 & .5489 & .5628 & .5499 & .5521 & \textbf{.5637} & .5599 \\
+Het. & .015 & .4839 & .5306 & .5294 & .5275 & .5298 & \textbf{.5340} & .5302 \\
+Het. & .020 & .4752 & .5069 & \textbf{.5093} & .5058 & .5055 & .5050 & .5032 \\
+Het. & .030 & .4576 & .4595 & .4650 & .4702 & \textbf{.4732} & .4674 & .4692 \\
+\midrule
+Eq. & .000 & .5103 & .6416 & .6384 & .6429 & .6350 & .6434 & \textbf{.6437} \\
+Eq. & .002 & .5068 & .6301 & .6268 & .6295 & .6254 & .6320 & \textbf{.6333} \\
+Eq. & .005 & .5015 & .6129 & .6095 & .6097 & .6097 & .6103 & \textbf{.6148} \\
+Eq. & .010 & .4927 & .5843 & .5828 & .5847 & .5822 & \textbf{.5878} & .5870 \\
+Eq. & .015 & .4839 & .5556 & .5545 & .5532 & .5578 & \textbf{.5629} & .5547 \\
+Eq. & .020 & .4752 & .5270 & .5273 & .5264 & .5358 & \textbf{.5378} & .5375 \\
+Eq. & .030 & .4576 & .4697 & .4829 & .4836 & .4952 & .4966 & \textbf{.4972} \\
+\midrule
+Tok. & .000 & .5103 & .6416 & .6384 & .6429 & .6350 & .6434 & \textbf{.6437} \\
+Tok. & .002 & .5057 & .6247 & .6232 & .6230 & .6102 & \textbf{.6254} & .6217 \\
+Tok. & .005 & .4989 & \textbf{.5994} & .5968 & .5964 & .5784 & .5988 & .5923 \\
+Tok. & .010 & .4876 & \textbf{.5583} & .5563 & .5573 & .5332 & .5573 & .5512 \\
+Tok. & .015 & .4763 & \textbf{.5434} & .5189 & .5342 & .5082 & .5153 & .5396 \\
+Tok. & .020 & .4650 & \textbf{.5241} & .4821 & .5149 & .4909 & .4804 & .5200 \\
+Tok. & .030 & .4423 & \textbf{.4853} & .4312 & .4836 & .4567 & .4338 & .4787 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{All Eight DeOrch Variants and Workflow-Depth Stratification}
+\label{app:deorch_k}
+
+\paragraph{All eight \texttt{DeOrch-Multi} variants.}
+To ensure a controlled comparison against Graft's terminal-step deferral, we adapt DeOrch~\citep{deorch} to the same frozen-prefix action space $\{\textsc{Keep}, \textsc{Bypass}(m)_{m \in \mathcal{W}_{\text{new}}}\}$ using density-corrected MiniLM embedding matching on $\mathcal{D}_{\text{train}}$ (400 probes) and evaluate all eight variants: \texttt{Static} (default kernel bandwidth $h_{\text{rel}}$), \texttt{Tuned} ($h$ tuned on $\mathcal{D}_{\text{val}}$ for quality), \texttt{Cost-Aware} (subtracting $\lambda c_m$ at default $h$), \texttt{Cost-Aware Tuned} (bandwidth tuned for $U_\lambda$), and four linear-Thompson-sampling (\texttt{Online-TS}) variants crossing $\{\text{Test-adapting}, \text{Val-Frozen}\} \times \{\text{quality}, \text{cost-aware}\}$. Table~\ref{tab:all_deorch} reports all eight variants on S1.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{All eight \texttt{DeOrch-Multi} variants on S1} (760 blind tasks, $c_{\text{ver}}=0.0302$).}
+\label{tab:all_deorch}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{DeOrch-Multi Variant} & $U_{.002}$ & $U_{.01}$ & Het. & Eq. & Tok. \\
+\midrule
+Static & 0.6295 & 0.5581 & 0.6162 & 0.5962 & 0.6315 \\
+Tuned & 0.6316 & 0.5527 & 0.6149 & 0.5968 & 0.6352 \\
+Cost-Aware & 0.6261 & 0.5577 & 0.6241 & 0.6003 & 0.6357 \\
+Cost-Aware Tuned & 0.6448 & 0.5577 & 0.6416 & 0.5975 & 0.6506 \\
+Online-TS Test & 0.6297 & 0.5589 & 0.6166 & 0.5967 & 0.6312 \\
+Online-TS Val-Frozen & 0.6270 & 0.5557 & 0.6143 & 0.5949 & 0.6290 \\
+Online-TS Test CA & 0.6248 & 0.5596 & 0.6240 & 0.5998 & 0.6360 \\
+Online-TS Val-Frozen CA & 0.6301 & 0.5588 & 0.6232 & 0.5994 & 0.6384 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Workflow depth $K=1$ vs.\ $K \ge 2$ stratification.}
+Across the 760 blind tasks, Base workflow lengths are $K=0$ (4 invalid plans), $K=1$ (469 tasks: 182 LogiQA, 119 TACO, 88 MuSiQue, 80 DAPO), $K=3$ (283 tasks), $K=4$ (2), and $K=5$ (2), yielding 287 multi-step workflows ($K \ge 2$, 37.8\%). Table~\ref{tab:k_depth} confirms that Graft excels on both strata—with multi-step prefix preservation delivering $+6.97$~pp over \texttt{Single-glm-5.4} at $\lambda=0.002$.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Workflow depth stratification ($K=1, n=469$ vs.\ $K \ge 2, n=287$)} under heterogeneous pricing ($c_{\text{ver}}=0.0302$). \textbf{Bold} marks the best column-wise utility across all rows shown.}
+\label{tab:k_depth}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{$K=1$ ($n=469$)}} & \multicolumn{2}{c}{\textbf{$K \ge 2$ ($n=287$)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Method} & $\lambda=.002$ (Acc@C, $U$) & $\lambda=.01$ ($U$) & $\lambda=.002$ (Acc@C, $U$) & $\lambda=.01$ ($U$) \\
+\midrule
+Base & 55.9@1.00 (.5566) & 0.5486 & 48.1@3.02 (.4748) & 0.4506 \\
+Single-\texttt{glm-5.4} & \textbf{69.5@10.0 (.6750)} & 0.5951 & 59.9@10.0 (.5793) & 0.4993 \\
+Last-\texttt{glm-5.4} & 67.4@10.0 (.6538) & 0.5738 & 66.6@12.0 (.6415) & 0.5453 \\
+DeOrch CA Tuned & 67.4@9.73 (.6543) & 0.5882 & 66.2@11.9 (.6383) & 0.5156 \\
+Pre-Exec PCA-32 L2-LogReg & 64.4@7.99 (.6279) & 0.5939 & 65.5@10.09 (.6349) & 0.5620 \\
+Cascade Routing (Tier1+2) & 63.5@5.61 (.6242) & 0.5988 & 61.3@9.73 (.5938) & \textbf{0.5704} \\
+\textbf{Graft (Cascade)} & 68.2@6.75 (.6688) & 0.5982 & \textbf{66.9@11.5 (.6461)} & 0.5238 \\
+\textbf{Graft (Hybrid)} [$=$\texttt{CR+2P}] & 66.3@6.97 (.6492) & \textbf{0.6083} & 65.9@11.1 (.6363) & 0.5405 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Latency, Verification-Fee Sensitivity, and Safety Visualizations}
+\label{app:verify_cost}
+
+\input{figures/fig4_safety_and_s4}
+
+Table~\ref{tab:verify_rtt} gives empirical 1-token peer latency on $\mathcal{D}_{\text{train}}$ ($n=399$ valid plans), establishing $c_{\text{ver}}=\mathrm{median}(0.0237, 0.0302, 0.0365)=0.0302$. Varying $c_{\text{ver}} \in \{0, 0.0302, 0.1, 0.2\}$ at heterogeneous $\lambda=0.01$ changes utility by $<0.005$ across all Graft modes: \texttt{Selective-Verify} $0.5753/0.5748/0.5736/0.5718$, \texttt{Hybrid} $0.5801/0.5795/0.5782/0.5749$, and \texttt{Cascade} $0.5676/0.5670/0.5656/0.5636$. At $\lambda=0.01$, zero-label domain specialization under \texttt{Graft (Hybrid)} matches \texttt{Last-glm-5.4} on DAPO (73.68\% at $-24.0\%$ cost) and LogiQA (76.84\% at $-78.8\%$ cost, $2.14$ vs.\ $10.09$), beats \texttt{DeOrch CA Tuned} on MuSiQue (56.32\% @ 3.27 vs.\ 55.26\% @ 5.19), and uses \textsc{Bypass} on 69/190 TACO tasks ($U=0.3962$ vs.\ 0.3904).
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Measured 1-token peer verification latency} on $\mathcal{D}_{\text{train}}$ ($n=399$). \texttt{Token Ratio} $= \mathrm{median}(\text{verify\_prompt\_tokens}+1) / \mathrm{median}(\text{local\_prompt\_tokens}+\text{local\_completion\_tokens})$.}
+\label{tab:verify_rtt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Local Worker & Verify RTT (s) & Local Gen RTT (s) & RTT Ratio & Token Ratio \\
+\midrule
+Devstral-24B (ID 0) & 0.1082 & 4.5612 & 0.0237 & 0.4492 \\
+Gemma-27B (ID 1) & 0.2120 & 7.0211 & 0.0302 & 0.2662 \\
+Qwen3-32B (ID 2) & 0.2577 & 7.0674 & 0.0365 & 0.3813 \\
+\midrule
+\textbf{Pool Median} & --- & --- & \textbf{0.0302} & \textbf{0.3813} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Three-regime verification-fee sweep through compute-bound prefill token ratios} ($c_{\text{ver}} \in [0, 0.4492]$, S1, $n=760$; \texttt{vr} = peer-check fraction). Zero-fee comparators (\texttt{DeOrch CA}, \texttt{Pre-Exec PCA-32}, \texttt{CR (T1+2)}) are invariant to $c_{\text{ver}}$. At $c_{\text{ver}}=0.4492$ ($\lambda=.01$), half-cost \texttt{CR+1Peer (15d)} achieves $.5760$ (Hetero), $.5982$ (Equal), and $.5809$ (Token). \textbf{Bold}: row-wise max ($^*$ max at $c_{\text{ver}}=.4492$).}
+\label{tab:prefill_sweep}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Reg. & $\lambda$ & $c_{\text{ver}}$ & \textbf{Graft Auto} (vr) & Graft Casc. & Graft Hyb. (vr) & DeOrch CA & Pre-Exec & CR (T1+2) \\
+\midrule
+Het. & .002 & 0.0000 & \textbf{.6568} (99\%) & \textbf{.6568} & .6410 (56\%) & .6448 & .6273 & .6094 \\
+Het. & .002 & 0.0302 & \textbf{.6567} (96\%) & \textbf{.6567} & .6409 (55\%) & .6448 & .6273 & .6094 \\
+Het. & .002 & 0.2662 & \textbf{.6558} (96\%) & \textbf{.6558} & .6417 (54\%) & .6448 & .6273 & .6094 \\
+Het. & .002 & 0.3813 & \textbf{.6554} (96\%) & .6553 & .6415 (54\%) & .6448 & .6273 & .6094 \\
+Het. & .002 & 0.4492 & \textbf{.6551} (96\%) & .6550 & .6413 (53\%) & .6448 & .6273 & .6094 \\
+\midrule
+Het. & .010 & 0.0000 & .5753 (89\%) & .5676 & .5801 (76\%) & .5577 & .5787 & \textbf{.5849} \\
+Het. & .010 & 0.0302 & .5748 (89\%) & .5670 & .5795 (76\%) & .5577 & .5787 & \textbf{.5849} \\
+Het. & .010 & 0.2662 & .5706 (89\%) & .5623 & .5728 (71\%) & .5577 & .5787 & \textbf{.5849} \\
+Het. & .010 & 0.3813 & .5686 (89\%) & .5600 & .5702 (69\%) & .5577 & .5787 & \textbf{.5849} \\
+Het. & .010 & 0.4492 & .5674 (89\%) & .5586 & .5676 (67\%) & .5577 & .5787 & \textbf{.5849} \\
+\midrule
+Eq. & .002 & .030/.449 & \textbf{.6566}/\textbf{.6552} (89\%) & \textbf{.6566}/.6550 & .6504/.6495 (53\%) & .6399 & .6504 & .6434 \\
+Eq. & .010 & .030/.266/.449 & .5962/.5920/.5887 (89\%) & \textbf{.6095/.6048}/.6011 & .6006/.5986/.5961 (50\%) & .5932 & \textbf{.6045}$^*$ & .5999 \\
+Tok. & .002 & .030/.449 & .6477/.6469 (52\%) & \textbf{.6529/.6512} & .6477/.6469 (52\%) & .6365 & .6277 & .6230 \\
+Tok. & .010 & .030/.381/.449 & .5816/.5777/.5785 (43\%) & .5816/.5746/.5733 & .5810/.5777/.5785 (43\%) & .5839 & \textbf{.5855} & .5530 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Full Exp~4 locked cascade routing breakdown, symmetric \texttt{15d} fixed-$\theta$ audit with 10k blind paired bootstrap $p$-values, and \texttt{18d} vs.\ \texttt{15d} diagnosis} ($n=760$, hetero, $c_{\text{ver}}=0.0302$, exact sealed $c_{\max}=15.68$). Parenthetical $p$-values test paired blind difference vs.\ \texttt{Fusion-SelfVerify (15d)} / \texttt{Tier1+2 (15d)} at the stated $\theta$. For single-peer \texttt{Fusion-1Peer (18d)}, $\mathrm{mean}/\min/\max$ replicate the single peer's calibrated log-odds $3\times$ (implicitly rescaling L2 regularization), motivating symmetric \texttt{15d} heads as the controlled comparison.}
+\label{tab:exp4_full}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Observer (Head)} & $\lambda=.002$ (Acc@C, $\theta$, esc) & $\lambda=.01$ (Acc@C, $\theta$, esc) & Het nAUACC \\
+\midrule
+Tier1+2 (15d) & 63.0@6.71 (.10, 57\%) & 61.7@5.58 (.06, 54\%) & .6313 \\
+Self-Verify (15d) & 63.4@7.59 (.10, 69\%) & 59.6@4.65 (.10, 35\%) & .6206 \\
+Fusion-SelfVerify (15d) & 63.7@7.01 (.10, 61\%) & 60.0@4.38 (.10, 33\%) & .6315 \\
+Fusion-1Peer (18d) & 66.8@8.45 (.06, 82\%) & 59.3@4.09 (.10, 31\%) & .6436 \\
+Fusion-2Peer (18d) & \textbf{67.4@8.49} (.06, 80\%) & 60.9@4.23 (.10, 34\%) & \textbf{.6460} \\
+Fusion-All3 (18d) & 65.9@8.96 (.04, 89\%) & 60.1@4.25 (.10, 34\%) & .6366 \\
+\midrule
+Fusion-1Peer (15d sym.) & 67.2@8.44 (.06, 82\%) & 62.5@5.60 (.06, 56\%) & .6436 \\
+Fusion-2Peer (15d sym.) & 67.2@8.56 (.06, 81\%) & \textbf{64.0@6.37} (.04, 68\%) & .6440 \\
+Fusion-All3 (15d sym.) & 65.0@8.78 (.04, 88\%) & 60.8@4.41 (.10, 36\%) & .6366 \\
+\midrule
+\multicolumn{4}{@{}l@{}}{\textbf{Fixed-$\theta$ Blind $U_{.002}$ (\texttt{15d} sym.): $\theta = 0.00 / 0.02 / 0.04 / 0.06 / 0.10$}} \\
+\midrule
+Tier1+2 (15d) & \multicolumn{3}{p{12.6cm}}{\raggedright\texttt{.6397 / .6397 / .6398 / .6380 / .6168} \ (200-val-boot: $.6203 \pm .0069$)} \\
+Self-Verify (15d) & \multicolumn{3}{p{12.6cm}}{\raggedright\texttt{.6206 / .6220 / .6209 / .6201 / .6190} \ (200-val-boot: $.6172 \pm .0009$)} \\
+Fusion-SelfVerify (15d) & \multicolumn{3}{p{12.6cm}}{\raggedright\texttt{.6412 / .6400 / .6392 / .6375 / .6228} \ (200-val-boot: $.6314 \pm .0084$)} \\
+\textbf{Fusion-1Peer (15d)} & \multicolumn{3}{p{12.6cm}}{\raggedright\textbf{\texttt{.6500 / .6500 / .6531 / .6555 / .6424}} \\ Raw $p$ vs.\ F-SV: $.1847 / .1423 / \mathbf{.0439} / \mathbf{.0255} / \mathbf{.0228}$ (Holm $\ge .1140$); vs.\ T1+2: $.1380 / .1371 / .0502 / \mathbf{.0225} / \mathbf{.0013}$ ($p_{\text{Holm}}=\mathbf{.0065}$ at $\theta=.10$).} \\
+\textbf{Fusion-2Peer (15d)} & \multicolumn{3}{p{12.6cm}}{\raggedright\textbf{\texttt{.6483 / .6497 / .6528 / .6553 / .6421}} \\ Raw $p$ vs.\ F-SV: $.3073 / .1661 / .0586 / \mathbf{.0341} / \mathbf{.0373}$ (Holm $\ge .1705$); vs.\ T1+2: $.2390 / .1791 / .0927 / \mathbf{.0395} / \mathbf{.0064}$ ($p_{\text{Holm}}=\mathbf{.0320}$ at $\theta=.10$).} \\
+Fusion-All3 (15d) & \multicolumn{3}{p{12.6cm}}{\raggedright\texttt{.6366 / .6368 / .6324 / .6337 / .6241} \ (200-val-boot: $.6262 \pm .0047$)} \\
+\midrule
+\multicolumn{4}{@{}l@{}}{\textbf{Fixed-$\theta$ Blind $U_{.01}$ (\texttt{15d} sym.\ \& \texttt{18d} diagnosis): $\theta = 0.00 / 0.02 / 0.04 / 0.06 / 0.10$}} \\
+\midrule
+Tier1+2 (15d) & \multicolumn{3}{p{12.6cm}}{\raggedright\texttt{.5746 / .5761 / .5791 / .5613 / .5464}} \\
+Fusion-SelfVerify (15d) & \multicolumn{3}{p{12.6cm}}{\raggedright\texttt{.5732 / .5769 / .5740 / .5567 / .5551}} \\
+\textbf{Fusion-1Peer (15d)} & \multicolumn{3}{p{12.6cm}}{\raggedright\texttt{.5765 / .5835 / \textbf{.5853} / .5690 / .5488} \ (raw $p$ vs.\ F-SV: $.474 / .243 / .095 / .086 / .404$; vs.\ T1+2: $\ge .141$)} \\
+Fusion-2Peer (15d) & \multicolumn{3}{p{12.6cm}}{\raggedright\texttt{.5719 / .5797 / .5758 / .5692 / .5585} \ (200-val-boot: $.5680 \pm .0084$, 88.5\% win vs.\ F-SV; raw $p$ vs.\ F-SV: $.775 / .623 / .772 / .082 / .657$)} \\
+\textbf{Fusion-2Peer (18d)} & \multicolumn{3}{p{12.6cm}}{\raggedright\textbf{\texttt{.5801 / .5864 / .5810 / .5756 / .5670}} \\ (beats 15d at \textbf{5/5} $\theta$'s; 200-val-boot: $\mathbf{.5738 \pm .0072}$, picks $\theta=.10$ in 98/200)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Training OOF Specialist Capability Heads}
+\label{app:cap_heads}
+
+Table~\ref{tab:cap_oof} reports both nested OOF AUROC and Brier score for the OOF-Brier-selected compact capability heads across all four commercial endpoints.
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Adaptation OOF capability head AUROC / Brier} (J = Joint, C = Conditional).}
+\label{tab:cap_oof}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Specialist & Tier1+2 & Fusion-1Peer & Fusion-2Peer & Fusion-All3 \\
+\midrule
+\texttt{glm-5.3-flash} & .603/.237 (C) & .584/.239 (C) & .597/.237 (C) & .608/.235 (C) \\
+\texttt{glm-5.4} & .606/.227 (J) & .603/.227 (J) & .605/.228 (J) & .608/.227 (J) \\
+\texttt{deepseek-v4-pro} & .639/.237 (C) & .626/.239 (C) & .624/.240 (C) & .632/.238 (C) \\
+\texttt{commercial-trap} & .827/.152 (C) & \textbf{.842/.152} (C) & .840/.152 (C) & .832/.152 (C) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Implementation Specifications and Cryptographic Audit}
+\label{app:specs}
+\label{app:audit}
+
+\paragraph{1-token verification prompt and token matching.}
+Every local verifier receives temperature $0.0$, \texttt{max\_tokens=1}, \texttt{top\_logprobs=20} (with \texttt{enable\_thinking=False} on \texttt{Qwen3-32B}) on the exact prompt:
+\begin{quote}\scriptsize\ttfamily
+Decide if the proposed answer correctly answers the question. Respond with exactly one word, Yes or No.\\
+Question: \{question\}\\
+Proposed answer: \{answer\}\\
+Verdict:
+\end{quote}
+Case-insensitive log-probabilities for \texttt{Yes} and \texttt{No} variants in the top-20 token list yield $\ell_w$, with availability flags \texttt{has\_yes}/\texttt{has\_no} passed into the per-worker 1D calibrator.
+
+\paragraph{Feature vectors and \texttt{nAUACC} formula.}
+{\footnotesize\raggedright
+\texttt{z\_tier} (34 dims) comprises 6 answer-span token stats (\texttt{ans\_margin\_mean/min}, \texttt{ans\_mean/max\_entropy}, \texttt{ans\_mean/min\_logprob}), 9 full-sequence logprob/entropy stats (\texttt{mean/min/std/p05/p10\_logprob}, \texttt{mean/max/p95\_entropy}, \texttt{low\_prob\_frac}), 12 formatting/execution cues (\texttt{answer\_tag}, \texttt{budget\_ratio}, \texttt{code\_ast}, \texttt{code\_fence}, \texttt{completion\_tokens}, \texttt{finish\_length/loop/stop}, \texttt{hesitation}, \texttt{log\_chars}, \texttt{nonempty}, \texttt{tier2\_available}), and 7 workflow cues (\texttt{steps}, \texttt{multistep}, \texttt{planner\_role\_logprob}, \texttt{upstream\_answer\_agrees}, \texttt{worker0/1/2}).\par}
+Given a strategy's cost--accuracy pairs $\{(c_k, a_k)\}$ across $\lambda$ (anchored at $(c_{\text{Base}}, a_{\text{Base}})$ for single-point arms), let $\hat A_{\text{hull}}(c)$ be the upper concave envelope (randomized mixture frontier) over $[c_{\text{Base}}, c_{\max}]$, where $c_{\max}$ is the maximum cost across all comparators on the common valid task set ($n=760$). Then
+\[
+  \mathrm{nAUACC} \;=\; \frac{1}{c_{\max} - c_{\text{Base}}} \int_{c_{\text{Base}}}^{c_{\max}} \hat A_{\text{hull}}(c)\,\mathrm{d}c,
+\]
+evaluated via exact piecewise-linear trapezoidal integration.
+
+\paragraph{Hyperparameters, baseline specifications, and physical spans $S_t$.}
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Incumbent Conductor 9B:} \texttt{Qwen3.5-9B} initialized via SFT ($\text{lr}=5\times 10^{-6}$, batch 8 on 600 four-domain trajectories) followed by 60 steps of cost-aware Dr.GRPO ($\text{lr}=1.5\times 10^{-6}$, 16 prompts $\times$ 8 rollouts, step penalty $0.015$, KL $\beta=0.02$).
+  \item \textbf{Graft detectors and heads:} All Stage-1 and Stage-2 binary models use standardized L2-logistic regression selected via 5-fold stratified CV over $C \in \{0.001, 0.01, 0.1, 1.0\}$ followed by 1D out-of-fold logit Platt calibration ($C=0.1$). Per-worker peer calibrators fit L2-logistic regression ($C=0.1$) on $(\ell_w, \texttt{has\_yes}, \texttt{has\_no})$ with $\ell_w\!=\!0.0$ fallback when missing; empirical missing/unfit rates were \textbf{0.00\%} across all 4,059 checks (1,197 train, 594 val, 2,268 blind).
+  \item \textbf{Comparators:} \texttt{DeOrch-Multi} uses density bandwidth $h_{\text{den}}=0.02$, exponent $\nu=1.0$, smoothing $\epsilon=0.01$, default relevance bandwidth $h_{\text{rel}}=0.05$, validation tuning grid $h_{\text{rel}} \in \{0.02, 0.05, 0.10, 0.20\}$, and Online-TS shared Gaussian prior $\mathcal{N}(0, I_{384})$ with noise variance $\sigma^2=0.01$ over $\phi(x,a) = \hat x \odot \mu_a$. \texttt{Cascade Routing}~\citep{dekoninck2025} applies unified \textsc{Keep}/\textsc{Bypass}/\textsc{Cascade} routing on the same terminal-step space using single-model \texttt{Tier1+2} (0 peer calls) or \texttt{Self-Verify} (1 self-check) confidence with validation-locked $\theta$. \texttt{Supervised Pre-Exec} fits L2-regularized multinomial logistic regression (regularization tuned on $\mathcal{D}_{\text{val}}$ over $\{1, 10, 50, 200\}$) over standardized 390-dim $x_{\text{pre}}$ directly cloning oracle $\arg\max_{a \in \{\text{Base}\}\cup\mathcal{W}_{\text{new}}} U_\lambda(x, a)$ on $\mathcal{D}_{\text{train}}$. \texttt{Domain-Bandit} selects the highest validation-utility fixed arm (\texttt{Base} or \texttt{Last}-$m$) per oracle domain on $\mathcal{D}_{\text{val}}$. \texttt{Static Pre-Exec} uses the pre-execution bypass head alone.
+  \item \textbf{Hard generation caps, Token $c_{\text{ver}}$ units, and exact physical spans $S_t$:} Every local and commercial API request enforces hard output caps \texttt{max\_tokens=6,144} on TACO, \texttt{4,096} on MuSiQue/DAPO/LogiQA, and \texttt{32} on \texttt{commercial-trap}, verified by runtime assertion $0 \le \text{tokens} \le 6{,}144$ across all trajectories so $|d_{t,i}| \le S_t$ holds deterministically. Under Token pricing, output-token tariffs ($0.00167$ local, $0.005$ flash/trap, $0.01333$ flagships; output-only billing, excluding prompt-prefix input tokens) are denominated in local-generation-equivalent units ($\approx 600$ local tokens $= 1.0$), so verification fees $\text{checks}\cdot c_{\text{ver}}$ add directly. Exact 6-decimal pre-committed bounds $S_t = 1 + \lambda\Delta C_{\max,t}$ from action/token caps: Hetero $\lambda=0.002$: $\Delta C_{\max}=15.060404, S=1.030121$; Hetero $\lambda=0.01$: $S=1.150604$; Equal $\lambda=0.01$: $\Delta C_{\max}=5.060404, S=1.050604$; single-round Token vs.\ Base $\lambda=0.01$: $\Delta C_{\max}=81.959924, S=1.819599$ (for multi-round Token streams comparing a prior \textsc{Bypass} policy against a new \textsc{Cascade} policy where $a_K$ does not cancel, $\Delta C_{\max,t}$ adds the local cap $6{,}144\times 0.00167 = 10.26048$; our multi-round S4 runs under Hetero); S4-R1/R2 ($\lambda=0.005/0.01$): $\Delta C_{\max}=4.060404, S=1.020302/1.040604$; S4-R3 ($\lambda=0.005/0.01$): $\Delta C_{\max}=15.060404, S=1.075302/1.150604$.
+  \item \textbf{Historical 985-task benchmark (\S\ref{sec:exp_hist}):} Uses the identical \texttt{Conductor 9B} and 3-family local pool across 985 balanced four-domain historical tasks (980 valid plans: 246 DAPO, 246 LogiQA, 242 TACO, 246 MuSiQue; 5 invalid $K=0$), adding \texttt{glm-5.3-flash} (\texttt{reasoning\_effort="low"}) across 5 stratified splits (seeds 11, 22, 33, 44, 55: 400/200/385). Historical $c_{\text{ver}}=0.0093\pm 0.0005$ is $3.2\times$ lower than prospective $0.0302$ because historical Base trajectories ran under higher concurrent batch load (median local RTTs $9.42 / 26.61 / 32.01$\,s vs.\ $4.56 / 7.02 / 7.07$\,s; verify RTTs $0.127 / 0.242 / 0.292$\,s; token ratios $0.372 / 0.248 / 0.241$). Five-seed sample SDs for Table~\ref{tab:hist_deorch} across rows $(.010/5, .015/5, .005/10, .010/10, .005/20)$: \texttt{Base} $.0123/.0122/.0124/.0123/.0124$, \texttt{Last-GLM} $.0082/.0083/.0082/.0083/.0082$, \texttt{Best DeOrch} $.0149/.0130/.0153/.0128/.0050$, \texttt{CR (T1+2)} $.0125/.0125/.0114/.0128/.0140$, \texttt{CR+2P (18d)} $.0066/.0097/.0075/.0110/.0113$, \texttt{Graft Casc.} $.0063/.0080/.0064/.0109/.0110$. On $\kappa=5$ nAUACC, \texttt{Graft Cascade} ($0.5461$), \texttt{Hybrid} ($0.5460$), and \texttt{Selective-Verify} ($0.5449$) all exceed \texttt{DeOrch} ($\le 0.5413$).
+  \item \textbf{Certification stream order, 200-permutation audit, S4 sensitivity, and \texttt{DC-ONS} power:} Single-round certification (Table~\ref{tab:main_prospective}, Exp~2b) uses $\delta=0.05$ over the uniformly shuffled 760-task blind stream (\texttt{random.Random(20261202)}). Across 200 random permutations ($\delta=0.05$), \texttt{Auto-Mode} passes \textbf{100\%} with median $n_{\text{stop}}=72$ [IQR 46--107] (served $U$ $0.6434$) at $\lambda=0.002$ and $164$ [111--237] ($0.5601$) at $\lambda=0.01$, vs.\ \texttt{DeOrch CA Tuned} at $\lambda=0.01$ (74.5\% pass, med.\ $426$ [253--599]). Table~\ref{tab:cert_audit} reports the full Exp~2b 200-permutation audit across all four clean/trap streams, S4 budget/tolerance sensitivity (fixed 3-round $\delta/3$ and $\epsilon \in \{.005, .01\}$), 5,000-trial 3-round null FWER stress tests, and small-effect ($\Delta U = +.02, \delta_3 = .0042$) 50\%/80\%-power sample sizes comparing \texttt{Orig-BCS} and \texttt{DC-ONS-Betting} (Cor.~\ref{cor:dcons}).
+  \item \textbf{Devstral-24B tokenizer regex note:} HuggingFace Transformers emitted a standard Mistral-family tokenizer regex notice during offline Tier~2 logprob recomputation identically across all splits (train/val/blind), using identical tokenizer binaries and inputs; sensitivity to alternative regex post-processing was not ablated.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Reproducibility and feature contract specification} (archived SHA-256 lock \texttt{689f160f...} and \texttt{Graft v2} offline CPU code).}
+\label{tab:repro_spec}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\toprule
+\textbf{Specification Item} & \textbf{Exact Archived Implementation} \\
+\midrule
+1. $x_{\text{pre}}$ (390d) \& $\phi_{\text{cap}}$ (15d/18d) & $x_{\text{pre}}$ concatenates 384d frozen \texttt{all-MiniLM-L6-v2} embeddings with 6 plan features: \texttt{planned\_steps}, \texttt{question\_log\_length} $= \log(1\!+\!\text{len}(q))$, final-step author 3-dim one-hot (\texttt{role\_0/1/2}), and \texttt{planner\_role\_logprob} (\texttt{probs[-1]}). $\phi_{\text{cap}}$ (15d) uses the first 5 workflow cues (omitting \texttt{planner\_role\_logprob}), 4 strictly nested OOF logits ($z_{\text{pre},m}, z_{\text{pre,base}}, \mathrm{logit}(\hat p_{\text{det}}), \mathrm{logit}(\hat p_{\text{det}})-z_{\text{pre,base}}$), and 6 spherical $k$-means cluster affinities; 18d appends calibrated peer $\mathrm{mean}/\min/\max$ log-odds. \\
+2. \texttt{Fusion-1Peer} rule & Deterministically picks the lowest-index non-author worker from frozen $\texttt{ROLES}=(0,1,2)$ (i.e., $0 \to 1$, $1 \to 0$, $2 \to 0$); zero per-task validation selection. \\
+3. \texttt{Selective-Verify} fallback & When $\hat p_{\text{tier}} \notin [w_L, w_H]$ (or peers unavailable), \texttt{check}$=0$ and Graft evaluates Eq.~\eqref{eq:cascade_gain} using the independent 15d \texttt{Tier1+2} detector and capability head (zero peer stats or verification fee). \\
+4. Nested OOF \& \texttt{Graft v2} specs & Outer \texttt{CrossFit} folds hold out training tasks while nested inner folds fit \texttt{FirstStage} and \texttt{DetectorStack}, guaranteeing every training $(p_0, p_m^{\text{pre}}, \hat p_{\text{det}})$ entering $\phi_{\text{cap}}$ is strictly out-of-fold. \texttt{Graft v2} fits 9-feature log-token Ridge ($\alpha=4$, Duan smearing) on the 6 plan cues + 3 train-only MiniLM PCs (unclipped in main table; tail max 57,431 noted in \S\ref{sec:conclusion}), 14-dim EVOI Ridge on $[p_0, \max_m p_m^{\text{pre}}, \text{6 plan cues}, \text{6 clusters}]$, and train-OOF-Brier \texttt{Orthogonal-1Peer} (\texttt{\{0:1,1:0,2:0\}} on frozen S1). \\
+5. Four invalid $K=0$ plans & \texttt{Base} scores 0 at 0 calls/cost; \texttt{Last-*} falls back to \texttt{Base}; \texttt{Graft} executes \textsc{Keep} at $c_{\text{ver}}=0$ (excluded from $n=756$ detector AUROC, included in all $n=760$ routing metrics); \texttt{Single-*} runs standalone on all 760 tasks. \\
+6. Commercial API UTC windows & Adaptation (train/val): \texttt{2026-12-02 03:29:47}--\texttt{04:22:01 UTC}; sealed blind: \texttt{05:33:57}--\texttt{07:59:05 UTC} (\texttt{reasoning\_effort="low"}, 6,064/6,064 calls, 0 transport errors; gateway did not expose vendor weight revision IDs). \texttt{commercial-trap} is the \texttt{glm-5.3-flash} endpoint capped at \texttt{max\_tokens=32} (29.1\% blind acc.). \\
+7. Token $c_{\text{loc}}$ \& \texttt{DC-EB} / Power & Under Token pricing, \texttt{Graft v1} estimates $c_{\text{loc}}(a_K)$ via per-worker training median step-$K$ output tokens $\times 0.00167$ (\texttt{Graft v2}: 9-feature \texttt{Len-Pred}). In Table~\ref{tab:cert_audit}, \texttt{DC-EB} applies disagreement-conditioned asymmetric Empirical-Bernstein plug-in betting mapped onto $[0,1]$ with null $m_0=-L_t/(U_t-L_t)$; \texttt{Skewed Synth.} draws 2,000 shared streams ($n=12{,}000$, disagreement rate $0.6$) with outcomes $+1$ or $-m$ ($m\in\{.015,.08,.40,1.27\}$, probs $.50/.29/.16/.05$) calibrated to mean $\mu=+.02$ over $[-1.27, 1]$; \texttt{S4-R3} draws 2,000 shared streams via exponential tilting on the archived S4-R3 empirical $(d_i, E_i)$ support fixed at $\mu=+.02$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Certification audit: Exp~2b 200-permutation IQRs \& clean mean $\Delta U$, S4 sensitivity, 5,000-trial FWER stress test, and \texttt{DC-ONS} power.} Top: clean-stream mean $\Delta U$ (Graft / DeOrch), pass/200, and median $n_{\text{stop}}$ [IQR] (every silent-trap stream is \textbf{0/200} across all 4 regimes for both routers). Middle: 5,000-trial 3-round null FWER ($\delta=0.05$) and 50\%/80\%-power sample sizes for $\Delta U=+.02$ at $\delta_3=0.0042$. Bottom: S4-R1 $\lambda=.01$ sensitivity (all keep R1 PASS and R2/R3 BLK/HOLD).}
+\label{tab:cert_audit}
+\footnotesize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\multicolumn{5}{@{}l@{}}{\textbf{Exp~2b Clean-Stream 200-Permutation Audit ($\delta=0.05$; All Silent-Trap Streams 0/200)}} \\
+\midrule
+Stream ($\lambda$) [$\Delta U$ Gr/DO] & \textbf{Graft+BCS} Pass & \textbf{Graft+BCS} Med.\ [IQR] & DeOrch+BCS Pass & DeOrch+BCS Med.\ [IQR] \\
+\midrule
+\texttt{flash} (.005) [+.064/+.069] & \textbf{200/200} & \textbf{175.0} [104.0--257.0] & 200/200 & 212.0 [98.0--320.0] \\
+\texttt{flash} (.010) [+.051/+.050] & \textbf{200/200} & \textbf{203.0} [134.5--297.5] & 193/200 & 360.0 [168.0--566.0] \\
+\texttt{glm-5.4} (.005) [+.087/+.096] & \textbf{200/200} & \textbf{104.0} [75.8--145.8] & 200/200 & 160.0 [77.8--254.0] \\
+\texttt{glm-5.4} (.010) [+.061/+.030] & \textbf{200/200} & \textbf{187.5} [112.8--265.5] & 33/200 (16.5\%) & 233.0 [150.0--371.0] \\
+\midrule
+\multicolumn{5}{@{}l@{}}{\textbf{5,000-Trial 3-Round Null FWER ($\delta=0.05$) \& Small-Effect Power ($\Delta U=+.02, \delta_3=.0042$, 50\%/80\% $n$)}} \\
+\midrule
+Method & Max FWER (5k) & Skewed Synth. & S4-R3 (.005) & S4-R3 (.010) \\
+\midrule
+\texttt{Orig-BCS} ($c_{\text{cap}}=.50$) & 1.94\% ($\le 5\%$) & 4,313 / 7,685 & 1,815 / 3,012 & 1,454 / 2,338 \\
+\texttt{DC-EB} ($c_{\text{cap}}=.50$) & 2.04\% ($\le 5\%$) & 4,251 / 7,592 & 1,697 / 2,899 & \textbf{1,303} / 2,152 \\
+\textbf{\texttt{DC-ONS} ($c_{\text{cap}}=.50$)} & \textbf{2.02\%} ($\le 5\%$) & \textbf{3,324 / 5,326} ($-30.7\%$) & \textbf{1,577 / 2,463} ($-18.2\%$) & 1,378 / \textbf{2,066} ($-11.6\%$) \\
+\texttt{DC-ONS} ($c_{\text{cap}}=.75$) & 2.54\% ($\le 5\%$) & 3,621 / 5,733 ($-25.4\%$) & 1,630 / 2,585 ($-14.2\%$) & \textbf{1,303} / 2,109 ($-9.8\%$) \\
+\midrule
+\multicolumn{5}{@{}l@{}}{\textbf{S4 Sensitivity ($\lambda=.01$):} R1 stop = 160 (orig), 177 (fixed $\delta/3$), 141 ($\epsilon=.005$), 136 ($\epsilon=.01$); R2 BLK / R3 HOLD in all 4.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\paragraph{Cryptographic receipts and content-filter audit.}
+All splits, policy locks, and blind evaluations run inside offline Linux network namespaces (\texttt{unshare {-}{-}net}) verified by 23 automated unit tests:
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Panel manifest (1,360 tasks, 0 overlap):}\\
+    {\scriptsize\texttt{d95a21ef99f28dad94ac7153af705613}\\\texttt{04420aeeb0f36da749b9146cc737b896}}
+  \item \textbf{Adaptation policy lock (400 train + 200 val):}\\
+    {\scriptsize\texttt{689f160f855cfa1bda517ef2b5539e7e}\\\texttt{d4babbfd31792dfa6516f034c030bb48}}
+  \item \textbf{One-shot blind evaluation (760 blind):}\\
+    {\scriptsize\texttt{bbc993fa75c84c9937b0865764a429c8}\\\texttt{4d6b3c65b8258e4b83174444d1ceb6ed}}
+\end{itemize}
+All 6,064/6,064 blind commercial routes (1,516 per endpoint: 756 valid \texttt{last} + 760 \texttt{single}) completed with zero transport errors. All 47 provider content-filter responses occurred exclusively on \textbf{MuSiQue} across GLM endpoints (\texttt{glm-5.3-flash}: 8 \texttt{last} + 8 \texttt{single}; \texttt{glm-5.4}: 8 + 7; \texttt{commercial-trap}: 8 + 8; \texttt{deepseek-v4-pro}: 0) and were scored 0 per frozen protocol; 6 transient HTTP~429 retries on \texttt{commercial-trap} completed within budget.

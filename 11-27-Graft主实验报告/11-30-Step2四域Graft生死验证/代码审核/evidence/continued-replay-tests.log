@@ -1,0 +1,119 @@
+test_tiny_exact_reconstruction_and_partial_batch (test_continued.ContinuedTests.test_tiny_exact_reconstruction_and_partial_batch) ... Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1315.65it/s]
+Loading weights:   0%|          | 0/16 [00:00<?, ?it/s]Loading weights: 100%|██████████| 16/16 [00:00<00:00, 8266.67it/s]
+Loading weights:   0%|          | 0/16 [00:00<?, ?it/s]Loading weights: 100%|██████████| 16/16 [00:00<00:00, 22741.06it/s]
+group 1 1 of 16 0.0 zero_adv False
+group 1 2 of 16 0.0 zero_adv False
+group 1 3 of 16 0.0 zero_adv False
+group 1 4 of 16 0.0 zero_adv False
+group 1 5 of 16 0.0 zero_adv False
+group 1 6 of 16 0.0 zero_adv False
+group 1 7 of 16 0.0 zero_adv False
+group 1 8 of 16 0.0 zero_adv False
+group 1 9 of 16 0.0 zero_adv False
+group 1 10 of 16 0.0 zero_adv False
+group 1 11 of 16 0.0 zero_adv False
+group 1 12 of 16 0.0 zero_adv False
+group 1 13 of 16 0.0 zero_adv False
+group 1 14 of 16 0.0 zero_adv False
+group 1 15 of 16 0.0 zero_adv False
+group 1 16 of 16 0.0 zero_adv False
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 2050.00it/s]
+updated 1 seconds 0.28 sync 0.003 correct 64 grad norm 1.3895511627197266
+group 2 1 of 16 0.0 zero_adv False
+group 2 2 of 16 0.0 zero_adv False
+group 2 3 of 16 0.0 zero_adv False
+group 2 4 of 16 0.0 zero_adv False
+group 2 5 of 16 0.0 zero_adv False
+group 2 6 of 16 0.0 zero_adv False
+group 2 7 of 16 0.0 zero_adv False
+group 2 8 of 16 0.0 zero_adv False
+group 2 9 of 16 0.0 zero_adv False
+group 2 10 of 16 0.0 zero_adv False
+group 2 11 of 16 0.0 zero_adv False
+group 2 12 of 16 0.0 zero_adv False
+group 2 13 of 16 0.0 zero_adv False
+group 2 14 of 16 0.0 zero_adv False
+group 2 15 of 16 0.0 zero_adv False
+group 2 16 of 16 0.0 zero_adv False
+updated 2 seconds 0.25 sync None correct 64 grad norm 1.314181923866272
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 2777.68it/s]
+Loading weights:   0%|          | 0/16 [00:00<?, ?it/s]Loading weights: 100%|██████████| 16/16 [00:00<00:00, 11943.20it/s]
+Loading weights:   0%|          | 0/16 [00:00<?, ?it/s]Loading weights: 100%|██████████| 16/16 [00:00<00:00, 7816.08it/s]
+group 1 1 of 16 0.0 zero_adv False
+group 1 2 of 16 0.0 zero_adv False
+group 1 3 of 16 0.0 zero_adv False
+group 1 4 of 16 0.0 zero_adv False
+group 1 5 of 16 0.0 zero_adv False
+group 1 6 of 16 0.0 zero_adv False
+group 1 7 of 16 0.0 zero_adv False
+group 1 8 of 16 0.0 zero_adv False
+group 1 9 of 16 0.0 zero_adv False
+group 1 10 of 16 0.0 zero_adv False
+group 1 11 of 16 0.0 zero_adv False
+group 1 12 of 16 0.0 zero_adv False
+group 1 13 of 16 0.0 zero_adv False
+group 1 14 of 16 0.0 zero_adv False
+group 1 15 of 16 0.0 zero_adv False
+group 1 16 of 16 0.0 zero_adv False
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 2764.87it/s]
+updated 1 seconds 0.65 sync 0.002 correct 64 grad norm 1.3895511627197266
+group 2 1 of 16 0.0 zero_adv False
+group 2 2 of 16 0.0 zero_adv False
+group 2 3 of 16 0.0 zero_adv False
+group 2 4 of 16 0.0 zero_adv False
+group 2 5 of 16 0.0 zero_adv False
+group 2 6 of 16 0.0 zero_adv False
+group 2 7 of 16 0.0 zero_adv False
+group 2 8 of 16 0.0 zero_adv False
+group 2 9 of 16 0.0 zero_adv False
+group 2 10 of 16 0.0 zero_adv False
+group 2 11 of 16 0.0 zero_adv False
+group 2 12 of 16 0.0 zero_adv False
+group 2 13 of 16 0.0 zero_adv False
+group 2 14 of 16 0.0 zero_adv False
+group 2 15 of 16 0.0 zero_adv False
+group 2 16 of 16 0.0 zero_adv False
+updated 2 seconds 0.24 sync None correct 64 grad norm 1.314181923866272
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 2608.40it/s]
+ok
+test_tiny_four_role_update_and_stop (test_continued.ContinuedTests.test_tiny_four_role_update_and_stop) ... Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 2202.89it/s]
+Loading weights:   0%|          | 0/16 [00:00<?, ?it/s]Loading weights: 100%|██████████| 16/16 [00:00<00:00, 5561.82it/s]
+Loading weights:   0%|          | 0/16 [00:00<?, ?it/s]Loading weights: 100%|██████████| 16/16 [00:00<00:00, 8076.65it/s]
+group 1 1 of 16 0.0 zero_adv False
+group 1 2 of 16 0.0 zero_adv False
+group 1 3 of 16 0.0 zero_adv False
+group 1 4 of 16 0.0 zero_adv False
+group 1 5 of 16 0.0 zero_adv False
+group 1 6 of 16 0.0 zero_adv False
+group 1 7 of 16 0.0 zero_adv False
+group 1 8 of 16 0.0 zero_adv False
+group 1 9 of 16 0.0 zero_adv False
+group 1 10 of 16 0.0 zero_adv False
+group 1 11 of 16 0.0 zero_adv False
+group 1 12 of 16 0.0 zero_adv False
+group 1 13 of 16 0.0 zero_adv False
+group 1 14 of 16 0.1 zero_adv False
+group 1 15 of 16 0.1 zero_adv False
+group 1 16 of 16 0.1 zero_adv False
+updated 1 seconds 0.29 sync None correct 80 grad norm 0.7991225123405457
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 2920.82it/s]
+Loading weights:   0%|          | 0/16 [00:00<?, ?it/s]Loading weights: 100%|██████████| 16/16 [00:00<00:00, 10936.91it/s]
+ok
+test_two_stopping_conditions_and_schedule (test_continued.ContinuedTests.test_two_stopping_conditions_and_schedule) ... ok
+test_cache_and_fail_closed (test_step2.Step2Tests.test_cache_and_fail_closed) ... ok
+test_devstral_empty_assistant_wire_and_key (test_step2.Step2Tests.test_devstral_empty_assistant_wire_and_key) ... ok
+test_expanded_and_logps (test_step2.Step2Tests.test_expanded_and_logps) ... ok
+test_full_fixture (test_step2.Step2Tests.test_full_fixture) ... ok
+test_grouped_evidence_oof (test_step2.Step2Tests.test_grouped_evidence_oof) ... ok
+test_negative_threshold_and_lazy_cache (test_step2.Step2Tests.test_negative_threshold_and_lazy_cache) ... ok
+test_ordered_task_parallelism (test_step2.Step2Tests.test_ordered_task_parallelism) ... ok
+test_production_dual_eos (test_step2.Step2Tests.test_production_dual_eos) ... ok
+test_prompt_and_grade (test_step2.Step2Tests.test_prompt_and_grade) ... ok
+test_real_splits_and_negative_controls (test_step2.Step2Tests.test_real_splits_and_negative_controls) ... ok
+test_refusal_accounting_cache_and_errors (test_step2.Step2Tests.test_refusal_accounting_cache_and_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 43.889s
+
+OK
+OOF RMSE fixed/grouped-EB [0.6302109413362189, 0.5044240180201103]

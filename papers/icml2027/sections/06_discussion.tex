@@ -1,0 +1,6 @@
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+
+\textbf{Limitations.} (1) \emph{Scope:} Runs use \texttt{Conductor 9B}, 3 local families, and terminal deferral ($61.7\%$ $K=1$); mid-step edits, homogeneous pools, warm-started RL, and GPU LoRA/SFT are future work. (2) \emph{High-$\lambda$ \& token tails:} Constant bypass leads at $\lambda \ge .015$ (Prop.~\ref{prop:voi}(2)); \texttt{Graft v2} fixes Token fallbacks (Table~\ref{tab:resplits}), though unclipped log-Ridge can extrapolate and OOF+Val needs trap gating ($0.13\%$ vs.\ $0.00\%$). (3) \emph{Certification:} Needs exact $R$, amortizes for $N \gg n_{\text{stop}}$, and guards \emph{pre-promotion} drift; \texttt{DC-ONS} cuts $+.02$ 80\%-power $n$ 12--31\% yet still needs $2.1$--$5.3\text{k}$ tasks at $\delta_3$. (4) \emph{Consolidation:} On-Policy Distillation~\citep{opd} can shorten plans; \texttt{Devstral-24B} logged an identical regex notice across splits (Appendix~\ref{app:specs}).
+
+\textbf{Conclusion.} \textbf{Graft} adapts orchestrators without retraining or regression via frozen prefixes ($+6.62$~pp prefix, $+0.35$~pp routing on $K\ge 2$; cost $-15.1\%/-20.7\%$ vs.\ \texttt{Single}/\texttt{Last-glm-5.4}), orthogonal 1-token peer checks ($p<5\times 10^{-10}$, lifting \texttt{CR}), hybrid deferral, and anytime-valid certification.

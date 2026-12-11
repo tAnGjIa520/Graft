@@ -1,0 +1,105 @@
+{
+  "observed_at_utc": "2026-11-27T18:33:06+00:00",
+  "trainer_started_at_utc": "2026-11-27T18:25:11Z",
+  "run_directory": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS",
+  "node": "rjob-a675255a49f6ff43-f61eb500bddbbf61-0",
+  "trainer_pid": 714988,
+  "command": [
+    "/mnt/shared-storage-user/solution/tangjia/miniconda3/envs/conductor-accel-train/bin/python",
+    "-u",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/source/train.py",
+    "--op-root",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base",
+    "--model",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/models/Qwen3.5-9B-text-bf16",
+    "--served-model-name",
+    "Qwen/Qwen3.5-9B",
+    "--train-data",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/train.jsonl.gz",
+    "--sampler-socket",
+    "/tmp/cg9b.lSJ6EMgB/planner.sock",
+    "--out",
+    "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/update",
+    "--taco-worker-max-tokens",
+    "6144",
+    "--steps",
+    "240"
+  ],
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "train_gpu": 0,
+  "planned_updates": 240,
+  "questions_per_update": 16,
+  "candidates_per_question": 8,
+  "training_questions": 3840,
+  "training_dataset_sha256": "192b8b7f0953ecf2ea97c77faa4e01a30c822b56442c1dd27569487f8b68781b",
+  "warmup_updates": 8,
+  "worker_models": {
+    "0": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "1": "google/gemma-3-27b-it",
+    "2": "Qwen/Qwen3-32B"
+  },
+  "worker_concurrency": {
+    "0": 32,
+    "1": 64,
+    "2": 32
+  },
+  "reward": "correct + min(0.10, 0.05 * max(0, distinct_successful_models - 1)) if correct else 0",
+  "completed_updates_at_observation": 2,
+  "completed_updates": [
+    {
+      "step": 1,
+      "elapsed_seconds_with_weight_sync": 177.8200682979077,
+      "workers_calls": 224,
+      "training_candidates": 128,
+      "valid": 93,
+      "correct": 44,
+      "reward_histogram": {
+        "0.0": 84,
+        "1.05": 26,
+        "1.0": 14,
+        "1.1": 4
+      },
+      "api_errors": 0,
+      "learning_rate": 0.0,
+      "gradient_norm": 2.796875,
+      "policy_parameters_changed": false,
+      "fp32_parameters_changed": false
+    },
+    {
+      "step": 2,
+      "elapsed_seconds_with_weight_sync": 187.9813945442438,
+      "workers_calls": 244,
+      "training_candidates": 128,
+      "valid": 97,
+      "correct": 44,
+      "reward_histogram": {
+        "0.0": 84,
+        "1.05": 32,
+        "1.1": 2,
+        "1.0": 10
+      },
+      "api_errors": 0,
+      "learning_rate": 1.25e-07,
+      "gradient_norm": 2.265625,
+      "policy_parameters_changed": true,
+      "fp32_parameters_changed": true
+    }
+  ],
+  "live_steps_file": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/update/steps.jsonl",
+  "live_training_log": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/train.log",
+  "candidate_counts_at_observation": {
+    "1": {
+      "plans": 128,
+      "graded": 128
+    },
+    "2": {
+      "plans": 128,
+      "graded": 128
+    },
+    "3": {
+      "plans": 128,
+      "graded": 75
+    }
+  }
+}

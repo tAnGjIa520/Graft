@@ -1,0 +1,41 @@
+{
+  "run": "formal-l8PjuQHI",
+  "stage": "probe",
+  "status": "stopped",
+  "http_status": 400,
+  "provider_error_body": null,
+  "reason": "unknown",
+  "plans": {
+    "graft_train": 400,
+    "graft_val": 200
+  },
+  "paid_attempts": 78,
+  "successful_paid_responses": 77,
+  "ledger_by_stage": {
+    "probe": 78
+  },
+  "global_limit": 5000,
+  "failed_request": {
+    "task_id": "2hop__851244_3752",
+    "domain": "musique",
+    "step_1based": 3,
+    "request_sha256": "9187d62b934526a4f19543388cb2e435fcb1a32c4504f1e7e6a87c9fc2fbfb6f",
+    "params": {
+      "max_tokens": 4096,
+      "reasoning_effort": "low",
+      "temperature": 0.2
+    },
+    "local_worker": "Qwen/Qwen3-32B",
+    "local_prompt_tokens": 8080,
+    "message_chars": [
+      93,
+      10230,
+      54,
+      10253,
+      25,
+      10250
+    ]
+  },
+  "max_prior_success_glm_prompt_tokens": 10117,
+  "blind_result_present": false
+}

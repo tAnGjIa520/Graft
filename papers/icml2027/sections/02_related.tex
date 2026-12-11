@@ -1,0 +1,11 @@
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Learned Multi-Agent Orchestration.}
+Conductor~\citep{conductor} trains a GRPO~\citep{grpo} orchestrator over anonymous worker IDs; Fugu~\citep{fugu} adds tools/memory, and Router-R1~\citep{routerr1} applies RL to multi-round routing. Embedding IDs in RL causes softmax lock-in~\citep{mei2020} under pool updates. Closest to us, DeOrch~\citep{deorch} decouples assignment via density-corrected embedding matching and online Thompson sampling, but commits strictly \emph{before execution} without non-regression guarantees (we evaluate DeOrch on Graft's frozen-prefix terminal space in \S\ref{sec:experiments}). Graft preserves workflows, exploits 1-token peer verification, and certifies every upgrade.
+
+\textbf{LLM Routing, Cascading, and Verification.}
+Pre-execution routers predict utility from preferences~\citep{routellm,routerbench}, inductive graphs~\citep{graphrouter}, in-context embeddings~\citep{iclrouter}, or continual/zero-shot latent hubs~\citep{yan2026zerorouter,bell2026carve}, while cascades escalate sequentially~\citep{frugalgpt}. AutoMix~\citep{automix} pairs multi-sample \emph{self-verification} with a POMDP, and Cascade Routing~\citep{dekoninck2025} unifies routing and cascading for standalone single-LLM queries. Graft extends this to \emph{residual deferral over a frozen multi-step RL orchestrator}, replaces self-verification with 1-token cross-family $\mathrm{P}(\text{Yes})$ checks~\citep{ptrue} orthogonal to author telemetry~\citep{panickssery2024}, benchmarks against Cascade Routing, and adds certification.
+
+\textbf{Residual Learning, L2D, and Safe Certification.}
+Graft builds on residual policy learning~\citep{residual} and two-stage multi-expert L2D~\citep{defer,multiple}. Unlike fixed-sample safe policy improvement~\citep{safe,bernstein}, Graft uses one-sided betting confidence sequences~\citep{waudbysmith2024} over pre-committed bounds for optional stopping and multi-round FWER control without calibration assumptions.

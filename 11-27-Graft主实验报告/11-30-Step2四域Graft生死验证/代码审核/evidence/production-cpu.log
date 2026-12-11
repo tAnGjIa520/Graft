@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11190.61it/s]
+{"planner_max_prompt_tokens": {"graft_train": {"base": 4351, "four": 4355}, "graft_val": {"base": 4811, "four": 4815}, "blind": {"base": 4746, "four": 4750}}, "encoder": "24a538f86ace164fbf1dc4c15cb92d28cb88fcf7665cf643cd1844e5178bfc50", "pca_shape": [16, 384], "smoke_train_questions": 32}

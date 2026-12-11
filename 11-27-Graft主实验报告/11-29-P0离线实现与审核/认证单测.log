@@ -1,0 +1,9 @@
+test_edges (__main__.Certification.test_edges) ... ok
+test_round_budget (__main__.Certification.test_round_budget) ... ok
+test_stopping_consumes_only_observed_prefix (__main__.Certification.test_stopping_consumes_only_observed_prefix) ... ok
+test_type_i (__main__.Certification.test_type_i) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.912s
+
+OK

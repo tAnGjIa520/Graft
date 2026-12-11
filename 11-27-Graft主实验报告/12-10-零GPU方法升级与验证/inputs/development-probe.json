@@ -1,0 +1,245 @@
+{
+  "purpose": "development-only",
+  "rows": [
+    {
+      "id": "omni-1931",
+      "domain": "math",
+      "source": "omni",
+      "question": "Solve the following math problem step by step. The last line of your response should be of the form Answer:  (without quotes) where  is the answer to the problem.\n\nIsabella writes the expression $\\sqrt{d}$ for each positive integer $d$ not exceeding 8 ! on the board. Seeing that these expressions might not be worth points on HMMT, Vidur simplifies each expression to the form $a \\sqrt{b}$, where $a$ and $b$ are integers such that $b$ is not divisible by the square of a prime number. (For example, $\\sqrt{20}, \\sqrt{16}$, and $\\sqrt{6}$ simplify to $2 \\sqrt{5}, 4 \\sqrt{1}$, and $1 \\sqrt{6}$, respectively.) Compute the sum of $a+b$ across all expressions that Vidur writes.\n\nRemember to put your answer on its own line after \"Answer:\".",
+      "answer": "\\boxed{534810086}",
+      "question_sha256": "0f3d2cb8214660c67bf9ab325c87ba9377df689e13db4f34a7fac449528a259f"
+    },
+    {
+      "id": "omni-4302",
+      "domain": "math",
+      "source": "omni",
+      "question": "Solve the following math problem step by step. The last line of your response should be of the form Answer:  (without quotes) where  is the answer to the problem.\n\nFix a triangle $ABC$. We say that triangle $XYZ$ is elegant if $X$ lies on segment $BC$, $Y$ lies on segment $CA$, $Z$ lies on segment $AB$, and $XYZ$ is similar to $ABC$ (i.e., $\\angle A=\\angle X, \\angle B=\\angle Y, \\angle C=\\angle Z $). Of all the elegant triangles, which one has the smallest perimeter?\n\nRemember to put your answer on its own line after \"Answer:\".",
+      "answer": "\\boxed{\\text{the medial triangle}}",
+      "question_sha256": "92deb3253d1e02268befc6f8986cf9e6cc15d4683573128eb0a636011776e68d"
+    },
+    {
+      "id": "omni-3360",
+      "domain": "math",
+      "source": "omni",
+      "question": "Solve the following math problem step by step. The last line of your response should be of the form Answer:  (without quotes) where  is the answer to the problem.\n\nSolve for \\(x\\): \\(x\\lfloor x\\lfloor x\\lfloor x\\lfloor x\\rfloor\\rfloor\\rfloor\\rfloor=122\\).\n\nRemember to put your answer on its own line after \"Answer:\".",
+      "answer": "\\boxed{\\frac{122}{41}}",
+      "question_sha256": "29a2049844c29ddfc01c8c71991cf6913c537fee136f59538ee580adb18d4d24"
+    },
+    {
+      "id": "omni-3453",
+      "domain": "math",
+      "source": "omni",
+      "question": "Solve the following math problem step by step. The last line of your response should be of the form Answer:  (without quotes) where  is the answer to the problem.\n\nLuca mixes 50 mL of milk for every 250 mL of flour to make pizza dough. How much milk does he mix with 750 mL of flour?\n\nRemember to put your answer on its own line after \"Answer:\".",
+      "answer": "\\boxed{150 \\text{ mL}}",
+      "question_sha256": "1000b9c360df253cdfc96404e6c389cbb2dc8d756d2de15e6401a1bf4819cf32"
+    },
+    {
+      "id": "omni-3298",
+      "domain": "math",
+      "source": "omni",
+      "question": "Solve the following math problem step by step. The last line of your response should be of the form Answer:  (without quotes) where  is the answer to the problem.\n\nM is the midpoint of XY. The points P and Q lie on a line through Y on opposite sides of Y, such that $|XQ| = 2|MP|$ and $\\frac{|XY|}2 < |MP| < \\frac{3|XY|}2$ . For what value of $\\frac{|PY|}{|QY|}$ is $|PQ|$ a minimum?\n\nRemember to put your answer on its own line after \"Answer:\".",
+      "answer": "\\boxed{The problem provided does not contain a solution. Therefore, no final answer can be extracted.}",
+      "question_sha256": "e7838bd0cd744513b231607c210bf40b742b558ce0c3abcd48cc4930b98d885e"
+    },
+    {
+      "id": "omni-2704",
+      "domain": "math",
+      "source": "omni",
+      "question": "Solve the following math problem step by step. The last line of your response should be of the form Answer:  (without quotes) where  is the answer to the problem.\n\nHicham runs 16 km in 1.5 hours. He runs the first 10 km at an average speed of $12 \\mathrm{~km} / \\mathrm{h}$. What is his average speed for the last 6 km?\n\nRemember to put your answer on its own line after \"Answer:\".",
+      "answer": "\\boxed{9 \\mathrm{~km} / \\mathrm{h}}",
+      "question_sha256": "1d6e61a25cfc2ea0e629cc3adf7139654e8418b0ff5cfff954b948dd2d1c46ea"
+    },
+    {
+      "id": "omni-4038",
+      "domain": "math",
+      "source": "omni",
+      "question": "Solve the following math problem step by step. The last line of your response should be of the form Answer:  (without quotes) where  is the answer to the problem.\n\nLet $p\\geq 3$ be a prime number and $0\\leq r\\leq p-3.$ Let $x_1,x_2,\\ldots,x_{p-1+r}$ be integers satisfying \\[\\sum_{i=1}^{p-1+r}x_i^k\\equiv r \\bmod{p}\\]for all $1\\leq k\\leq p-2.$ What are the possible remainders of numbers $x_2,x_2,\\ldots,x_{p-1+r}$ modulo $p?$\n\nRemember to put your answer on its own line after \"Answer:\".",
+      "answer": "\\boxed{{\\{x_1,x_2,……….,x_{p+r-1} \\}=\\{ \\underbrace{1,1,………,1}_{r},\\underbrace{0,0,0,0,0……}_{p-1}\\}}}",
+      "question_sha256": "99da6dc29301a5fd75db7feb07e57041bee8d5946873755b9b2116d0eae0a31a"
+    },
+    {
+      "id": "omni-38",
+      "domain": "math",
+      "source": "omni",
+      "question": "Solve the following math problem step by step. The last line of your response should be of the form Answer:  (without quotes) where  is the answer to the problem.\n\nLet $ABC$ be an acute scalene triangle and let $P$ be a point in its interior. Let $A_1$, $B_1$, $C_1$ be projections of $P$ onto triangle sides $BC$, $CA$, $AB$, respectively. Find the locus of points $P$ such that $AA_1$, $BB_1$, $CC_1$ are concurrent and $\\angle PAB + \\angle PBC + \\angle PCA = 90^{\\circ}$.\n\nRemember to put your answer on its own line after \"Answer:\".",
+      "answer": "\\boxed{\\text{the incenter, circumcenter, and orthocenter of } \\triangle ABC}",
+      "question_sha256": "d09bc679ebd87f4d443180ec6a1f1128cb8301254786f206ceecfe49a1454462"
+    },
+    {
+      "id": "omni-984",
+      "domain": "math",
+      "source": "omni",
+      "question": "Solve the following math problem step by step. The last line of your response should be of the form Answer:  (without quotes) where  is the answer to the problem.\n\nFind the number of positive integer solutions to $n^{x}+n^{y}=n^{z}$ with $n^{z}<2001$.\n\nRemember to put your answer on its own line after \"Answer:\".",
+      "answer": "\\boxed{10}",
+      "question_sha256": "e2ed860ea75b3b469476b5a0ad2845596cc23dfa8003cfc30fd7fa060f6fa6c7"
+    },
+    {
+      "id": "omni-2086",
+      "domain": "math",
+      "source": "omni",
+      "question": "Solve the following math problem step by step. The last line of your response should be of the form Answer:  (without quotes) where  is the answer to the problem.\n\nLet $A B C$ be an equilateral triangle with $A B=3$. Circle $\\omega$ with diameter 1 is drawn inside the triangle such that it is tangent to sides $A B$ and $A C$. Let $P$ be a point on $\\omega$ and $Q$ be a point on segment $B C$. Find the minimum possible length of the segment $P Q$.\n\nRemember to put your answer on its own line after \"Answer:\".",
+      "answer": "\\boxed{\\frac{3 \\sqrt{3}-3}{2}}",
+      "question_sha256": "979d841e80619452d4d36f2eb2cb86928fc701333931c15555bb6ac99b82fb80"
+    },
+    {
+      "id": "mmlu-aux-80227",
+      "domain": "mmlu",
+      "source": "mmlu",
+      "question": "Hello! I'm Alex. I often get up at 6:30 am. Half an hour later , I have my breakfast. At 7:30 am, I take a bus to school. We have Math, Chinese and English classes from 8:00 am to 11: 30 am. I have lunch and talk with my classmates at school. We have three classes from 1:40 to 4:10 in the afternoon. After school, I often play with my classmates. We often play soccer, tennis and ping-pong. I go home at about 5:00 pm. I usually have dinner at 6:00 pm. Then I do my homework and watch TV. At about 10:30 pm, I go to bed. Alex usually   _  before he goes to bed.\nA. plays computer games\nB. takes a shower\nC. play soccer\nD. watch TV",
+      "answer": "D",
+      "question_sha256": "cc5d996d9ef96f69bceef79507254333cb58971088831cb782c5651b10837ad5"
+    },
+    {
+      "id": "mmlu-aux-53461",
+      "domain": "mmlu",
+      "source": "mmlu",
+      "question": "Smog has affected Beijing for at least a week and the Great Hall of the People, where lawmakers will meet next week for the country's parliamentary session , is hardly visible. Much of north and central China, or one-seventh of the country, was covered in it over the weekend.     Responses have included reduced industrial activities, a ban on fireworks and barbecues, raised pollution alerts and reduced vehicles travelling on the roads. Citizens are advised to stay indoors while schools have either stopped classes or suspended outdoor activities.     And Chinese officials, after a long period of prioritizing economic development over environmental protection, are now likely to see their future career shaped by how effectively they handle the serious pollution. \"Even as a foreigner, I know the pollution has a lot to do with too much focus on economic indicators in evaluating Chinese officials,\" said Florian Kessler, an executive director with German law firm WZR Consulting. The German executive speaks fluent Chinese, loves Beijing food and is a big fan of Beijing Guo'an Football Club, but after staying in the city for eight years, he now wants to leave. \"Since I smoke, I'm okay with the pollution, but I can't let my kid breathe in the polluted air. That's why I'm leaving,\" Kessler explained.     He also said that German companies operating in Beijing, such as BMW, Benz and Volkswagen, have all had a hard time finding staff willing to work here.     China has repeated in the past that we would not follow the old path of industrialized nations to develop first and deal with pollution afterward. But the smog is an awkward reminder that our country is already on that path. Whether we can change route depends on the choice Chinese officials make between environment and growth in the years ahead. What's the author's purpose to write this passage?\nA. To announce that smog has stayed in Beijing for more than a week.\nB. To state the responses of the people.\nC. To state the tips of surviving smog.\nD. To appeal to the Chinese government to protect the environment.",
+      "answer": "D",
+      "question_sha256": "baf8ebc138339aeff794efc573222671457137e34b3e2a6c1c084161c3821e7f"
+    },
+    {
+      "id": "mmlu-aux-18460",
+      "domain": "mmlu",
+      "source": "mmlu",
+      "question": "There are many thoughts on the origins of civilization. One of the major factors involved was the increase in population. The development of techniques, primarily irrigation and flood control, which permitted agriculture in special areas such as the flood plain of the Tigris and Euphrates rivers, made possible the support of large population. Once populations reach a certain number, the older pattern of social organization breaks down and new ones develop. Specifically the older system, whereby each individual participated in food production and maintained a similar standard of living and whereby kinship  served as the basic method of social organization, was replaced by the occupational division of labor, political and religious hierarchies , public works such as road and public building construction, class systems, codes of law, markets, new forms of warfare, and urban centres. Allied with these important sociological traits are material traits, such as monumental architecture and the development of science and, in many cases, metallurgy  and writing systems. The earliest civilization, Sumer, developed in the Middle East. This was the Bronze Age of the Old World, during which people first developed the art of metallurgy, civilization also arose in other parts of the Old World, first in Egypt, China, and India, and later in Europe and Africa. At this time, civilization also developed independently in the New World, in the Mexican area and in Peru and its adjacent  areas. In the Old World the Bronze Age was followed by the Iron Age, which saw the rise and fall of great empires and the shift of power from the Middle East to Greece and Rome and then to Western Europe. In the 1700s the Industrial Age began, leading directly to the modern civilization of today. The author of this passage   _  .\nA. gives a comparison between ancient civilization and modern civilization\nB. suggests that population increase is most important in the development of civilization\nC. tries to explain how civilization developed in human history\nD. explore the relation between agriculture and industry",
+      "answer": "C",
+      "question_sha256": "d240547191409c378e89d97f5039955b9cf56fff0c97e5f0397d6a283787b6e7"
+    },
+    {
+      "id": "mmlu-aux-76930",
+      "domain": "mmlu",
+      "source": "mmlu",
+      "question": "Giving someone good news is easy, but what about bad news? Are there any good ways to give bad news without making people too upset? The following steps might help: Say something positive. Try to start or end the conversation with some good news, so that it's not all bad. For example, \" You did very well in the interview, but unfortunately we've given the job to somebody else.\" Prepare your listener for the news. Use phrases to introduce what you're going to say, like \"Unfortunately, ...\", \" I'm really sorry , but...\" or \" I'm afraid I've got some bad news.\" This gives the listener time to prepare for what you're going to say. Try to give a reason. People like know why things go wrong. Try to explain the decision. If someone doesn't get the job, can you explain why? If you have to cancel an appointment, try to give a reason. Use a soft _ of voice. If you're giving someone bad news, try to use a soft, calm voice to make your sound kind. Say things to show you understand, like \"I'm really sorry.\" Or \"I know this must be disappointing.\" Linda failed the test. She could tell her mum the news beginning with \"  _  \".\nA. You lucky thing!\nB. You'll never guess what.\nC. Bad news, I'm afraid.\nD. That's really wonderful.",
+      "answer": "C",
+      "question_sha256": "87a21676ae78adbe4b1c63c19e498925a39c19ce82107b332e2802ec195329f0"
+    },
+    {
+      "id": "mmlu-aux-5669",
+      "domain": "mmlu",
+      "source": "mmlu",
+      "question": "She is a cute , quiet girl. As a daughter, she has no secrets from her mother, who is very pleased with her. But recently she has become somewhat mysterious, not so open as before: what if she falls in love, which is too early for a girl of her age. After all, she is reaching the \"dangerous stage\". These thoughts have caused trouble in the mother' mind.  One weekend the girl came to tell her mother that she was going to the cinema with her schoolmates and would return late. This was the first time her mother had agreed , and she couldn't help worrying because her daughter had never been away at night before. The mother waited till nine and her uneasiness  got the upper hand over her. She decided to go out to meet her daughter. Just at that moment the noise of a car pulling up drew her to the window and ------there was her daughter, waving goodbye to a boy. Her heart missed a beat. When the girl came in, the mother was watching TV, pretending nothing had happened. \"Mum, I'm back.\" \"Yeah.\" \"Sorry to be late. Still sitting up?\" \"Yes, Oh, that... Who's that boy?\" The daughter was stunned   for a moment. \"Ah. It's my monitor. He gave a lift on his way home. Mum, I'm going to bed\" \"All right. Go to sleep early.\"  Next morning, when the mother went to the daughter's room to do some tidying, she found her diary left at her pillow. After a few minutes' hesitation she finally opened it to the entry of the night before. It read: Mum, it was love that made you ask, but it would show your understanding of me if you hadn't. Holding the diary, the mother fell in thought. Which of the following is TRUE according to the story?\nA. The girl knew her mother would ask her the questions about the boy.\nB. What the girl did recently worried her mother.\nC. The mother was eager to read her daughter' diary the next day.\nD. The girl' diary was always unlocked.",
+      "answer": "B",
+      "question_sha256": "9bbd4bc1c7df313eadcbb8ce02d8a739c3b3b3294dfe446d90a199991605482a"
+    },
+    {
+      "id": "mmlu-aux-71347",
+      "domain": "mmlu",
+      "source": "mmlu",
+      "question": "Can plants eat people? Probably not,but there are many plants that eat meat.Some of them are big.And they can eat small animals.One famous meat-eating plant is the Venus flytrap . The Venus flytrap is a very strange plant.It grows in dry parts of the United States.Its leaves are like the pages of a book.They can open and close very quickly.Inside the leaves,there are three small hairs.If a fly touches one of the hairs,the leaf closes quickly.The fly cannot get out.In about half an hour,the leaf _ the fly until it is dead.Then,the plant covers the fly.Slowly,the plant eats the fly. Why do plants do it? Most plants get what they need from the sun,the air,and the ground.In some places,the ground is very poor.It doesn't have all these important things, especially nitrogen .Animal meat has a lot of nitrogen, so some plants eat meat to get what they need.Let's hope that some of the bigger plants don't get the same idea ! From the passage,we learn that  _  .\nA. all plants can eat people\nB. all plants can eat animals\nC. some plants can eat people\nD. some plants can eat animals",
+      "answer": "D",
+      "question_sha256": "e5e2956717140e99b865e19c4ffafbf5bfce0f6a3cded270138c4c6f7e28c080"
+    },
+    {
+      "id": "mmlu-aux-36408",
+      "domain": "mmlu",
+      "source": "mmlu",
+      "question": "For decades, public health officials have puzzled over a surprising fact about HIV: Only about 10-20 percent of infants who are breastfed by infected mothers catch the virus. Tests show, though, that HIV is indeed present in breast milk, so these children are exposed to the virus multiple times daily for the first several months of their lives. Now, a group of scientists and doctors from Duke University has figured out why these babies don't get infected. Human breast milk naturally contains a protein called Tenascin C that neutralizes HIV and, in most cases, prevents it from being passed from mother to child. Eventually, they say, the protein could potentially be valuable as an HIV-fighting tool for both infants and adults that are either HIV-positive or at risk of contracting the infection. The research, published in Proceedings of the National Academy of Sciences, was inspired by previous work by other researchers showing that, both in tissue cultures   and live mice, breast milk from HIV-negativemothers was naturally endowed with HIV-fighting properties. Scientists suggested that a few different proteins in the milk could potentially be responsible, but no one knew which one. As part of the study, the researchers divided breast milk into smaller fractions   made up of specific proteins via a number of filters   -- separating the proteins by size, electrical charge and other characteristics--and tested which of these fractions, when added to a tissue culture, prevented the cells from being infected by HIV. Eventually, they found that one particular protein was present in all the HIV-resistant fractions but in none of the others: Tenascin C. Tenascin C works by blocking a key protein on HIV's envelope that normally ties up to a receptor on a T cell's membrane called CCR5. In doing so, Tenascin C prevents HIV from mixing with the T cell and injecting its RNA inside. Still, the researchers say that other natural elements in milk might play a role in fighting HIV as well. \"It's clearly not the whole story, because we do have samples that have low amounts of this protein but still have HIV-neutralizing activity,\" the study's lead author Permar says. \"So it may be acting in concert with other antiviral and antimicrobial factors in the milk.\" Whatever those other factors are, though, the finding vindicates (......) recent changes to UN guidelines that recommend even HIV-positive mothers in resource-poor countries should breastfeed, if they're taking anti-retroviral drugs to combat their own infection. The next steps, Permar says, are determining which area of Tenascin C is active and whether it can effectively prevent transmission in a live animal. If it works, it could potentially be incorporated   into an HIV drug with broader applications. It's even possible that it could someday be adapted to reduce the risk of HIV transmission in adults as well as infants. Which of the following about Tenascin C is true?\nA. It has become an effective tool in fighting HIV.\nB. It was first found by Permar and her research group.\nC. It can prevent transmission in a live animal effectively.\nD. It can sometimes prevent mother-to-child transmission of HIV.",
+      "answer": "D",
+      "question_sha256": "fd687fcde8731995f2ce6e5b7916ef4003f6d5e66c34ed67d5b29bcbf8f8f1d1"
+    },
+    {
+      "id": "mmlu-aux-81032",
+      "domain": "mmlu",
+      "source": "mmlu",
+      "question": "This holiday my sister and I went to Shanghai. My sister had just graduated and she wanted to find a job in Shanghai. My uncle lived in Shanghai, so we lived with him after we got there. On the first day we went to a lot of interesting places, including Waitan and Huangpu Park. We spent the next few days helping my sister find a job. We read many advertisements in newspapers to find one. My sister couldn't get the first job because they said she was too young. Then we lost our way and couldn't find the second company. We had a map but the city is so big, so we had to ask someone for help and finally found the second company. The boss had a talk with my sister and asked her to wait at home for their decision. A month later we went home. My sister couldn't find a job in   Shanghai because she was not knowledgeable enough or she didn't have enough experience. In this holiday we learned that if we want to succeed in life, we have to work hard and get a lot of knowledge. How did we spend the next few days?\nA. Helping my sister find a job.\nB. Visiting Waitan and Huangpu park.\nC. Waiting at home for a job.\nD. Reading many newspapers.",
+      "answer": "A",
+      "question_sha256": "810f7dabe9b946fba86198dcc468d9fac7efcc78b89e3c4f014c8a1d2188f387"
+    },
+    {
+      "id": "mmlu-aux-99373",
+      "domain": "mmlu",
+      "source": "mmlu",
+      "question": "A space exists where there is room for things with cells to propagate, so it is most likely\nA. habitable\nB. desolate\nC. a vacuum\nD. harsh",
+      "answer": "A",
+      "question_sha256": "68d5f2c83e25994465af5cc231f8cb5989bb3bde649c5025ca071c484eee8b12"
+    },
+    {
+      "id": "mmlu-aux-39810",
+      "domain": "mmlu",
+      "source": "mmlu",
+      "question": "I grew up in Jamaica Plain, an urban community located on the outskirts of Boston, Massachusetts. In the 1940's it was a wholesome, specific little community. It was my home and I loved it there; back then I thought I would never leave. My best friend Rose and I used to collectively dream about raising a family of our own someday. We had it all planned out to live next door to one another. Our dream remained alive through grade school, high school, and even beyond. Rose was my maid of honor when I got married in 1953 to the love of my life, Dick. Even then she joked that she was just one perfect guy short of being married, thus bringing us closer to our dream. Meanwhile, Dick aspired to be an officer in the Marines and I fully supported his ambitions. I realized that he might be stationed far away from Jamaica Plain, but I told him I would relocate and adjust. The idea of experiencing new places together seemed somewhat romantic to me. So, in 1955, Dick was stationed in Alaska and we relocated. Rose was sad to see me leave, but wished me the best of luck. Rose and I remained in touch for a few years by regular phone call but after a while we lost track of one another. Back in the 1950's it was a lot more difficult to stay in touch with someone over a long distance, especially if you were relocating every few years. There were no email addresses or transferable phone number and directory lookup services were available at best. I thought of her several times over the years. Once in the mid 1960's ,when I was visiting the Greater Boston area, I tried to determine her whereabouts but my search turned up empty-handed. Jamaica Plain had changed drastically in the 10 years I was gone. A pretty obvious shift in income demographics was affecting my old neighborhood. My family had moved out of the area, as did many of the people I used to know. Rose was nowhere to be found. 52 years passed and we never spoke. I've since raised a family of five, all of whom now have families of their own, and Dick passed away a few years ago. Basically, a lifetime has passed. Now here I am at the doorstep to my 80th birthday and I receive a random phone call on an idle Wednesday afternoon. \"Hello?\" I said. \"Hi Natalie, it's Rose,\" the voice on the other end replied. \"It's been so long. I don't know if you remember me, but we used to be best friends in Jamaica Plain when we were kid\" she said. We haven't seen each other yet, but we have spent countless hours on the phone catching up on 52 years of our lives. The interesting thing is that even after 52 years of separation our personalities and interests are still extremely similar. We both share a passion for several hobbies that we each picked up independently several years after we lost touch with one another. It almost feels like we are picking up right where we left off, which is really strange considering the circumstances. Her husband passed away a few years ago as well, but she mailed me several photographs of her family that were taken over the years. It's so crazy, just looking at the photos and listening to her describe her family reminds me of my own; a reasonably large, healthy family. Part of me feels like we led fairly similar lives. I don't think the numerous similarities between our two lives are a coincidence either. I think it shows that we didn't just call each other best friend we truly were best friend and even now we can be best friends again. Real friends have two things in common: a compatible personality and a strong-willed character. The compatible personality is what initiates the connection between two people and a strong-willed character at both ends is what maintains the connection. If those two ingredients are present in a friendship, the friendship is for real, and can thus sustain the tests of time and prolonged absence without faltering. We can learn from the passage that    _   .\nA. a friend in need is a friend indeed\nB. life without a friend is a life without sun\nC. friendship is a love without wings\nD. the world is but a little place after all.",
+      "answer": "B",
+      "question_sha256": "26844a4a618b5be0b5eb72f28e4205026ffb926c916d8d0147379d1832aa4452"
+    },
+    {
+      "id": "rlpr-1042716",
+      "domain": "rlpr",
+      "source": "rlpr",
+      "question": "How long will it take money to double if it is invested at 15% compounded monthly?",
+      "answer": "55.809 months",
+      "question_sha256": "0b894ba9aa3c0fcdb4dbe6d2d76156d50444a8ab8fb1863992cfa94ceadd8cf5"
+    },
+    {
+      "id": "rlpr-1857212",
+      "domain": "rlpr",
+      "source": "rlpr",
+      "question": "The MoMi Corporation's cash flow from operations prior to interest and taxes was $2.8 million in the year just ended, and it expects that this will grow by 5% per year forever. To make this happen, the firm will have to invest an amount equal to 16% of pretax cash flow each year. The tax rate is 35%. Depreciation was $240,000 in the year just ended and is expected to grow at the same rate as the operating cash flow. The appropriate discount rate for the unleveraged cash flow is 13% per year, and the firm currently has a debt of $4.4 million outstanding.\n\nUse the free cash flow approach to value the firm s equity. (Do not round intermediate calculations. Omit the \"$\" sign in your response.) Value of the equity $ _____.",
+      "answer": "14710000",
+      "question_sha256": "c31b58b954dd7580869871307a7af98efa2d8ad37e5a9617ec11198312a8a126"
+    },
+    {
+      "id": "rlpr-1882267",
+      "domain": "rlpr",
+      "source": "rlpr",
+      "question": "Marilyn's parents have agreed to help her purchase a new car upon graduation in four years. They have given her two choices. The first choice is that they will give her $4,080 each year for the next four years for her to invest herself. Marilyn can invest the money at a 9% rate. The second choice is that they will wait four years and give her $18,290. Which option should Marilyn choose?",
+      "answer": "$4,080 each year",
+      "question_sha256": "ee2c1d0d36643da57272e4a1e1de9fded6b43cfcec9050efe4e1f0564550f723"
+    },
+    {
+      "id": "rlpr-263758",
+      "domain": "rlpr",
+      "source": "rlpr",
+      "question": "A top-gun pilot, practicing radar avoidance maneuvers, is flying horizontally at 1300 km/hr just 35 m above level ground. Suddenly, the plane encounters terrain that slopes gently upwards at 5 degrees, an amount difficult to detect visually. If the pilot doesn't correct his trajectory, calculate the time the pilot has before flying into the ground.",
+      "answer": "1.11 s",
+      "question_sha256": "ed907f62c4fa2e7acfa7a44c8c20b8fd79d4d21811f1f6092529c5e3a35e9aa1"
+    },
+    {
+      "id": "rlpr-481368",
+      "domain": "rlpr",
+      "source": "rlpr",
+      "question": "How many photons are produced in a laser pulse of 0.339 J at 645 nm?",
+      "answer": "1.1e18",
+      "question_sha256": "64b373076f9facb245ccbf778dd0d7358b1c44ffc9d057f5ec54a8f87fde0bda"
+    },
+    {
+      "id": "rlpr-1176474",
+      "domain": "rlpr",
+      "source": "rlpr",
+      "question": "Presented is information for Stafford Company's three products.\n\n\n\tA\t B\tC\nUnit selling price \t$5\t$8\t$8\nUnit variable costs \t(3)\t (4)\t (1)\nUnit contribution margin\t$2\t$4\t$7\nWith monthly fixed costs of $387,500, the company sells two units of A for each unit of B and three units of B for each unit of C.\n\nDetermine the unit sales of product A at the monthly break-even point.",
+      "answer": "75,000",
+      "question_sha256": "bca7527e105a815f5a5d8bcc1980092bd68c254bfe295517845a5b34b7c48316"
+    },
+    {
+      "id": "rlpr-1725228",
+      "domain": "rlpr",
+      "source": "rlpr",
+      "question": "Consider the following reaction.\n\n{eq}BaSO_4(s) \\leftrightharpoons Ba^{2+}(aq) + SO_4^{2-}(aq); K_c = \\left [ Ba^{2+} \\right ] \\left [ SO_4^{2-} \\right ] = 1.08 \\times 10^{-10}\n\n{/eq}\n\nA solution is prepared by adding some solid {eq}BaSO_4\n\n{/eq} to water and allowing the solid to come to equilibrium with the solution. What are the concentrations of {eq}Ba^{2+}\n\n{/eq} and {eq}SO_4^{2-}\n\n{/eq} in the solution?",
+      "answer": "[Ba^2+] = [SO_4^2-] = 1.04e-5 M",
+      "question_sha256": "e52c9a48581aece1fa86de42e2322683bdb288a9b5bbda8f576e165d857f891e"
+    },
+    {
+      "id": "rlpr-175413",
+      "domain": "rlpr",
+      "source": "rlpr",
+      "question": "GundyCompany expects to produce 1,299,600 units of Product XX in 2017. Monthly production is expected to range from 73,600 to 118,800 units. Budgeted variable manufacturing costs per unit are direct materials $3, direct labor $6, and overhead $9. Budgeted fixed manufacturing costs per unit for depreciation are $6 and for supervision are $2. Prepare a flexible manufacturing budget for the relevant range value using 22,600 unit increments. (List variable costs before fixed costs.)",
+      "answer": "Activity level (Units): 73600, 96200, 118800\nVariable Costs:\nDirect Materials: $220,800, $288,600, $356,400\nDirect Labor: $441,600, $577,200, $712,800\nOverhead: $662,400, $865,800, $1,069,200\nTotal Variable Costs: $1,324,800, $1,731,600, $2,138,400\nFixed Costs:\nDepreciation: $649,800, $649,800, $649,800\nSupervision: $216,600, $216,600, $216,600\nTotal Fixed Costs: $866,400, $866,400, $866,400\nTotal Costs: $2,191,200, $2,598,000, $3,004,800",
+      "question_sha256": "1328d93cc2a5645f0b14a2130f1216b7aceebbfb55ae82ee8947734bc4cfba1a"
+    },
+    {
+      "id": "rlpr-1103339",
+      "domain": "rlpr",
+      "source": "rlpr",
+      "question": "A 2.2 m diameter vat of liquid is 5.4 m deep. The pressure at the bottom of the vat is 2.1 atm. What is the mass of the liquid in the vat?",
+      "answer": "43000 kg",
+      "question_sha256": "92ffe9b9de46c9270cfe76c2ff5c7baf26c72dd65363b1b8312ccd26cf229da6"
+    },
+    {
+      "id": "rlpr-321748",
+      "domain": "rlpr",
+      "source": "rlpr",
+      "question": "An object has a mass of #4 kg#. The object's kinetic energy uniformly changes from #104 KJ# to # 72KJ# over #t in [0,5s]#.  What is the average speed of the object?",
+      "answer": "209.5ms^-1",
+      "question_sha256": "7e7815d7142dc62327c607351b3930b918144d255bab6810ba226e6a2d7d22a6"
+    }
+  ]
+}

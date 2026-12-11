@@ -1,0 +1,20 @@
+test_aggregate_top_tokens_and_report_a_missing_variant (test_graft_v3.CollectionTests.test_aggregate_top_tokens_and_report_a_missing_variant) ... ok
+test_cache_and_loopback_contract (test_graft_v3.CollectionTests.test_cache_and_loopback_contract) ... ok
+test_context_preserves_question_ends_and_complete_answer (test_graft_v3.CollectionTests.test_context_preserves_question_ends_and_complete_answer) ... ok
+test_context_rejection_is_classified_separately_from_other_http_errors (test_graft_v3.CollectionTests.test_context_rejection_is_classified_separately_from_other_http_errors) ... ok
+test_exact_domain_free_prompt_hash_and_role_specific_thinking (test_graft_v3.CollectionTests.test_exact_domain_free_prompt_hash_and_role_specific_thinking) ... ok
+test_truncated_cache_index_is_bound_to_original_historical_prompt (test_graft_v3.CollectionTests.test_truncated_cache_index_is_bound_to_original_historical_prompt) ... ok
+test_compact_capability_excludes_all_384_raw_embedding_dimensions (test_graft_v3.EvaluationTests.test_compact_capability_excludes_all_384_raw_embedding_dimensions) ... ok
+test_cost_sensitive_actions_and_paired_missing_single (test_graft_v3.EvaluationTests.test_cost_sensitive_actions_and_paired_missing_single) ... ok
+test_empirical_verify_cost_uses_training_ids_and_keeps_prefill_missing (test_graft_v3.EvaluationTests.test_empirical_verify_cost_uses_training_ids_and_keeps_prefill_missing) ... ok
+test_hybrid_selective_cost_is_shared_by_forecast_and_actual_route (test_graft_v3.EvaluationTests.test_hybrid_selective_cost_is_shared_by_forecast_and_actual_route) ... ok
+test_outer_heldout_labels_do_not_change_stack_or_capability_predictions (test_graft_v3.EvaluationTests.test_outer_heldout_labels_do_not_change_stack_or_capability_predictions) ... ok
+test_pareto_envelope_and_matched_cost_statistics (test_graft_v3.EvaluationTests.test_pareto_envelope_and_matched_cost_statistics) ... ok
+test_real_training_and_validation_lock_with_synthetic_five_seed_panel (test_graft_v3.EvaluationTests.test_real_training_and_validation_lock_with_synthetic_five_seed_panel) ... ok
+test_true_domains_and_grade_labels_do_not_enter_features (test_graft_v3.EvaluationTests.test_true_domains_and_grade_labels_do_not_enter_features) ... ok
+test_worker_scale_and_bias_are_calibrated_separately (test_graft_v3.EvaluationTests.test_worker_scale_and_bias_are_calibrated_separately) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.355s
+
+OK

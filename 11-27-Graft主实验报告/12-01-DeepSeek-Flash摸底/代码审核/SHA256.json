@@ -1,0 +1,8 @@
+{
+  "12-01-DeepSeek-Flash摸底代码审核说明.md": "ccc58cdfaf2a8014aac5786a9ced1d571d5968fe8ce29549241ca84187f7848c",
+  "deepseek_flash_probe.py": "0af05bebfbb86f3bf40bb326a77cb9eb44276b7accd0bd9360e2b0c0962aa729",
+  "input-audit.json": "75fa68fdbab4753195b02f1040ed01d9b6fec89c3f3bf513d362eb81a1a5bd6b",
+  "sandbox-smoke.log": "32e76d6a2fc8ccba71cedaf0de8098c0acba32f1a71cb0a6600ae6faf71da418",
+  "test_deepseek_flash_probe.py": "d168844876bc871fdc9c640c946afcab9c26a98c0d3844373c8d8b30280d3b87",
+  "unit-tests.log": "f9424f6c701d3a5712e288bdfe82bf34f3b046eae84f848fbcaa930d319d25b2"
+}

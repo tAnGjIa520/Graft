@@ -1,0 +1,72 @@
+{
+  "source": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/timing-p0-7b-16x8-155155/update/trajectories.jsonl",
+  "source_sha256": "1fe9f74797b45093c355daf837a017e1b8a346d3a5bbb9132afee2be0e59ca54",
+  "questions": 4,
+  "candidates": 32,
+  "seed": "70000 + 10 * candidate + substep",
+  "taco_loop_guard": false,
+  "arms": [
+    {
+      "max_new_tokens": 4096,
+      "seconds": 291.5427186265588,
+      "calls": 83,
+      "valid": 27,
+      "correct": 11,
+      "correct_ids": [
+        5,
+        88,
+        89,
+        90,
+        91,
+        93,
+        95,
+        112,
+        114,
+        115,
+        116
+      ],
+      "finish_reasons": {
+        "stop": 64,
+        "length": 19
+      },
+      "total_output_tokens": 105964,
+      "smaller_context_limited_calls": 0
+    },
+    {
+      "max_new_tokens": 6144,
+      "seconds": 428.73419526964426,
+      "calls": 83,
+      "valid": 27,
+      "correct": 12,
+      "correct_ids": [
+        0,
+        5,
+        88,
+        89,
+        90,
+        91,
+        93,
+        95,
+        113,
+        114,
+        116,
+        118
+      ],
+      "finish_reasons": {
+        "stop": 65,
+        "length": 18
+      },
+      "total_output_tokens": 141053,
+      "smaller_context_limited_calls": 0
+    }
+  ],
+  "wrong_to_right": [
+    0,
+    113,
+    118
+  ],
+  "right_to_wrong": [
+    112,
+    115
+  ]
+}

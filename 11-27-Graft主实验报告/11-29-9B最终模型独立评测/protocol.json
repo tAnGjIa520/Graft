@@ -1,0 +1,68 @@
+{
+  "questions": 385,
+  "counts": {
+    "taco": 96,
+    "musique": 97,
+    "dapo": 96,
+    "logiqa": 96
+  },
+  "splits": {
+    "taco": "official test",
+    "musique": "official dev",
+    "logiqa": "official English Test",
+    "dapo": "unused portion of the pre-staged training-source pool, excluding all actual training questions"
+  },
+  "selection_seed": 7,
+  "train_sha256": "192b8b7f0953ecf2ea97c77faa4e01a30c822b56442c1dd27569487f8b68781b",
+  "test_sha256": "8817d5d19821e377b72c00265dbf54174ebab84ded96bde13340b41c18e7d0ec",
+  "prompts_sha256": "3657b6f227b59288fa033b5772d0d4a357f15701d0537f0f8499a0ea98e7e877",
+  "test_keys_sha256": "4e9ad431b334652f595ea93b48bf5b02465d8818aa3ea61d68f73795e7b3245d",
+  "training_id_overlap": 0,
+  "training_material_overlap": 0,
+  "reserved_musique_ids": 100,
+  "max_prompt_tokens": 5340,
+  "taco_tests": 18632,
+  "checkpoints": {
+    "pure": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-pure-grpo-16x8-s240-e8QoaIIZ/update/policy-step-240",
+    "diversity": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/update/policy-step-240"
+  },
+  "planner_samples_per_question": 1,
+  "planner_temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": -1,
+  "planner_thinking": false,
+  "planner_stop_token_ids": [
+    248044,
+    248046
+  ],
+  "planner_max_new_tokens": 1024,
+  "planner_seed": "7+index",
+  "worker_temperature": 0.2,
+  "worker_seed": "70000+10*index+substep",
+  "workers": {
+    "0": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "1": "google/gemma-3-27b-it",
+    "2": "Qwen/Qwen3-32B"
+  },
+  "worker_limits": {
+    "0": 32,
+    "1": 64,
+    "2": 32
+  },
+  "worker_max_tokens": {
+    "taco": 6144,
+    "musique": 4096,
+    "dapo": 4096,
+    "logiqa": 4096
+  },
+  "worker_context_windows": {
+    "0": 32768,
+    "1": 32768,
+    "2": 32768
+  },
+  "scoring": "pass@1, binary production grader; invalid workflow scores zero; infrastructure errors retried separately",
+  "primary": "paired question-level accuracy difference, pure minus diversity",
+  "secondary": "per-domain accuracy, macro, valid workflow rate, calls per question",
+  "inference_order": "seeded question blocks; both checkpoint plans generated separately; execute arms interleaved on a shared worker pool",
+  "uncertainty": "10,000 within-domain paired bootstrap replicates, seed 7; two-sided exact McNemar on discordant question pairs"
+}

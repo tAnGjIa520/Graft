@@ -1,0 +1,126 @@
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[b]{0.50\textwidth}
+\centering
+\begin{tikzpicture}[xscale=0.92, yscale=0.71, font=\scriptsize]
+  % y in [25, 110] -> [0, 4.0]; y_cm = (acc - 25)/85 * 4.0 (extra headspace so 80.0 sits well below legend!)
+  \foreach \acc/\y in {30/0.235, 45/0.941, 60/1.647, 75/2.353, 90/3.059} {
+    \draw[black!10, line width=0.4pt] (0,\y) -- (6.8,\y);
+    \node[left, font=\scriptsize] at (-0.05,\y) {\acc\%};
+  }
+  \draw[black!80, line width=0.7pt] (0,0) rectangle (6.8,4.0);
+  \node[rotate=90, anchor=south, font=\footnotesize] at (-0.95,2.0) {Domain Accuracy ($n\!=\!190$/dom)};
+
+  % TACO: Base 31.1(0.287), S-fl 42.6(0.828), S-5.4 53.2(1.327), S-ds 41.1(0.758), Graft 54.2(1.374)
+  \fill[graftGray!60] (0.30,0) rectangle (0.52,0.287);
+  \fill[graftOrange!80] (0.54,0) rectangle (0.76,0.828);
+  \fill[graftPurple!80] (0.78,0) rectangle (1.00,1.327);
+  \fill[graftRed!75] (1.02,0) rectangle (1.24,0.758);
+  \fill[graftBlue] (1.26,0) rectangle (1.48,1.374);
+  \node[above, font=\tiny, color=graftBlue] at (1.37,1.374) {\textbf{54.2}};
+  \node[below, font=\scriptsize] at (0.89,-0.06) {\textbf{TACO}};
+
+  % MuSiQue: Base 50.0(1.176), S-fl 53.2(1.327), S-5.4 61.6(1.722), S-ds 58.9(1.595), Graft 61.6(1.722)
+  \fill[graftGray!60] (1.95,0) rectangle (2.17,1.176);
+  \fill[graftOrange!80] (2.19,0) rectangle (2.41,1.327);
+  \fill[graftPurple!80] (2.43,0) rectangle (2.65,1.722);
+  \fill[graftRed!75] (2.67,0) rectangle (2.89,1.595);
+  \fill[graftBlue] (2.91,0) rectangle (3.13,1.722);
+  \node[above, font=\tiny, color=graftBlue] at (3.02,1.722) {\textbf{61.6}};
+  \node[below, font=\scriptsize] at (2.54,-0.06) {\textbf{MuSiQue}};
+
+  % DAPO: Base 57.4(1.525), S-fl 47.9(1.078), S-5.4 69.5(2.094), S-ds 74.2(2.315), Graft 73.7(2.292)
+  \fill[graftGray!60] (3.60,0) rectangle (3.82,1.525);
+  \fill[graftOrange!80] (3.84,0) rectangle (4.06,1.078);
+  \fill[graftPurple!80] (4.08,0) rectangle (4.30,2.094);
+  \fill[graftRed!75] (4.32,0) rectangle (4.54,2.315);
+  \fill[graftBlue] (4.56,0) rectangle (4.78,2.292);
+  \node[above, font=\tiny, color=graftBlue] at (4.67,2.292) {\textbf{73.7}};
+  \node[below, font=\scriptsize] at (4.19,-0.06) {\textbf{DAPO}};
+
+  % LogiQA: Base 72.1(2.216), S-fl 79.5(2.565), S-5.4 78.4(2.513), S-ds 74.7(2.339), Graft 80.0(2.588)
+  \fill[graftGray!60] (5.25,0) rectangle (5.47,2.216);
+  \fill[graftOrange!80] (5.49,0) rectangle (5.71,2.565);
+  \fill[graftPurple!80] (5.73,0) rectangle (5.95,2.513);
+  \fill[graftRed!75] (5.97,0) rectangle (6.19,2.339);
+  \fill[graftBlue] (6.21,0) rectangle (6.43,2.588);
+  \node[above, font=\tiny, color=graftBlue] at (6.32,2.588) {\textbf{80.0}};
+  \node[below, font=\scriptsize] at (5.84,-0.06) {\textbf{LogiQA}};
+
+  % Legend top band (cleanly above all bars and labels, including LogiQA 80.0!)
+  \node[draw=black!35, fill=white, inner sep=1.8pt, anchor=north west, font=\tiny, align=left] at (0.10,3.93) {
+    \textcolor{graftGray!80}{\rule{5pt}{3.5pt}} Base (52.6\%) \enspace
+    \textcolor{graftOrange!90}{\rule{5pt}{3.5pt}} S-flash (55.8\%) \enspace
+    \textcolor{graftPurple!90}{\rule{5pt}{3.5pt}} S-glm-5.4 (65.7\%)\\
+    \textcolor{graftRed!85}{\rule{5pt}{3.5pt}} S-ds-pro (62.2\%) \enspace
+    \textcolor{graftBlue}{\rule{5pt}{3.5pt}} \textbf{Graft Cascade (67.4\% @ 8.49)}
+  };
+\end{tikzpicture}
+\caption{Per-Domain Accuracy vs.\ All Single Models ($\lambda\!=\!0.002$)}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[xscale=0.98, yscale=0.71, font=\scriptsize]
+  % 9 detectors, x in [0.60, 0.82] -> [0, 4.8]; x_cm = (auroc - 0.60)/0.22 * 4.8
+  \foreach \v/\x in {0.62/0.436, 0.66/1.309, 0.70/2.182, 0.74/3.055, 0.78/3.927} {
+    \draw[black!10, line width=0.4pt] (\x,0) -- (\x,4.0);
+    \node[below, font=\scriptsize] at (\x,-0.05) {\v};
+  }
+  \draw[black!80, line width=0.7pt] (0,0) rectangle (4.8,4.0);
+  \node[below=4.2mm, font=\footnotesize] at (2.4,0) {Held-Out Blind AUROC ($n\!=\!756$)};
+
+  % Tier1+2 baseline reference line at 0.7305 -> x = 2.847
+  \draw[graftGray, dashed, line width=0.75pt] (2.847,0) -- (2.847,4.0);
+
+  % 9 bars spaced 0.42cm apart, height 0.28cm (labels near dashed line placed cleanly INSIDE bar!)
+  % 1-Peer: 0.6629 -> 1.372
+  \fill[graftGray!55] (0,0.12) rectangle (1.372,0.40);
+  \node[left, font=\tiny] at (-0.04,0.26) {1-Peer};
+  \node[right, font=\tiny] at (1.40,0.26) {0.6629};
+
+  % 2-Peer: 0.7095 -> 2.389 (label inside bar right-aligned -> zero collision with x=2.847!)
+  \fill[graftGray!65] (0,0.55) rectangle (2.389,0.83);
+  \node[left, font=\tiny] at (-0.04,0.69) {2-Peer};
+  \node[left, font=\tiny, color=white] at (2.34,0.69) {\textbf{0.7095}};
+
+  % Self-Verify: 0.7178 -> 2.570
+  \fill[graftGray!65] (0,0.98) rectangle (2.570,1.26);
+  \node[left, font=\tiny] at (-0.04,1.12) {Self-Verify};
+  \node[left, font=\tiny, color=white] at (2.52,1.12) {\textbf{0.7178}};
+
+  % All-3 Panel: 0.7264 -> 2.758
+  \fill[graftGray!75] (0,1.41) rectangle (2.758,1.69);
+  \node[left, font=\tiny] at (-0.04,1.55) {All-3 Panel};
+  \node[left, font=\tiny, color=white] at (2.71,1.55) {\textbf{0.7264}};
+
+  % Tier1+2: 0.7305 -> 2.847
+  \fill[graftOrange!85] (0,1.84) rectangle (2.847,2.12);
+  \node[left, font=\tiny] at (-0.04,1.98) {Tier1+2 (base)};
+  \node[right, font=\tiny, fill=white, inner sep=0.8pt] at (2.89,1.98) {0.7305};
+
+  % Fusion-SelfVerify: 0.7575 -> 3.436
+  \fill[graftPurple!80] (0,2.27) rectangle (3.436,2.55);
+  \node[left, font=\tiny] at (-0.04,2.41) {Fusion-SelfVerify};
+  \node[right, font=\tiny] at (3.47,2.41) {0.7575};
+
+  % Fusion-2Peer: 0.7623 -> 3.541
+  \fill[graftTeal!85] (0,2.70) rectangle (3.541,2.98);
+  \node[left, font=\tiny] at (-0.04,2.84) {Fusion-2Peer};
+  \node[right, font=\tiny] at (3.58,2.84) {\textbf{0.7623}};
+
+  % Fusion-All3: 0.7657 -> 3.615
+  \fill[graftTeal] (0,3.13) rectangle (3.615,3.41);
+  \node[left, font=\tiny] at (-0.04,3.27) {Fusion-All3};
+  \node[right, font=\tiny] at (3.65,3.27) {\textbf{0.7657}};
+
+  % Fusion-1Peer: 0.7688 -> 3.683
+  \fill[graftBlue] (0,3.56) rectangle (3.683,3.84);
+  \node[left, font=\tiny] at (-0.04,3.70) {\textbf{Fusion-1Peer}};
+  \node[right, font=\tiny, color=graftBlue] at (3.72,3.70) {\textbf{0.7688}};
+\end{tikzpicture}
+\caption{Execution-Time Detector Ablation ($n\!=\!756$)}
+\end{subfigure}
+\caption{\textbf{Domain complementarity and execution-time detector ablation.} \textbf{(a)} Without domain labels, Graft matches or beats every single flagship on TACO, LogiQA, and MuSiQue while lifting DAPO by +4.2~pp over \texttt{glm-5.4}. \textbf{(b)} Fusing \texttt{Tier1+2} with 1-token local $\mathrm{P}(\text{Yes})$ checks lifts AUROC ($p \le 0.022$), with cross-family fusions ($0.7623$--$0.7688$) outperforming \texttt{Fusion-SelfVerify} ($0.7575$).}
+\label{fig:domains_ablation}
+\end{figure*}

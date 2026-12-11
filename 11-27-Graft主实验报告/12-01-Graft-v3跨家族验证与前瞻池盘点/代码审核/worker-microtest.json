@@ -1,0 +1,132 @@
+[
+  {
+    "role": 0,
+    "port": 18101,
+    "health_http": 200,
+    "registered_model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "http": 200,
+    "elapsed_s": 0.04252,
+    "prompt_tokens": 45,
+    "completion_tokens": 1,
+    "finish_reason": "length",
+    "prefill_only_s": null,
+    "keys": [
+      "bytes",
+      "logprob",
+      "token",
+      "top_logprobs"
+    ],
+    "top_n": 20,
+    "verdict": "Yes",
+    "verdict_tokens": [
+      {
+        "token": "Yes",
+        "logprob": -0.0009882333688437939
+      },
+      {
+        "token": "No",
+        "logprob": -7.000988006591797
+      },
+      {
+        "token": "yes",
+        "logprob": -11.688488006591797
+      },
+      {
+        "token": "YES",
+        "logprob": -12.375988006591797
+      },
+      {
+        "token": " Yes",
+        "logprob": -13.063488006591797
+      }
+    ]
+  },
+  {
+    "role": 1,
+    "port": 18102,
+    "health_http": 200,
+    "registered_model": "google/gemma-3-27b-it",
+    "http": 200,
+    "elapsed_s": 0.33102,
+    "prompt_tokens": 50,
+    "completion_tokens": 1,
+    "finish_reason": "length",
+    "prefill_only_s": null,
+    "keys": [
+      "bytes",
+      "logprob",
+      "token",
+      "top_logprobs"
+    ],
+    "top_n": 20,
+    "verdict": "Yes",
+    "verdict_tokens": [
+      {
+        "token": "Yes",
+        "logprob": 0
+      },
+      {
+        "token": "yes",
+        "logprob": -27.25
+      },
+      {
+        "token": " Yes",
+        "logprob": -28.5
+      },
+      {
+        "token": "No",
+        "logprob": -29.25
+      },
+      {
+        "token": "YES",
+        "logprob": -31
+      },
+      {
+        "token": " yes",
+        "logprob": -36.5
+      }
+    ]
+  },
+  {
+    "role": 2,
+    "port": 18103,
+    "health_http": 200,
+    "registered_model": "Qwen/Qwen3-32B",
+    "http": 200,
+    "elapsed_s": 0.33249,
+    "prompt_tokens": 53,
+    "completion_tokens": 1,
+    "finish_reason": "length",
+    "prefill_only_s": null,
+    "keys": [
+      "bytes",
+      "logprob",
+      "token",
+      "top_logprobs"
+    ],
+    "top_n": 20,
+    "verdict": "Yes",
+    "verdict_tokens": [
+      {
+        "token": "Yes",
+        "logprob": -0.00000250339189733495
+      },
+      {
+        "token": "No",
+        "logprob": -15.50000286102295
+      },
+      {
+        "token": "yes",
+        "logprob": -17.000001907348633
+      },
+      {
+        "token": "YES",
+        "logprob": -19.375001907348633
+      },
+      {
+        "token": " Yes",
+        "logprob": -21.500001907348633
+      }
+    ]
+  }
+]

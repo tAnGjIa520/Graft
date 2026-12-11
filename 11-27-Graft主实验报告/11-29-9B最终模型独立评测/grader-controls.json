@@ -1,0 +1,24 @@
+{
+  "taco": {
+    "oversize_skipped": 0,
+    "positive_and_negative_text_controls": 0,
+    "id": "BAAI/TACO:test:0:17",
+    "reference_index": 0,
+    "cases": 48,
+    "positive": true,
+    "first_case_only_solution_on_first": true,
+    "first_case_only_solution_on_all": false
+  },
+  "musique": {
+    "oversize_skipped": 0,
+    "positive_and_negative_text_controls": 97
+  },
+  "dapo": {
+    "oversize_skipped": 0,
+    "positive_and_negative_text_controls": 96
+  },
+  "logiqa": {
+    "oversize_skipped": 0,
+    "positive_and_negative_text_controls": 96
+  }
+}

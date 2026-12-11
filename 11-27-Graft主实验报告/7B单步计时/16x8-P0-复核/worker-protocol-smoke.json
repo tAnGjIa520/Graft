@@ -1,0 +1,39 @@
+{
+  "workers": [
+    {
+      "role": 0,
+      "model": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "context_window": 32768,
+      "encoded_prompt_tokens": 9,
+      "server_prompt_tokens": 9,
+      "completion_tokens": 2,
+      "finish_reason": "stop",
+      "usage_source": "server_final"
+    },
+    {
+      "role": 1,
+      "model": "google/gemma-3-27b-it",
+      "context_window": 32768,
+      "encoded_prompt_tokens": 15,
+      "server_prompt_tokens": 15,
+      "completion_tokens": 3,
+      "finish_reason": "stop",
+      "usage_source": "server_final"
+    },
+    {
+      "role": 2,
+      "model": "Qwen/Qwen3-32B",
+      "context_window": 32768,
+      "encoded_prompt_tokens": 18,
+      "server_prompt_tokens": 18,
+      "completion_tokens": 2,
+      "finish_reason": "stop",
+      "usage_source": "server_final"
+    }
+  ],
+  "oversize_taco": {
+    "valid": false,
+    "reward": 0.0,
+    "error": "TACO worker mistralai/Devstral-Small-2-24B-Instruct-2512, substep 0: 33043 prompt tokens, context window 32768"
+  }
+}

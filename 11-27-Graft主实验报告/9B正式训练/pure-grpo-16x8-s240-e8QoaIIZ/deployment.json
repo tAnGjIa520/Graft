@@ -1,0 +1,13 @@
+{
+  "entry": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/exp1_7b",
+  "before": {
+    "rollout.py": "3f336ac5c5568f8b828b2671866e155247b07c59ba16801bd189507cd9e0d37d",
+    "test_review_fixes.py": "51ba032f99e5d5e820830606aef3923fca8de9cc59cc681e25e3a68c248ccd9e",
+    "train.py": "5adb6442f8ffcfe19e2182c9cce77fee02d71d39260ce2061efc3615d5f58c46"
+  },
+  "after": {
+    "rollout.py": "7bad6ce3cf8e11383ba3017e89af9ac34f7c7fed0f9b45c71728477d87db108f",
+    "test_review_fixes.py": "82f93343f4fcdc009971db8cb18627b35abf47858793744790327c52982bb31b",
+    "train.py": "3553443373c2d9babd68d5eda3f0f4d5d4ed646b0e7368d7aa9ab8101040eb9a"
+  }
+}

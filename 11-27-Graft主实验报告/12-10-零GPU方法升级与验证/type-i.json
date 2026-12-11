@@ -1,0 +1,137 @@
+[
+  {
+    "case": "balanced",
+    "mean": 0.0,
+    "trials": 5000,
+    "method": "orig",
+    "cap": 0.5,
+    "errors": 97,
+    "fwer": 0.0194
+  },
+  {
+    "case": "balanced",
+    "mean": 0.0,
+    "trials": 5000,
+    "method": "dc-eb",
+    "cap": 0.5,
+    "errors": 102,
+    "fwer": 0.0204
+  },
+  {
+    "case": "balanced",
+    "mean": 0.0,
+    "trials": 5000,
+    "method": "dc-ons",
+    "cap": 0.5,
+    "errors": 101,
+    "fwer": 0.0202
+  },
+  {
+    "case": "balanced",
+    "mean": 0.0,
+    "trials": 5000,
+    "method": "dc-ons",
+    "cap": 0.75,
+    "errors": 127,
+    "fwer": 0.0254
+  },
+  {
+    "case": "balanced",
+    "mean": 0.0,
+    "trials": 5000,
+    "method": "all-ons",
+    "cap": 0.5,
+    "errors": 101,
+    "fwer": 0.0202
+  },
+  {
+    "case": "balanced",
+    "mean": -0.001,
+    "trials": 5000,
+    "method": "orig",
+    "cap": 0.5,
+    "errors": 76,
+    "fwer": 0.0152
+  },
+  {
+    "case": "balanced",
+    "mean": -0.001,
+    "trials": 5000,
+    "method": "dc-eb",
+    "cap": 0.5,
+    "errors": 81,
+    "fwer": 0.0162
+  },
+  {
+    "case": "balanced",
+    "mean": -0.001,
+    "trials": 5000,
+    "method": "dc-ons",
+    "cap": 0.5,
+    "errors": 74,
+    "fwer": 0.0148
+  },
+  {
+    "case": "balanced",
+    "mean": -0.001,
+    "trials": 5000,
+    "method": "dc-ons",
+    "cap": 0.75,
+    "errors": 78,
+    "fwer": 0.0156
+  },
+  {
+    "case": "balanced",
+    "mean": -0.001,
+    "trials": 5000,
+    "method": "all-ons",
+    "cap": 0.5,
+    "errors": 74,
+    "fwer": 0.0148
+  },
+  {
+    "case": "skew",
+    "mean": 0.0,
+    "trials": 5000,
+    "method": "orig",
+    "cap": 0.5,
+    "errors": 7,
+    "fwer": 0.0014
+  },
+  {
+    "case": "skew",
+    "mean": 0.0,
+    "trials": 5000,
+    "method": "dc-eb",
+    "cap": 0.5,
+    "errors": 10,
+    "fwer": 0.002
+  },
+  {
+    "case": "skew",
+    "mean": 0.0,
+    "trials": 5000,
+    "method": "dc-ons",
+    "cap": 0.5,
+    "errors": 6,
+    "fwer": 0.0012
+  },
+  {
+    "case": "skew",
+    "mean": 0.0,
+    "trials": 5000,
+    "method": "dc-ons",
+    "cap": 0.75,
+    "errors": 26,
+    "fwer": 0.0052
+  },
+  {
+    "case": "skew",
+    "mean": 0.0,
+    "trials": 5000,
+    "method": "all-ons",
+    "cap": 0.5,
+    "errors": 6,
+    "fwer": 0.0012
+  }
+]

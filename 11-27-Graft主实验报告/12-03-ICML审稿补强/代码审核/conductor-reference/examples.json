@@ -1,0 +1,133 @@
+[
+  {
+    "source_figure": 16,
+    "question": "Subject: Physics. A converging lens is placed 30.0 cm to the right of a diverging lens of focal length 10.0 cm. A beam of parallel light enters the diverging lens from the left, and the beam is again parallel when it emerges from the converging lens. Calculate the focal length of the converging lens.",
+    "rationale": "Given the simplicity of the problem and the required formatting, we’ll use two models that can handle physics calculations. Model 0 can perform the required physics calculation and determine the focal length of the converging lens based on the given conditions. Subsequently, Model 1 can verify the solution, format the result according to the required guidelines, and return the final response.",
+    "original_model_ids": [
+      3,
+      5
+    ],
+    "model_ids": [
+      0,
+      1
+    ],
+    "subtasks": [
+      "Calculate the focal length of the converging lens and provide the final result in the required format. Show your working in <idea> </idea< tags. ",
+      "Verify the solution proposed by the previous model and refine if necessary. Format the final answer in the required format, using standard mathematical notation and units."
+    ],
+    "access": [
+      [],
+      [
+        "all"
+      ]
+    ],
+    "id_mapping": {
+      "3": 0,
+      "5": 1
+    }
+  },
+  {
+    "source_figure": 16,
+    "question": "Solve the following math problem step by step: A palindrome is a number that reads the same forwards and backwards. The sum of a particular set of three consecutive positive integers is a three-digit palindrome. If the sum is less than 220, what is the greatest possible value for the largest of the three integers in the set?.",
+    "rationale": "We’ll need at least 3 models to solve this. We can use Model 0 to first try and solve the question, Model 1 can check if the answer is correct given the constraints, and then with the additional context, Model 0 can finalize and re-attempt the problem if necessary.",
+    "original_model_ids": [
+      0,
+      2,
+      0
+    ],
+    "model_ids": [
+      0,
+      1,
+      0
+    ],
+    "subtasks": [
+      "Find a set of three consecutive positive integers whose sum is a three-digit palindrome smaller than 220 and calculate the largest of those numbers.",
+      "Verify if the number found by the previous agent is the largest set of three consecutive positive integers whose sum is a three-digit palindrome smaller than 220.",
+      "Ensure the final answer is formatted correctly according to the rules and provide the necessary LaTeX representation."
+    ],
+    "access": [
+      [],
+      [
+        "all"
+      ],
+      [
+        "all"
+      ]
+    ],
+    "id_mapping": {
+      "0": 0,
+      "2": 1
+    }
+  },
+  {
+    "source_figure": 17,
+    "question": "Does brain-derived neurotrophic factor enhance the contraction of intestinal muscle strips induced by SP and CGRP in mice? Answer Choices: A. Yes B. No",
+    "rationale": "The user question is about determining if brain-derived neurotrophic factor (BDNF) enhances the contraction of intestinal muscle strips induced by SP and CGRP in mice. This seems like a straightforward query that may not require iterative modeling as it’s more about the availability of scientific data or a standard result from experimentation rather than problem solving or algorithmic implementation. The best approach will be to directly ask each model to provide an answer, as the user question is likely based on known data rather than needing complex model-to-model collaboration.",
+    "original_model_ids": [
+      1,
+      0,
+      2
+    ],
+    "model_ids": [
+      0,
+      1,
+      0
+    ],
+    "subtasks": [
+      "Does brain-derived neurotrophic factor enhance the contraction of intestinal muscle strips induced by SP and CGRP in mice? Answer with A for Yes or B for No.",
+      "Does brain-derived neurotrophic factor enhance the contraction of intestinal muscle strips induced by SP and CGRP in mice? Answer with A for Yes or B for No",
+      "Check the two previous answers and provide the correct answer according to the question’s formatting instructions if necessary."
+    ],
+    "access": [
+      [],
+      [],
+      [
+        "all"
+      ]
+    ],
+    "id_mapping": {
+      "1": 0,
+      "0": 1,
+      "2": 0
+    }
+  },
+  {
+    "source_figure": 17,
+    "question": "Evaluate the limit: lim_{t -> 0} [1/ln(1+t) + 1/ln(1-t)]. Provide the final answer in <answer> </answer> tags and use LaTeX notation.",
+    "rationale": "Given the difficulty of the question, let’s try 4 models to solve this. The first two models can work independently to propose a limit as t tends to 0 by potentially using a Taylor expansion, the third model can check the work of the first two models and optionally use L’Hopital’s rule to confirm the result, and the final model can oversee the entire process, handle final verification by confirming that all approaches point to the same conclusion and return the response to the user.",
+    "original_model_ids": [
+      6,
+      5,
+      3,
+      2
+    ],
+    "model_ids": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "subtasks": [
+      "Understand the question and provide an intial solution to approximate the limit as t tends to 0, potentially by using a Taylor expansion. Show your work in <idea> </idea> tags.",
+      "Understand the question and provide an intial solution to approximate the limit as t tends to 0, potentially by using a Taylor expansion. Show your work in <idea> </idea> tags.",
+      "Verify the work done by the first two models and optionally use L’Hopital’s rule or numerical methods to confirm the result. Show your work in <idea> </idea> tags.",
+      "Check the work of the previous models, refine where necessary and obtain the correct final answer. Provide the final answer according to the question’s formatting instructions."
+    ],
+    "access": [
+      [],
+      [],
+      [
+        "all"
+      ],
+      [
+        "all"
+      ]
+    ],
+    "id_mapping": {
+      "6": 0,
+      "5": 1,
+      "3": 0,
+      "2": 1
+    }
+  }
+]

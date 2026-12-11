@@ -1,0 +1,18 @@
+# macOS & Python caches
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local private/working notes excluded from GitHub
+Graft-Idea讨论资料包/
+
+# LaTeX build artifacts (keep .tex, .bib, .bbl, .sty, .bst, and main.pdf)
+papers/icml2027/*.aux
+papers/icml2027/*.blg
+papers/icml2027/*.fdb_latexmk
+papers/icml2027/*.fls
+papers/icml2027/*.log
+papers/icml2027/*.out
+papers/icml2027/*.synctex.gz
+papers/icml2027/*.toc

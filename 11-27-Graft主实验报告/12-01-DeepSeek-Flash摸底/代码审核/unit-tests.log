@@ -1,0 +1,20 @@
+test_concurrent_exhaustion_accepts_only_96_attempts_for_80_tasks (test_deepseek_flash_probe.CacheTests.test_concurrent_exhaustion_accepts_only_96_attempts_for_80_tasks) ... ok
+test_content_filter_is_terminal_cached_zero_and_error_body_is_discarded (test_deepseek_flash_probe.CacheTests.test_content_filter_is_terminal_cached_zero_and_error_body_is_discarded) ... ok
+test_effective_concurrency_is_four_even_with_larger_threadpool (test_deepseek_flash_probe.CacheTests.test_effective_concurrency_is_four_even_with_larger_threadpool) ... ok
+test_existing_output_symlinks_are_rejected (test_deepseek_flash_probe.CacheTests.test_existing_output_symlinks_are_rejected) ... ok
+test_grader_failure_keeps_billable_response_for_regrading (test_deepseek_flash_probe.CacheTests.test_grader_failure_keeps_billable_response_for_regrading) ... ok
+test_incompatible_400_halts_the_run_without_retry (test_deepseek_flash_probe.CacheTests.test_incompatible_400_halts_the_run_without_retry) ... ok
+test_reasoning_only_is_recorded_and_is_not_used_as_a_final_answer (test_deepseek_flash_probe.CacheTests.test_reasoning_only_is_recorded_and_is_not_used_as_a_final_answer) ... ok
+test_rejects_request_outside_approved_panel (test_deepseek_flash_probe.CacheTests.test_rejects_request_outside_approved_panel) ... ok
+test_retry_delays_count_and_reopening_reuses_success (test_deepseek_flash_probe.CacheTests.test_retry_delays_count_and_reopening_reuses_success) ... ok
+test_unknown_attempt_is_not_repeated_and_exception_does_not_leak (test_deepseek_flash_probe.CacheTests.test_unknown_attempt_is_not_repeated_and_exception_does_not_leak) ... ok
+test_audit_mode_never_reads_credential_file_or_opens_http_client (test_deepseek_flash_probe.OfflineInputTests.test_audit_mode_never_reads_credential_file_or_opens_http_client) ... ok
+test_five_field_payload_and_reusable_hash (test_deepseek_flash_probe.OfflineInputTests.test_five_field_payload_and_reusable_hash) ... ok
+test_real_training_selection_opens_only_signed_train_inputs_and_80_train_plans (test_deepseek_flash_probe.OfflineInputTests.test_real_training_selection_opens_only_signed_train_inputs_and_80_train_plans) ... ok
+test_signed_input_tampering_is_rejected (test_deepseek_flash_probe.OfflineInputTests.test_signed_input_tampering_is_rejected) ... ok
+test_paired_only_denominator_and_complementarity (test_deepseek_flash_probe.SummaryTests.test_paired_only_denominator_and_complementarity) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.735s
+
+OK

@@ -1,0 +1,16 @@
+{
+  "Qwen/Qwen2.5-7B-Instruct": {
+    "prompts": 160,
+    "matches_native_manifest": 160,
+    "min_tokens": 1273,
+    "max_tokens": 4575,
+    "eos_id": 151645
+  },
+  "Qwen/Qwen3.5-9B": {
+    "prompts": 160,
+    "matches_native_manifest": 160,
+    "min_tokens": 1284,
+    "max_tokens": 4612,
+    "eos_id": 248046
+  }
+}

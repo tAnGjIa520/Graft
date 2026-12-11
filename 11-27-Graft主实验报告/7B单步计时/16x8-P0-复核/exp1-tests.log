@@ -1,0 +1,10 @@
+test_per_parameter_steps_and_bidirectional_resume (test_review_fixes.Optimizer.test_per_parameter_steps_and_bidirectional_resume) ... ok
+test_stream_receipt_on_cancel (test_review_fixes.WorkerProtocol.test_stream_receipt_on_cancel) ... ok
+test_stream_requires_final_usage_for_natural_finish (test_review_fixes.WorkerProtocol.test_stream_requires_final_usage_for_natural_finish) ... ok
+test_taco_preserves_source_and_history (test_review_fixes.WorkerProtocol.test_taco_preserves_source_and_history) ... ok
+test_trim_only_exact_suffix (test_review_fixes.WorkerProtocol.test_trim_only_exact_suffix) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.244s
+
+OK

@@ -1,0 +1,25 @@
+--- a/step2/run_step2.sh
++++ b/step2/run_step2.sh
+@@ -18,8 +18,11 @@
+     run=$(cd "$2" && pwd -P)
+     [[ -s "$run/responses/requests.sqlite" && -s "$run/budget.json" ]] || exit 2
+     if [[ -f "$run/locked.json" ]]; then
+-        [[ "$max_calls" == 5000 && -s "$run/continued/steps.jsonl" && ! -e "$run/continued-interrupted" ]] || exit 2
+-        export STEP2_REPLAY=1
++        [[ "$max_calls" == 5000 && ! -e "$run/continued-budget.json" ]] || exit 2
++        if [[ -e "$run/continued" ]]; then
++            [[ -s "$run/continued/steps.jsonl" && ! -e "$run/continued-interrupted" ]] || exit 2
++            export STEP2_REPLAY=1
++        fi
+     fi
+ else
+     run=$(mktemp -d "$node/formal-XXXXXXXX")
+@@ -65,7 +68,7 @@
+     "$py" "$src/driver.py" audit --run "$run/preflight" --max-api-calls 0
+     "$py" "$src/driver.py" plans --run "$run" --max-api-calls "$max_calls"
+ fi
+-if [[ "$STEP2_REPLAY" == 0 ]]; then
++if [[ ! -f "$run/locked.json" ]]; then
+     "$py" "$src/driver.py" adapt --run "$run" --max-api-calls "$max_calls"
+ fi
+ start_sampler "$base" step2-live "$base" --weight-transfer-config '{"backend":"ipc"}'

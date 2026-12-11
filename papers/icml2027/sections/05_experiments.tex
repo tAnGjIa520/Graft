@@ -1,0 +1,175 @@
+\section{Experiments}
+\label{sec:experiments}
+
+We evaluate Graft via a motivation audit (\S\ref{sec:exp_motivation}), \textbf{Exp~1} (sealed prospective 1,360-task benchmark, \S\ref{sec:exp_main}), a 5-seed historical benchmark (\S\ref{sec:exp_hist}), \textbf{Exp~2--3} (traps, post-lock degradation, S4, \S\ref{sec:exp_safety}), and \textbf{Exp~4} (symmetric verification \& prefill-fee ablations, \S\ref{sec:exp_ablation}).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Exp~1: Prospective 760-task sealed blind results (S1)} ($c_{\text{ver}}=.0302$, $\delta=.05$). \textbf{\texttt{Graft (Auto-Mode)}} locks \texttt{Selective-Verify} at $\lambda\in\{.002, .01\}$; \texttt{Hybrid} coincides with estimator-matched \texttt{CR+2Peer 18d}. \textbf{Bold}: best non-oracle router; $\dagger$ oracle domains; $^*$ blind bound; `---' in $n_{\text{stop}}$: uncertified reference arm; \texttt{Random Cascade}: $.6251/.6028/.6376$; $c_{\max}=15.68$.}
+\label{tab:main_prospective}
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Quality-First ($\lambda\!=\!0.002$)}} & \multicolumn{4}{c}{\textbf{Balanced Primary ($\lambda\!=\!0.01$)}} & \multicolumn{3}{c}{\textbf{Full-Frontier nAUACC}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(lr){9-11}
+\textbf{Method} & Acc (\%) & Cost & $U$ & Acc (\%) & Cost & $U$ & $n_{\text{stop}}$ & Hetero & Equal & Token \\
+\midrule
+Base (3 frozen local models) & 52.63 & 1.76 & 0.5228 & 52.63 & 1.76 & 0.5087 & --- & 0.5263 & 0.5263 & 0.5263 \\
+Single-\texttt{glm-5.4} (Best Single$^*$) & 65.66 & 10.00 & 0.6366 & 65.66 & 10.00 & 0.5566 & --- & 0.6180 & 0.6102 & 0.6437 \\
+Last-\texttt{glm-5.4} (fixed arm) & 66.71 & 10.71 & 0.6457 & 66.71 & 10.71 & 0.5600 & No & 0.6219 & 0.6055 & 0.6485 \\
+Best Last-New (val-switched) & 66.71 & 10.71 & 0.6457 & 66.71 & 10.71 & 0.5600 & No & 0.6414 & 0.6055 & \textbf{0.6578} \\
+\midrule
+Supervised Pre-Exec (oracle-cloned) & 55.92 & 2.79 & 0.5536 & 53.82 & 2.14 & 0.5167 & --- & 0.5580 & 0.5560 & 0.5585 \\
+Static Pre-Exec & 65.00 & 8.11 & 0.6338 & 59.08 & 4.26 & 0.5482 & 627 & 0.6304 & 0.6064 & 0.6370 \\
+Pre-Exec PCA-32 L2-LogReg & 64.47 & 8.74 & 0.6273 & 64.47 & 6.61 & 0.5787 & --- & 0.6383 & 0.6076 & 0.6525 \\
+Domain-Bandit$^\dagger$ (oracle domain) & 65.53 & 8.46 & 0.6383 & 62.76 & 6.22 & 0.5654 & 353 & 0.6332 & 0.6184 & 0.6687$^\dagger$ \\
+Graft-Tier1+2 (Cascade, no peer) & 63.03 & 6.71 & 0.6168 & 61.71 & 5.58 & 0.5613 & 459 & 0.6313 & 0.6152 & 0.6328 \\
+Cascade Routing~\citep{dekoninck2025} (\texttt{Tier1+2}) & 62.37 & 7.13 & 0.6094 & 64.87 & 6.38 & \textbf{0.5849} & --- & 0.6342 & 0.6110 & 0.6249 \\
+DeOrch-Multi (Cost-Aware Tuned) & 66.58 & 10.48 & 0.6448 & 61.97 & 6.21 & 0.5577 & 749 & 0.6416 & 0.5975 & 0.6506 \\
+\midrule
+\textbf{Graft (Auto-Mode, Alg.~\ref{alg:graft})} & \textbf{67.37} & 8.49 & \textbf{0.6567} & 61.97 & 4.49 & 0.5748 & \textbf{353} & \textbf{0.6471} & 0.6195 & 0.6517 \\
+Graft (Cascade) & \textbf{67.37} & 8.49 & \textbf{0.6567} & 60.92 & 4.23 & 0.5670 & 508 & 0.6460 & \textbf{0.6202} & 0.6511 \\
+Graft (Hybrid) [$=$ \texttt{CR+2Peer 18d}] & 65.79 & 8.48 & 0.6409 & 62.76 & 4.81 & 0.5795 & 418 & 0.6410 & 0.6186 & 0.6468 \\
+Graft (Shadow-then-Promote, serv./tot.) & 65.53 & 7.62/8.49 & 0.6400/0.6383 & 57.63 & 3.18/4.49 & 0.5445/0.5314 & \textbf{353} & 0.6330 & 0.6139 & 0.6406 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Experimental Setup and Anti-Leakage Protocol}
+\label{sec:exp_setup}
+
+\textbf{Incumbent pool and domains.} Frozen $\pi_{\text{old}}$ is a 9B Conductor (\texttt{Qwen3.5-9B}, SFT+Dr.GRPO; Appendix~\ref{app:specs}) over three local families (32k context): \texttt{Devstral-Small-2-24B} (0), \texttt{Gemma-3-27B-IT} (1), and \texttt{Qwen3-32B} non-thinking (2); \textbf{no new local models are added}. Four programmatic benchmarks span coding (\textbf{TACO}~\citep{taco}, chroot/seccomp), multi-hop QA (\textbf{MuSiQue}~\citep{musique}), math (\textbf{DAPO}~\citep{dapo}), and logic (\textbf{LogiQA}~\citep{logiqa}).
+
+\textbf{Sealed prospective 1,360-task panel (S1--S4).} From an untouched 1,664-task pool (\emph{0 ID/NFKC overlap} with historical eval/SFT/RL tasks), we stratified (\texttt{seed=20261202}) \textbf{400} $\mathcal{D}_{\text{train}}$, \textbf{200} $\mathcal{D}_{\text{val}}$, and \textbf{760 sealed} $\mathcal{D}_{\text{blind}}$ tasks (190/domain; disjoint $253/253/254$ slices for S4). Under \texttt{reasoning\_effort="low"}: \textbf{S1} adds \texttt{glm-5.3-flash}, \texttt{glm-5.4}, \texttt{deepseek-v4-pro}; \textbf{S2} adds only a 32-token \texttt{commercial-trap} (29.1\% overall); \textbf{S3} mixes all four; \textbf{S4} adds them sequentially (\texttt{Base} $\to$ +\texttt{flash} $\to$ +\texttt{trap} $\to$ +\texttt{glm-5.4, ds-pro}). All models/thresholds lock on $\mathcal{D}_{\text{train}}\cup\mathcal{D}_{\text{val}}$ (SHA-256 \texttt{689f160f...}) before offline CPU blind evaluation (6,064/6,064 calls, 0 transport errors; Appendix~\ref{app:audit}).
+
+\textbf{Cost regimes, metrics, and comparators.} With commercial-to-local ratio $\kappa = c_m/c_{\text{loc}}$, we test \textbf{Heterogeneous} ($\kappa = 4/10/15$), \textbf{Equal} ($5/5/5$), and \textbf{Token-weighted} tariffs ($0.00167$ local, $0.005$ flash/trap, $0.01333$ \texttt{glm-5.4}/\texttt{ds-pro}, in local-call units) across seven $\lambda \in \{0\dots 0.03\}$ and $c_{\text{ver}} \in [0, 0.4492]$. Single-round certification uses $\delta=0.05$ on the shuffled blind stream (\texttt{seed=20261202}). Alongside Acc, Cost, $U_\lambda$, and paired bootstrap tests (10k point / 2k frontier), we report \textbf{nAUACC}: integrating upper concave hull $\hat A_{\text{hull}}(c)$ over $[c_{\text{Base}}, c_{\max}]$ normalized by $c_{\max}-c_{\text{Base}}$. Comparators span fixed arms (\texttt{Single-*}, \texttt{Last-*}), \texttt{Best Last-New}, \texttt{Static}/\texttt{Supervised Pre-Exec}, \textbf{\texttt{Pre-Exec PCA-32 L2-LogReg/Ridge}}, oracle \texttt{Domain-Bandit}, zero-peer \texttt{Graft-Tier1+2}, AutoMix-inspired \texttt{Self-Verify}~\citep{automix}, \textbf{\texttt{Cascade Routing}}~\citep{dekoninck2025} (\texttt{Tier1+2}/\texttt{Self-Verify} + matched \texttt{CR+Fusion-1/2Peer}), and all \textbf{8 \texttt{DeOrch-Multi} variants}~\citep{deorch} adapted to terminal-step deferral (Appendix~\ref{app:deorch_k}, \ref{app:specs}).
+
+\subsection{Motivation Audit: Lock-in and Pre-Execution Failure}
+\label{sec:exp_motivation}
+
+Two controlled audits confirm \S\ref{sec:intro}--\S\ref{sec:theory}:
+(1) \emph{RL lock-in:} Adding \texttt{glm-5.3-flash} to a 50-step 7B Conductor over 50 GRPO updates (3,200 rollouts) yielded \textbf{6.97\%} adoption (223/3,200; 99\% locked on \texttt{Gemma-27B}); on 9B Conductor, cost-aware Dr.GRPO~\citep{drgrpo} spent 601 calls over 12 updates before HTTP~429 limits (online API-budget fragility).
+(2) \emph{Pre-exec \& residual RL bottleneck:} On a 385-task split ($\kappa=5$, $\alpha=0.15$ in $U_\alpha=(1-\alpha)R-\alpha C/C_{\text{scale}}$), a pre-exec residual head collapsed to \texttt{All-API} (54.81\% @ 8.70 vs.\ \texttt{Last-API} 55.06\% @ 5.71, failing certification), and 400 residual RLOO~\citep{rloo} updates overfitted to 0 blind rewrites.
+
+\subsection{Exp~1: Prospective 760-Task Blind Evaluation (S1)}
+\label{sec:exp_main}
+
+Table~\ref{tab:main_prospective} and Figure~\ref{fig:pareto} present S1 ($n=760$). Three findings emerge:
+
+\textbf{1. Frontier gains, estimator disentanglement, and prefix/routing split.}
+\textbf{\texttt{Auto-Mode}} beats all 8 \texttt{DeOrch} variants (Table~\ref{tab:all_deorch}), \texttt{CR} (\texttt{T1+2} / \texttt{Self-V}: $.6215/.6025/.6303$), and \texttt{Pre-Exec PCA-32 L2/Ridge} ($.6287/.6062/.6438$) on Hetero (\textbf{.6471}) and Equal (\textbf{.6195}) nAUACC, tying \texttt{Pre-Exec L2} on Token ($.6517$ vs.\ $.6525, p=.917$). Crucially, equipping \texttt{CR} plug-and-play with 1--2 peer checks lifts it across all regimes (Hetero $.6342\!\to\!.6410$, Equal $.6110\!\to\!.6186$, Token $.6249\!\to\!.6477/.6468$, $+2.80$~pp at Token $\lambda=.01$: $.5530\!\to\!.5810$), while \texttt{Auto-Mode} stays ahead of matched \texttt{CR+2P 18d} on full ($p=.221/.826/.306$) and truncated ($c_{\max}=10.71$: \textbf{.6324} vs.\ $.6279$, \texttt{Best Last-New} $.6272$, \texttt{Pre-Exec} $.6252$, \texttt{CR T1+2} $.6240$; Table~\ref{tab:resplits}) frontiers. Paired 2k bootstrap tests confirm significant gains on \emph{Hetero} vs.\ \texttt{Base}, \texttt{Last-glm-5.4} ($p<10^{-4}$), \texttt{Single-glm-5.4} ($p=.009$), and \texttt{Pre-Exec Ridge} ($p=.028$; vs.\ \texttt{Pre-Exec L2} $p=.177$, \texttt{CR} $p=.079$, \texttt{DeOrch} $p=.371$); on \emph{Equal} vs.\ \texttt{DeOrch} ($p=.002$), \texttt{Best Last-New} ($p=.016$), and \texttt{Pre-Exec L2/Ridge} ($p=.038/.032$); on \emph{Token} vs.\ \texttt{CR T1+2} ($p=.0005$).
+At $\lambda=.002$, \texttt{Auto-Mode} ($n_{\text{stop}}=98$) beats \texttt{Base} ($p<10^{-4}$) and \texttt{CR} (\texttt{T1+2}/\texttt{Self-V}: $+.0473/+.0362, p=.0002$), with non-significant gains over \texttt{Single}/\texttt{Last-glm-5.4} ($p=.209/.240$, $-15.1\%/-20.7\%$ cost). Fig.~\ref{fig:domains_ablation}(a) shows label-free specialization; depth stratification (Table~\ref{tab:k_depth}) splits the \textbf{+6.97~pp} ($20/287$) multi-step gain ($K \ge 2$) over \texttt{Single-glm-5.4} into \textbf{+6.62~pp} ($19/287$) prefix plus \textbf{+0.35~pp} ($1/287$) routing ($11.5$ vs.\ $12.0$; at $K\ge 2, \lambda=.01$, \texttt{CR T1+2} leads $.5704$ vs.\ \texttt{Pre-Exec} $.5620$, \texttt{Last-glm-5.4} $.5453$).
+
+\input{figures/fig2_pareto}
+
+\textbf{2. Efficiency, validation stability, and 200-permutation certification.}
+At $\lambda=.01$, \texttt{Auto-Mode} matches \texttt{DeOrch} accuracy at \textbf{$-27.6\%$ cost} ($p=.202$), \texttt{Hybrid} ($=$\texttt{CR+2P 18d}) lifts both axes ($p=.492$ vs.\ \texttt{Auto-Mode}), while \texttt{CR T1+2}/\texttt{Pre-Exec} trade higher cost ($6.38/6.61$) for $.5849/.5787$ ($p=.374/.767$). Across 200 blind permutations ($\delta=.05$; Appendix~\ref{app:specs}), \texttt{Auto-Mode} passes \textbf{100\%} (med.\ $n_{\text{stop}}=\mathbf{72}/\mathbf{164}$ at $\lambda=.002/.01$ vs.\ \texttt{DeOrch} 74.5\%, med.\ 426); across 200 $\mathcal{D}_{\text{val}}$ resamples, \texttt{Auto-Mode} gets \textbf{$.6543 \pm .0053$} at $\lambda=.002$ ($2.5$--$3.5\times$ tighter SD than \texttt{DeOrch}/\texttt{Best Last-New}, \textbf{92.0\%/87.5\%} wins) and \textbf{$.5759 \pm .0140$} at $\lambda=.01$ (\textbf{74.5\%/54.5\%}).
+
+\textbf{3. 21-cell boundaries, 5 resplits, and post-lock \texttt{Graft v2}.}
+On sealed S1 (Table~\ref{tab:full_sweep}), \texttt{Auto-Mode} beats \texttt{DeOrch} in \textbf{14/21} cells (0 Base regressions) but trails \texttt{Best Last-New} in \textbf{13/18} non-zero $\lambda$ cells—reflecting Prop.~\ref{prop:voi}(2) and single-split variance. Across \textbf{5 independent stratified resplits} (Tables~\ref{tab:resplits}--\ref{tab:resplits_21}), this reverses on fixed tariffs: \texttt{Graft v1 (Auto)} beats \texttt{Best Last-New}, \texttt{DeOrch}, \texttt{Pre-Exec}, and \texttt{CR T1+2} in \textbf{12/14} Hetero+Equal cells—ranking \textbf{\#1 at $\lambda=.01$} on Hetero (\textbf{$.5637$} vs.\ $.5628$--$.5489$) and Equal (\textbf{$.5878$} vs.\ $.5847$--$.5822$)—leading Hetero nAUACC (\textbf{$.6124\pm .0093$}; trunc.\ $10.71$: \textbf{$.6110$}) and \#2 Equal ($.6060$ vs.\ \texttt{CR+2P 18d} $.6068$). Sealed Token fallback ($\lambda \ge .015$) stemmed from training medians; post-lock diagnostic \textbf{\texttt{Graft v2}} (9-feature \texttt{Len-Pred} + 14d EVOI + native \textsc{Bypass} + \texttt{Orthogonal-1Peer} + OOF+Val; Tables~\ref{tab:token_mean_diag}--\ref{tab:resplits_21}) stays strictly above \texttt{Base} in \textbf{15/15} high-$\lambda$ Token seed-cells (0 \textsc{Keep} fallbacks; $.5952\!\to\!\mathbf{.6121\pm .0086}$), lifts mode stability $49.5\%\!\to\!61.0\%$, and overtakes \texttt{Graft v1} at $c_{\text{ver}}=.4492$ ($.6107$ vs.\ $.6095$; zero-fee \texttt{DeOrch} $.6116$)—trading $\approx .25$~pp at low $c_{\text{ver}}$ vs.\ 2-Peer and leaking $1/760$ ($0.13\%$) on S3 traps (\texttt{Val-only}: $0.00\%$).
+
+\input{figures/fig3_domains_and_ablation}
+
+\subsection{Historical Five-Seed Single-Expert Benchmark}
+\label{sec:exp_hist}
+
+Across five splits (400/200/385; seeds 11--55) on 985 balanced historical tasks adding \texttt{glm-5.3-flash} ($c_{\text{ver}}=.0093$; Table~\ref{tab:hist_deorch}, Appendix~\ref{app:specs}), \texttt{Graft (Cascade)} ranks \#1 on nAUACC (\textbf{0.5461}; \texttt{Hybrid} $.5460$, \texttt{Sel-V} $.5449$ vs.\ DeOrch $\le .5413$, \texttt{Last-GLM} $.5398$) and beats \emph{all} 8 DeOrch variants, \texttt{CR (T1+2)}, and matched \texttt{CR+2P (18d)} on \textbf{5/5} cells (peer checks also lift \texttt{CR} on 5/5 cells); at $\kappa\in\{10,20\}$, all 8 DeOrch variants regress below \texttt{Base} while Graft gains $+.021$.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Historical 985-task five-seed comparison} (\texttt{glm-5.3-flash}, mean over 5 splits, $c_{\text{ver}}=0.0093$; all comparator SDs $\le .015$, full SDs in Appendix~\ref{app:specs}). \texttt{Graft Casc.} beats \texttt{DeOrch}, \texttt{CR (T1+2)}, and matched \texttt{CR+2P (18d)} on \textbf{5/5} cells.}
+\label{tab:hist_deorch}
+\scriptsize
+\renewcommand{\arraystretch}{0.91}
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\lambda/\kappa$ & Base & Last & DeOrch & CR(T1+2) & CR+2P & \textbf{Graft Casc.} \\
+\midrule
+.010/5  & .4673 & .5049 & .5012 & .4921 & .4998 & \textbf{.5097$\pm$.006} \\
+.015/5  & .4586 & .4763 & .4732 & .4727 & .4807 & \textbf{.4925$\pm$.008} \\
+.005/10 & .4760 & .5086 & .5051 & .5014 & .5062 & \textbf{.5185$\pm$.006} \\
+.010/10 & .4673 & .4551 & .4566 & .4770 & .4800 & \textbf{.4879$\pm$.011} \\
+.005/20 & .4760 & .4588 & .4663 & .4856 & .4886 & \textbf{.4967$\pm$.011} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exp~2--3: Trap Defense, Silent Degradation, and S4}
+\label{sec:exp_safety}
+
+\textbf{Exp~2 (Static traps \& 200-perm silent degradation).} Table~\ref{tab:trap_s4} (top; Fig.~\ref{fig:safety_s4}) shows \textbf{0.00\%} trap routing for Graft and \texttt{CR+2P 18d} in S2/S3 ($\kappa_{\text{trap}}\in\{1,4\}$), vs.\ 0.13\% for \texttt{CR T1+2} (S3 $\kappa_{\text{trap}}=1$), 0.13--3.03\% for \texttt{DeOrch CA}, and 13.55\% for \texttt{DeOrch Static}. Swapping clean locks with the 32-token trap crashes uncertified \texttt{DeOrch} by $-15.1$--$-16.1$~pp and uncertified Graft by $-4.6$--$-7.0$~pp. Across \textbf{200 permutations} over all four clean/trap regimes (\texttt{flash}/\texttt{glm-5.4} $\times$ $\lambda\in\{.005,.01\}$; Table~\ref{tab:cert_audit}), \texttt{BCS} blocks \textbf{0/200} traps while \texttt{Graft+BCS} certifies \textbf{200/200} clean streams (med.\ \textbf{175/203/104/188}) vs.\ \texttt{DeOrch+BCS} (\texttt{200/193/200/33}, collapsing to \textbf{16.5\%} on \texttt{glm-5.4} $\lambda=.01$).
+
+\textbf{Exp~3 (Sequential S4 \& \texttt{DC-ONS-Betting}).} Across disjoint S4 rounds ($253/253/254$, $\delta_t=\frac{.05}{t(t+1)}$; Table~\ref{tab:trap_s4}, bottom), R1 promotes ($145/160$), R2 blocks, and R3 holds—unchanged under fixed $\delta/3$ or tolerances $\epsilon\in\{.005,.01\}$ (Table~\ref{tab:cert_audit}). A \textbf{5,000-trial 3-round null stress test} confirms FWER $\le \mathbf{2.54\%} < 5\%$ (0/200 traps). For $\Delta U=+.02$ at $\delta_3=.0042$, \texttt{DC-ONS} ($c_{\text{cap}}=.5$; Cor.~\ref{cor:dcons}) cuts 80\%-power $n$ by \textbf{30.7\%} on skewed synthetic streams ($7{,}685\!\to\!5{,}326$) and \textbf{18.2\%/11.6\%} on tilted S4-R3 streams ($3{,}012\!\to\!2{,}463$; $2{,}338\!\to\!2{,}066$), while skipping duplicate shadow calls on identical paths (S1 frozen $\lambda=.01, \delta_1=.025$: stop $392\!\to\!285$, shadow calls $150\!\to\!113$, total $U$ $.5274\!\to\!.5419$; across 200 perms ONS cold-start yields med.\ $218.5$ at $c_{\text{cap}}=.5$ vs.\ $184$ at $.75$ and $188$ for \texttt{Orig-BCS}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Exp~2--3: Traps (S2/S3), 200-perm silent degradation, and S4} ($\lambda=.01$ unless noted). Exp~2a: $\kappa_{\text{trap}}=1/4$ (S2 DeOrch: Static/CA at $\kappa_{\text{trap}}=4$; \texttt{Reg.}: per-task $\Delta U_i\!<\!0$ rate). Exp~2b: clean 200-perm pass\%(med.\ $n_{\text{stop}}$) for \texttt{DO}/\texttt{Gr} (all traps \textbf{0/200}). Exp~3: in-round $\Delta U$ ($n=253/254$, R1 \texttt{flash}, R2 \texttt{trap}, R3 \texttt{5.4+ds}).}
+\label{tab:trap_s4}
+\scriptsize
+\renewcommand{\arraystretch}{0.87}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\multicolumn{6}{@{}l@{}}{\textbf{Exp~2a: Static Trap (S2 Pure / S3 Mixed, $n=760$, $\kappa_{\text{trap}}=1/4$)}} \\
+\midrule
+Sc. & Policy & Acc (\%) & Cost & Trap (\%) & Reg. (\%) \\
+\midrule
+S2 & DeOrch Static / CA & 51.7/52.8 & 2.16/1.78 & 13.6/0.66 & 12.6/0.53 \\
+S2 & \textbf{Graft (Cert./Unc.)} & 52.6 & 1.76/1.76 & \textbf{0.00/0.00} & \textbf{0.00/0.00} \\
+S3 & DeOrch (CA Tuned) & 62.0/62.1 & 6.11/6.19 & 3.03/1.45 & --- \\
+S3 & \textbf{Graft (Sel-V / Hyb.)} & \textbf{62.0/62.8} & 4.49/4.81 & \textbf{0.00/0.00} & --- \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\textbf{Exp~2b: Silent Degradation (200 Perms, $\delta=.05$; All Traps 0/200)}} \\
+\midrule
+$\lambda$ & Mode (\texttt{DO}/\texttt{Gr}) & Trap Acc & $\Delta$Acc & Trap $U$ & Clean \texttt{DO}/\texttt{Gr} \\
+\midrule
+.005 & Uncertified & 36.6/45.7 & $-16/-7$ & .346/.440 & --- \\
+.005 & \textbf{+\texttt{BCS}} (\texttt{flash}) & \textbf{52.6} & \textbf{0.0pp} & \textbf{.5175} & 100(212)/\textbf{100(175)} \\
+.010 & Uncertified & 37.5/48.0 & $-15/-5$ & .337/.450 & --- \\
+.010 & \textbf{+\texttt{BCS}} (\texttt{flash}) & \textbf{52.6} & \textbf{0.0pp} & \textbf{.5087} & 96.5(360)/\textbf{100(203)} \\
+.010 & \textbf{+\texttt{BCS}} (\texttt{glm-5.4}) & \textbf{52.6} & \textbf{0.0pp} & \textbf{.5087} & 16.5(233)/\textbf{100(188)} \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\textbf{Exp~3: Sequential S4 ($253/253/254$, $\delta_t=\frac{.05}{t(t+1)}$, FWER$\le .05$)}} \\
+\midrule
+$\lambda$ & Round & $\delta_t$ & $\Delta U$ & LB & Gate \\
+\midrule
+.005 & R1 / R2 & .025/.008 & +.078/.000 & +.017/$-$.038 & \textbf{PASS}(145)/\textbf{BLK} \\
+.005 & R3 & .0042 & +.0216 & $-.0380$ & HOLD \\
+.010 & R1 / R2 & .025/.008 & +.069/.000 & +.017/$-$.038 & \textbf{PASS}(160)/\textbf{BLK} \\
+.010 & R3 & .0042 & +.0052 & $-.0522$ & HOLD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Exp~4: Controlled detector ($n=756$) and cascade routing ($n=760$, hetero, $c_{\max}=15.68$) ablation.} TS: temp.-scaled ECE; matches Table~\ref{tab:main_prospective} identically (full + fixed-$\theta$ + paired $p$-values in Table~\ref{tab:exp4_full}).}
+\label{tab:ablation_det}
+\scriptsize
+\renewcommand{\arraystretch}{0.89}
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Detector / Cascade} & AUROC & TS-ECE & $U_{.002}$ & $U_{.01}$ & Het & $U_{.01}^{\text{15d}}$/Het$^{\text{15d}}$ \\
+\midrule
+Self-Verify (1-tok) & .7178 & .069 & .6190 & .5496 & .6206 & .5496/.6206 \\
+Tier1+2 (telemetry) & .7305 & .067 & .6168 & .5613 & .6313 & .5613/.6313 \\
+\midrule
+Fusion-SelfVerify (1c) & .7575 & \textbf{.056} & .6228 & .5562 & .6315 & .5562/.6315 \\
+\textbf{Fusion-1Peer (1c)} & \textbf{.7688} & .060 & .6515 & .5525 & .6436 & .5690/.6436 \\
+\textbf{Fusion-2Peer (2c)} & .7623 & .058 & \textbf{.6567} & \textbf{.5670} & \textbf{.6460} & \textbf{.5758/.6440} \\
+Fusion-All3 (3c) & .7657 & .067 & .6413 & .5588 & .6366 & .5638/.6366 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exp~4: Controlled Verification \& Prefill-Fee Ablation}
+\label{sec:exp_ablation}
+
+Table~\ref{tab:ablation_det} and Fig.~\ref{fig:domains_ablation}(b) isolate peer checks on $n=756$ valid plans:
+(1) \textbf{Orthogonal error signal:} Standalone \texttt{Self-Verify} ($.7178$) exceeds \texttt{2/1-Peer} ($.7095/.6629$) yet correlates with $z_{\text{tier}}$ ($r=.426$), whereas peers have lower redundancy ($r=.156/.326$) and predict $Y_{\text{old}}-\hat p_{\text{tier}}$ residuals (partial $r=.224, p<5\times 10^{-10}$), lifting AUROC over \texttt{Tier1+2} ($p \le .022$; vs.\ \texttt{Fusion-SelfVerify} $p\ge .286$) and lowering \texttt{TS-ECE} to $.058$--$.060$ vs.\ $.067$ (\texttt{Fusion-SelfVerify}: $.056$); re-adding \texttt{Self-Verify} in \texttt{All3} ($r=.617$) inflates variance.
+(2) \textbf{Symmetric 15d tests \& 18d diagnosis:} On $c_{\max}=15.68$, \texttt{2Peer} beats \texttt{Tier1+2}/\texttt{Self-V}/\texttt{F-SV} ($p<10^{-4}$). Blind 10k paired tests over all five fixed $\theta$'s under symmetric \texttt{15d} heads (Table~\ref{tab:exp4_full}) show at $\lambda=.002$ that \texttt{1/2Peer} beat \texttt{Tier1+2} surviving 5-way Holm correction at $\theta=.10$ ($p_{\text{Holm}}=.0065/.0320$) and beat \texttt{F-SV} unadjusted at $\theta=.06/.10$ ($p\le .037$; $p_{\text{Holm}}\ge .114$; $\lambda=.01$ non-significant, best $p=.082$). Across 200 $\mathcal{D}_{\text{val}}$ resamples, \texttt{2Peer (15d)} beats \texttt{F-SV (15d)} in \textbf{100\%}/\textbf{88.5\%} ($\lambda=.002/.01$). Moreover, \texttt{2Peer (18d)} beats \texttt{15d} at \emph{all 5} $\theta$'s at $\lambda=.01$ ($.5801$--$.5864$ vs.\ $.5719$--$.5797$; 200-val-boot $.5738$ vs.\ $.5680$), showing Table~\ref{tab:ablation_det}'s single-split dip ($.5670$ vs.\ $.5758$) is val-selection variance (\texttt{18d} picked $\theta=.10$ in 98/200 vs.\ \texttt{15d} $\theta=.04$).
+(3) \textbf{Heads \& prefill fees:} OOF heads isolate \texttt{trap} (AUROC \textbf{.842}) vs.\ $.58$--$.64$ on flagships (Appendix~\ref{app:cap_heads}). Through $c_{\text{ver}}=.4492$ (Tables~\ref{tab:verify_rtt}--\ref{tab:prefill_sweep}), \texttt{Auto-Mode}/\texttt{Hybrid} beat \texttt{DeOrch} on Hetero, Equal $\lambda=.002$, and Token $\lambda=.002$ (zero-fee \texttt{CR T1+2} holds $.5849/.5999/.5530$ at $\lambda=.01$); across 5 resplits (Table~\ref{tab:resplits}), \texttt{2-Peer} leads at $c_{\text{ver}}=.0302$ while half-cost \texttt{1-Peer} overtakes at $c_{\text{ver}} \ge .2246$.

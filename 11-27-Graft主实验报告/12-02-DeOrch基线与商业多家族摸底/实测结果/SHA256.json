@@ -1,0 +1,15 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "12-02-DeOrch历史回放与商业模型协议冒烟.md": "9973b66d628b64db02c0747cd4eb61ac3487a0409060b9d58f19ddcaf0f2ef3b",
+    "commercial-run/smoke/results.json": "aa39f5cae27eba9e063e3c0be0dbe91c9c5cb35c5e96330e03e123fbb88c1980",
+    "deorch-eval/aggregate.json": "4f25ab0b85c1e54e7a4bfb70a5cedb278357b22e400722d3dbe1df1d0581f669",
+    "deorch-eval/run.json": "15bcb8a2abdb9e038196064ae4033cb698e7d14f87d5c9563a10f744494f05cd",
+    "exp1-历史回放流程.png": "9c3e7926a1abe026be62bb2695d18ba3a4303abdbdb783dd2b843f009d41793f",
+    "exp1-归一化AUACC.png": "d3de99aa7580471f95ba44a6e9b03853683aa1b02f54c697aa3927ea1e0175d6",
+    "exp1-数据与切分.png": "41a6792bd93d65dcebec5b2f10dd7f40a19ea4100a4e13ff765b487942a4cca5",
+    "exp2-冒烟数据.png": "ddff52d801655f466a5753e1bca9267f73f22ae94bb9aea32826624a335b81be",
+    "exp2-冒烟状态与延迟.png": "f8dba105bb262d2b3ebd381ac669da32e9c4ae090f9ccf2e69a5851917b67bb3",
+    "exp2-协议冒烟流程.png": "785c8c9b83ac18dc2071f0f17b08a0ce0a8fce347a6282b170d56f9042b6562d"
+  }
+}

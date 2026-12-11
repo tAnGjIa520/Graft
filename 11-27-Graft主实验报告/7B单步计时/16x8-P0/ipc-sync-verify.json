@@ -1,0 +1,13 @@
+{
+  "method": "cuda_ipc",
+  "sync_trials_seconds": [
+    0.12219019047915936,
+    0.09988756664097309,
+    0.1034139059484005
+  ],
+  "median_sync_seconds": 0.1034139059484005,
+  "repeatable_base": false,
+  "repeatable_updated": true,
+  "prompts_with_changed_logprobs": 16,
+  "verified_prompts": 16
+}

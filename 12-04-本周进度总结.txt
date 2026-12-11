@@ -1,0 +1,1 @@
+Conductor Graft 扩池主实验与论文　完成四领域 9B 编排器训练，将 Graft 升级为跨家族 1-token 执行期验证并接入序贯安全认证。在 760 题封存盲测上，三种定价前沿均优于全部 DeOrch 基线，质量优先档准确率 67.37%，较单模型 GLM-5.4 降本 15.1%，多步任务高 6.97 个百分点，陷阱误路由率 0.00%。同步完成 ICML 2027 初稿、三轮模拟盲审与离线补强。Graft 实验目录 https://aicarrier.feishu.cn/wiki/DpZawnEZeifbvCkoGwicCSwRnse

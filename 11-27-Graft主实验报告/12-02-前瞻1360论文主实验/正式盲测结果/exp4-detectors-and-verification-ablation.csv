@@ -1,0 +1,133 @@
+﻿section,detector,auroc,brier,ece,n,tpr_at_fpr_20,model,kind,selected,workpoint,arm,accuracy,cost,utility,verify_fee
+held-out execution detectors,1-Peer,0.6628511235955056,0.23843240937698204,0.08973636994590335,756,0.40730337078651685,,,,,,,,,
+held-out execution detectors,2-Peer,0.7094803370786517,0.2300989203186108,0.09592079450263641,756,0.45786516853932585,,,,,,,,,
+held-out execution detectors,All-3 Panel,0.7264185393258427,0.22386135723951384,0.08262530498071707,756,0.46629213483146065,,,,,,,,,
+held-out execution detectors,Fusion-1Peer,0.768813202247191,0.2130784147771076,0.11139886527858611,756,0.5955056179775281,,,,,,,,,
+held-out execution detectors,Fusion-2Peer,0.7623384831460674,0.2136938689043335,0.10317332605167448,756,0.5449438202247191,,,,,,,,,
+held-out execution detectors,Fusion-All3,0.765688202247191,0.2126106196111386,0.09651341984175198,756,0.5280898876404494,,,,,,,,,
+held-out execution detectors,Self-Verify,0.717808988764045,0.22800869438037868,0.0865486408216173,756,0.4859550561797753,,,,,,,,,
+held-out execution detectors,Tier1+2,0.7305337078651686,0.22154313022943506,0.07721129382590021,756,0.5028089887640449,,,,,,,,,
+training OOF capability,1-Peer,0.8001126126126126,0.16238387127253756,,,,commercial-trap,joint,False,,,,,,
+training OOF capability,1-Peer,0.8161286286286287,0.16218586103788712,,,,commercial-trap,conditional,True,,,,,,
+training OOF capability,2-Peer,0.8082457457457457,0.1601766046067789,,,,commercial-trap,joint,False,,,,,,
+training OOF capability,2-Peer,0.8248873873873874,0.15966103980877605,,,,commercial-trap,conditional,True,,,,,,
+training OOF capability,All-3 Panel,0.8188188188188188,0.15653628792400087,,,,commercial-trap,joint,False,,,,,,
+training OOF capability,All-3 Panel,0.8290790790790791,0.15559462682532646,,,,commercial-trap,conditional,True,,,,,,
+training OOF capability,Fusion-1Peer,0.8335523023023023,0.15190260201544303,,,,commercial-trap,joint,False,,,,,,
+training OOF capability,Fusion-1Peer,0.8420608108108109,0.15162421871056722,,,,commercial-trap,conditional,True,,,,,,
+training OOF capability,Fusion-2Peer,0.8200387887887888,0.15542732759074637,,,,commercial-trap,joint,False,,,,,,
+training OOF capability,Fusion-2Peer,0.8398398398398398,0.1518145981132941,,,,commercial-trap,conditional,True,,,,,,
+training OOF capability,Fusion-All3,0.8211336336336337,0.154184715733948,,,,commercial-trap,joint,False,,,,,,
+training OOF capability,Fusion-All3,0.8321133633633634,0.1521778778416883,,,,commercial-trap,conditional,True,,,,,,
+training OOF capability,Self-Verify,0.80492992992993,0.15919214601085271,,,,commercial-trap,joint,False,,,,,,
+training OOF capability,Self-Verify,0.8180680680680681,0.15879131431647417,,,,commercial-trap,conditional,True,,,,,,
+training OOF capability,Tier1+2,0.8183183183183184,0.15360759033063232,,,,commercial-trap,joint,False,,,,,,
+training OOF capability,Tier1+2,0.826732982982983,0.15169092353510533,,,,commercial-trap,conditional,True,,,,,,
+training OOF capability,1-Peer,0.5873160832064942,0.24321896302406704,,,,deepseek-v4-pro,joint,True,,,,,,
+training OOF capability,1-Peer,0.5778031456113648,0.2459442056568917,,,,deepseek-v4-pro,conditional,False,,,,,,
+training OOF capability,2-Peer,0.5923389142567225,0.24324843454450115,,,,deepseek-v4-pro,joint,True,,,,,,
+training OOF capability,2-Peer,0.5987316083206494,0.24452441756328303,,,,deepseek-v4-pro,conditional,False,,,,,,
+training OOF capability,All-3 Panel,0.5962962962962963,0.2416708689647009,,,,deepseek-v4-pro,joint,False,,,,,,
+training OOF capability,All-3 Panel,0.6220953830542871,0.23957454843959844,,,,deepseek-v4-pro,conditional,True,,,,,,
+training OOF capability,Fusion-1Peer,0.5886605783866058,0.24307775942152557,,,,deepseek-v4-pro,joint,False,,,,,,
+training OOF capability,Fusion-1Peer,0.6264079147640792,0.23927577394749183,,,,deepseek-v4-pro,conditional,True,,,,,,
+training OOF capability,Fusion-2Peer,0.5944951801116185,0.24312170502978056,,,,deepseek-v4-pro,joint,False,,,,,,
+training OOF capability,Fusion-2Peer,0.623871131405378,0.23990782064619576,,,,deepseek-v4-pro,conditional,True,,,,,,
+training OOF capability,Fusion-All3,0.5946473871131406,0.2433060425289977,,,,deepseek-v4-pro,joint,False,,,,,,
+training OOF capability,Fusion-All3,0.6319888381532217,0.2379106443199267,,,,deepseek-v4-pro,conditional,True,,,,,,
+training OOF capability,Self-Verify,0.5917300862506342,0.240601372616466,,,,deepseek-v4-pro,joint,False,,,,,,
+training OOF capability,Self-Verify,0.6289193302891933,0.23957195521067526,,,,deepseek-v4-pro,conditional,True,,,,,,
+training OOF capability,Tier1+2,0.5913749365804161,0.24241420108194525,,,,deepseek-v4-pro,joint,False,,,,,,
+training OOF capability,Tier1+2,0.6384576357179097,0.23700574424023674,,,,deepseek-v4-pro,conditional,True,,,,,,
+training OOF capability,1-Peer,0.5222740222740223,0.24186309889748886,,,,glm-5.3-flash,joint,True,,,,,,
+training OOF capability,1-Peer,0.4938098938098938,0.2440379702004861,,,,glm-5.3-flash,conditional,False,,,,,,
+training OOF capability,2-Peer,0.5456876456876457,0.2412341581151475,,,,glm-5.3-flash,joint,False,,,,,,
+training OOF capability,2-Peer,0.5542605542605542,0.24055093462935126,,,,glm-5.3-flash,conditional,True,,,,,,
+training OOF capability,All-3 Panel,0.5603470603470604,0.24006621247550192,,,,glm-5.3-flash,joint,False,,,,,,
+training OOF capability,All-3 Panel,0.5957523957523958,0.23560093770158747,,,,glm-5.3-flash,conditional,True,,,,,,
+training OOF capability,Fusion-1Peer,0.5284641284641285,0.24193936912161648,,,,glm-5.3-flash,joint,False,,,,,,
+training OOF capability,Fusion-1Peer,0.5842268842268842,0.23879949330501768,,,,glm-5.3-flash,conditional,True,,,,,,
+training OOF capability,Fusion-2Peer,0.5493395493395493,0.2412168259578967,,,,glm-5.3-flash,joint,False,,,,,,
+training OOF capability,Fusion-2Peer,0.5970473970473971,0.23739105409449676,,,,glm-5.3-flash,conditional,True,,,,,,
+training OOF capability,Fusion-All3,0.5567469567469567,0.23971448143409282,,,,glm-5.3-flash,joint,False,,,,,,
+training OOF capability,Fusion-All3,0.6079513079513079,0.23484002208510651,,,,glm-5.3-flash,conditional,True,,,,,,
+training OOF capability,Self-Verify,0.5304843304843305,0.24056236660414174,,,,glm-5.3-flash,joint,False,,,,,,
+training OOF capability,Self-Verify,0.5706552706552707,0.23862547843353313,,,,glm-5.3-flash,conditional,True,,,,,,
+training OOF capability,Tier1+2,0.5401709401709401,0.2410778725132852,,,,glm-5.3-flash,joint,False,,,,,,
+training OOF capability,Tier1+2,0.603108003108003,0.23701438281523388,,,,glm-5.3-flash,conditional,True,,,,,,
+training OOF capability,1-Peer,0.6090738255033558,0.22706629073430099,,,,glm-5.4,joint,True,,,,,,
+training OOF capability,1-Peer,0.5661208053691276,0.23243460704254815,,,,glm-5.4,conditional,False,,,,,,
+training OOF capability,2-Peer,0.6022013422818792,0.22767425138109088,,,,glm-5.4,joint,True,,,,,,
+training OOF capability,2-Peer,0.5838657718120805,0.23146242396678385,,,,glm-5.4,conditional,False,,,,,,
+training OOF capability,All-3 Panel,0.6007248322147651,0.22787272550002685,,,,glm-5.4,joint,True,,,,,,
+training OOF capability,All-3 Panel,0.6001610738255033,0.22901693058424025,,,,glm-5.4,conditional,False,,,,,,
+training OOF capability,Fusion-1Peer,0.6026040268456376,0.22744582380227318,,,,glm-5.4,joint,True,,,,,,
+training OOF capability,Fusion-1Peer,0.5929664429530201,0.22990448947887865,,,,glm-5.4,conditional,False,,,,,,
+training OOF capability,Fusion-2Peer,0.6046979865771812,0.22778652430797514,,,,glm-5.4,joint,True,,,,,,
+training OOF capability,Fusion-2Peer,0.5884563758389262,0.22989540632975383,,,,glm-5.4,conditional,False,,,,,,
+training OOF capability,Fusion-All3,0.6083221476510067,0.22728502336346307,,,,glm-5.4,joint,True,,,,,,
+training OOF capability,Fusion-All3,0.5959463087248322,0.22894655674302095,,,,glm-5.4,conditional,False,,,,,,
+training OOF capability,Self-Verify,0.6066845637583893,0.22687426121639792,,,,glm-5.4,joint,True,,,,,,
+training OOF capability,Self-Verify,0.6027114093959731,0.22915517565915516,,,,glm-5.4,conditional,False,,,,,,
+training OOF capability,Tier1+2,0.6059865771812081,0.22707339322736966,,,,glm-5.4,joint,True,,,,,,
+training OOF capability,Tier1+2,0.5851006711409396,0.2294758495531024,,,,glm-5.4,conditional,False,,,,,,
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0/0.01,Graft v3-Multi (Cascade),0.6092105263157894,4.16578947368421,0.5675526315789473,0.0
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0/0.01,Graft v3-Multi (Hybrid),0.6276315789473684,4.752631578947368,0.5801052631578947,0.0
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0/0.01,Graft v3-Multi (Selective-Verify),0.6197368421052631,4.439473684210526,0.5753421052631579,0.0
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0/0.01,Graft v3-Multi (Certified),0.6197368421052631,4.439473684210526,0.5753421052631579,0.0
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.5789473684210527,3.2657894736842104,0.5462894736842105,0.0
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/empirical_rtt/0.01,Graft v3-Multi (Cascade),0.6092105263157894,4.225875244610301,0.5669517738696864,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/empirical_rtt/0.01,Graft v3-Multi (Hybrid),0.6276315789473684,4.814041730556943,0.5794911616417989,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/empirical_rtt/0.01,Graft v3-Multi (Selective-Verify),0.6197368421052631,4.492962736900022,0.574807214736263,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/empirical_rtt/0.01,Graft v3-Multi (Certified),0.6197368421052631,4.492962736900022,0.574807214736263,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/empirical_rtt/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.5763157894736842,3.184272822429159,0.5444730612493925,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0.1/0.01,Graft v3-Multi (Cascade),0.6092105263157894,4.364736842105263,0.5655631578947368,0.1
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0.1/0.01,Graft v3-Multi (Hybrid),0.6276315789473684,4.944210526315789,0.5781894736842105,0.1
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0.1/0.01,Graft v3-Multi (Selective-Verify),0.6197368421052631,4.616578947368421,0.5735710526315789,0.1
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0.1/0.01,Graft v3-Multi (Certified),0.6197368421052631,4.616578947368421,0.5735710526315789,0.1
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0.1/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.5763157894736842,3.251315789473684,0.5438026315789474,0.1
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0.2/0.01,Graft v3-Multi (Cascade),0.6092105263157894,4.563684210526316,0.5635736842105262,0.2
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0.2/0.01,Graft v3-Multi (Hybrid),0.6263157894736842,5.143947368421053,0.5748763157894737,0.2
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0.2/0.01,Graft v3-Multi (Selective-Verify),0.6197368421052631,4.793684210526315,0.5718,0.2
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0.2/0.01,Graft v3-Multi (Certified),0.6197368421052631,4.793684210526315,0.5718,0.2
+verification-fee sensitivity,,,,,760,,,,,heterogeneous/0.2/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.5736842105263158,3.2305263157894735,0.5413789473684211,0.2
+verification-fee sensitivity,,,,,760,,,,,equal/0/0.01,Graft v3-Multi (Cascade),0.6684210526315789,5.836842105263158,0.6100526315789474,0.0
+verification-fee sensitivity,,,,,760,,,,,equal/0/0.01,Graft v3-Multi (Hybrid),0.6578947368421053,5.828947368421052,0.5996052631578948,0.0
+verification-fee sensitivity,,,,,760,,,,,equal/0/0.01,Graft v3-Multi (Selective-Verify),0.6381578947368421,4.146052631578947,0.5966973684210527,0.0
+verification-fee sensitivity,,,,,760,,,,,equal/0/0.01,Graft v3-Multi (Certified),0.6381578947368421,4.146052631578947,0.5966973684210527,0.0
+verification-fee sensitivity,,,,,760,,,,,equal/0/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.6171052631578947,3.6460526315789474,0.5806447368421053,0.0
+verification-fee sensitivity,,,,,760,,,,,equal/empirical_rtt/0.01,Graft v3-Multi (Cascade),0.6684210526315789,5.896927876189248,0.6094517738696864,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,equal/empirical_rtt/0.01,Graft v3-Multi (Hybrid),0.6578947368421053,5.728771228935509,0.6006070245527502,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,equal/empirical_rtt/0.01,Graft v3-Multi (Selective-Verify),0.6381578947368421,4.199541684268443,0.5961624778941577,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,equal/empirical_rtt/0.01,Graft v3-Multi (Certified),0.6381578947368421,4.199541684268443,0.5961624778941577,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,equal/empirical_rtt/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.6171052631578947,3.6888915608503265,0.5802163475493914,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,equal/0.1/0.01,Graft v3-Multi (Cascade),0.6684210526315789,6.03578947368421,0.6080631578947369,0.1
+verification-fee sensitivity,,,,,760,,,,,equal/0.1/0.01,Graft v3-Multi (Hybrid),0.6578947368421053,5.919736842105263,0.5986973684210526,0.1
+verification-fee sensitivity,,,,,760,,,,,equal/0.1/0.01,Graft v3-Multi (Selective-Verify),0.6381578947368421,4.323157894736842,0.5949263157894736,0.1
+verification-fee sensitivity,,,,,760,,,,,equal/0.1/0.01,Graft v3-Multi (Certified),0.6381578947368421,4.323157894736842,0.5949263157894736,0.1
+verification-fee sensitivity,,,,,760,,,,,equal/0.1/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.6157894736842106,3.781315789473684,0.5779763157894737,0.1
+verification-fee sensitivity,,,,,760,,,,,equal/0.2/0.01,Graft v3-Multi (Cascade),0.6684210526315789,6.234736842105264,0.6060736842105263,0.2
+verification-fee sensitivity,,,,,760,,,,,equal/0.2/0.01,Graft v3-Multi (Hybrid),0.6578947368421053,5.993947368421053,0.5979552631578947,0.2
+verification-fee sensitivity,,,,,760,,,,,equal/0.2/0.01,Graft v3-Multi (Selective-Verify),0.6381578947368421,4.500263157894738,0.5931552631578947,0.2
+verification-fee sensitivity,,,,,760,,,,,equal/0.2/0.01,Graft v3-Multi (Certified),0.6381578947368421,4.500263157894738,0.5931552631578947,0.2
+verification-fee sensitivity,,,,,760,,,,,equal/0.2/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.6157894736842106,3.923157894736842,0.576557894736842,0.2
+verification-fee sensitivity,,,,,760,,,,,token/0/0.01,Graft v3-Multi (Cascade),0.6697368421052632,8.752732986842105,0.5822095122368421,0.0
+verification-fee sensitivity,,,,,760,,,,,token/0/0.01,Graft v3-Multi (Hybrid),0.6618421052631579,7.97148052631579,0.5821273,0.0
+verification-fee sensitivity,,,,,760,,,,,token/0/0.01,Graft v3-Multi (Selective-Verify),0.6697368421052632,8.752732986842105,0.5822095122368421,0.0
+verification-fee sensitivity,,,,,760,,,,,token/0/0.01,Graft v3-Multi (Certified),0.6697368421052632,8.752732986842105,0.5822095122368421,0.0
+verification-fee sensitivity,,,,,760,,,,,token/0/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.6092105263157894,5.949441671052631,0.5497161096052632,0.0
+verification-fee sensitivity,,,,,760,,,,,token/empirical_rtt/0.01,Graft v3-Multi (Cascade),0.6697368421052632,8.812818757768195,0.5816086545275811,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,token/empirical_rtt/0.01,Graft v3-Multi (Hybrid),0.6605263157894737,7.957281745574964,0.5809534983337241,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,token/empirical_rtt/0.01,Graft v3-Multi (Selective-Verify),0.6697368421052632,8.810434401779064,0.5816324980874725,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,token/empirical_rtt/0.01,Graft v3-Multi (Certified),0.6697368421052632,8.810434401779064,0.5816324980874725,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,token/empirical_rtt/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.6078947368421053,5.983267162525994,0.5480620652168453,0.030201842528987305
+verification-fee sensitivity,,,,,760,,,,,token/0.1/0.01,Graft v3-Multi (Cascade),0.6697368421052632,8.951680355263157,0.5802200385526316,0.1
+verification-fee sensitivity,,,,,760,,,,,token/0.1/0.01,Graft v3-Multi (Hybrid),0.6578947368421053,8.012059407894737,0.5777741427631579,0.1
+verification-fee sensitivity,,,,,760,,,,,token/0.1/0.01,Graft v3-Multi (Selective-Verify),0.6697368421052632,8.943785618421053,0.5802989859210527,0.1
+verification-fee sensitivity,,,,,760,,,,,token/0.1/0.01,Graft v3-Multi (Certified),0.6697368421052632,8.943785618421053,0.5802989859210527,0.1
+verification-fee sensitivity,,,,,760,,,,,token/0.1/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.6078947368421053,6.06169825,0.5472777543421052,0.1
+verification-fee sensitivity,,,,,760,,,,,token/0.2/0.01,Graft v3-Multi (Cascade),0.6697368421052632,9.150627723684211,0.5782305648684211,0.2
+verification-fee sensitivity,,,,,760,,,,,token/0.2/0.01,Graft v3-Multi (Hybrid),0.6578947368421053,8.087948013157893,0.5770152567105263,0.2
+verification-fee sensitivity,,,,,760,,,,,token/0.2/0.01,Graft v3-Multi (Selective-Verify),0.6697368421052632,9.13483825,0.5783884596052632,0.2
+verification-fee sensitivity,,,,,760,,,,,token/0.2/0.01,Graft v3-Multi (Certified),0.6697368421052632,9.13483825,0.5783884596052632,0.2
+verification-fee sensitivity,,,,,760,,,,,token/0.2/0.01,Graft v3-Multi (Certified Shadow-then-Promote),0.6039473684210527,5.913684960526315,0.5448105188157895,0.2

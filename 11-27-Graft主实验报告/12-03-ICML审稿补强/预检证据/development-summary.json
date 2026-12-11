@@ -1,0 +1,157 @@
+{
+  "base": {
+    "wall_seconds": null,
+    "k": {
+      "3": 13,
+      "4": 2,
+      "5": 15
+    },
+    "startup_seconds": {},
+    "base_reused": true,
+    "base_sha256": "5f6a8413c3b5a39b2ef0ac052326ac7b68cfe589891e6daf4926cf91ae5d9db7",
+    "by_domain": {
+      "math": {
+        "correct": 2,
+        "n": 8
+      },
+      "mmlu": {
+        "correct": 9,
+        "n": 10
+      },
+      "rlpr": {
+        "correct": 0,
+        "n": 10
+      }
+    }
+  },
+  "llama-3.3-70b": {
+    "wall_seconds": 247.66370776854455,
+    "output_tokens_per_wall_second": 100.01465383514704,
+    "by_domain": {
+      "math": {
+        "direct": 2,
+        "direct_n": 8,
+        "last": 2,
+        "last_n": 8,
+        "last_wins": 0,
+        "last_harms": 0,
+        "mean_direct_tokens": 877.0
+      },
+      "mmlu": {
+        "direct": 9,
+        "direct_n": 10,
+        "last": 9,
+        "last_n": 10,
+        "last_wins": 0,
+        "last_harms": 0,
+        "mean_direct_tokens": 49.4
+      },
+      "rlpr": {
+        "direct": 1,
+        "direct_n": 10,
+        "last": 1,
+        "last_n": 10,
+        "last_wins": 1,
+        "last_harms": 0,
+        "mean_direct_tokens": 550.4
+      }
+    },
+    "startup_seconds": 243.371322626248
+  },
+  "qwen2.5-72b": {
+    "wall_seconds": 206.54929021932185,
+    "output_tokens_per_wall_second": 124.88060342696387,
+    "by_domain": {
+      "math": {
+        "direct": 2,
+        "direct_n": 8,
+        "last": 2,
+        "last_n": 8,
+        "last_wins": 0,
+        "last_harms": 0,
+        "mean_direct_tokens": 785.9
+      },
+      "mmlu": {
+        "direct": 9,
+        "direct_n": 10,
+        "last": 9,
+        "last_n": 10,
+        "last_wins": 0,
+        "last_harms": 0,
+        "mean_direct_tokens": 7.0
+      },
+      "rlpr": {
+        "direct": 0,
+        "direct_n": 10,
+        "last": 1,
+        "last_n": 10,
+        "last_wins": 1,
+        "last_harms": 0,
+        "mean_direct_tokens": 603.9
+      }
+    },
+    "startup_seconds": 174.0499793831259
+  },
+  "glm-5.3-flash": {
+    "error": "No successful completion before the user-requested pause",
+    "service_log": "glm-final-startup.log",
+    "report_note": "GLM 5.3 Flash 在暂停前没有有效输出，该组准确率和吞吐均留空。"
+  },
+  "previous_lease_recovery": {
+    "0": [
+      "GPU-e0590286-9b14-5f03-3e9d-cc294aaa4d9d",
+      130059,
+      99
+    ],
+    "1": [
+      "GPU-9ebab666-9032-fae0-f21b-1cbb3072a5e3",
+      130059,
+      99
+    ],
+    "2": [
+      "GPU-0ef8f606-86e6-16cd-0892-15ea502d2c1c",
+      130059,
+      99
+    ],
+    "3": [
+      "GPU-1d383277-1c18-872d-dc3c-999152c60bef",
+      130059,
+      99
+    ]
+  },
+  "final_pause": {
+    "checked_utc": "2026-12-03T15:13:55.122054+00:00",
+    "node": "rjob-a675255a49f6ff43-f61eb500bddbbf61-0",
+    "orca_message": "msg_b6229706ed8e",
+    "devices": [
+      {
+        "index": 0,
+        "uuid": "GPU-e0590286-9b14-5f03-3e9d-cc294aaa4d9d",
+        "memory_mib": 0,
+        "utilization_pct": 0
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-9ebab666-9032-fae0-f21b-1cbb3072a5e3",
+        "memory_mib": 0,
+        "utilization_pct": 0
+      },
+      {
+        "index": 2,
+        "uuid": "GPU-0ef8f606-86e6-16cd-0892-15ea502d2c1c",
+        "memory_mib": 0,
+        "utilization_pct": 0
+      },
+      {
+        "index": 3,
+        "uuid": "GPU-1d383277-1c18-872d-dc3c-999152c60bef",
+        "memory_mib": 0,
+        "utilization_pct": 0
+      }
+    ],
+    "compute_processes": 0,
+    "gpu_probe_or_holder_processes": 0,
+    "resume_requires_user_release": true
+  },
+  "status": "paused-by-user"
+}

@@ -1,0 +1,176 @@
+{
+  "entries": [
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/update/optimizer.pt",
+      "logical_bytes": 107446124763,
+      "allocated_bytes": 107446140928,
+      "links": 1,
+      "status": "复核历史续训需求",
+      "reason": "历史实验结束点的优化器，删除会失去同优化器状态续训能力，保留相邻模型权重",
+      "sibling_weight_names": [
+        "policy-step-240"
+      ]
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-pure-grpo-16x8-s240-e8QoaIIZ/update/optimizer.pt",
+      "logical_bytes": 107446124763,
+      "allocated_bytes": 107446140928,
+      "links": 1,
+      "status": "复核历史续训需求",
+      "reason": "历史实验结束点的优化器，删除会失去同优化器状态续训能力，保留相邻模型权重",
+      "sibling_weight_names": [
+        "policy-step-240"
+      ]
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/optimizer.pt",
+      "logical_bytes": 107446124763,
+      "allocated_bytes": 107446140928,
+      "links": 1,
+      "status": "保留",
+      "reason": "位于当前论文主编排器或正式实验资产目录",
+      "sibling_weight_names": [
+        "policy-step-60"
+      ]
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/s60-d3tOuELQ/update/optimizer.pt",
+      "logical_bytes": 107446124763,
+      "allocated_bytes": 107446140928,
+      "links": 1,
+      "status": "优先送审",
+      "reason": "早期代码审核分支的步数 60 优化器，后续采用独立的 LineB-v2 主编排器",
+      "sibling_weight_names": [
+        "policy-step-60"
+      ]
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125-smoke/checkpoint-2/optimizer.pt",
+      "logical_bytes": 60925234052,
+      "allocated_bytes": 60925280256,
+      "links": 1,
+      "status": "优先送审",
+      "reason": "历史 smoke 的第 2 步恢复状态，正式实验保留独立 checkpoint",
+      "sibling_weight_names": [
+        "model.safetensors"
+      ]
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125/checkpoint-50/optimizer.pt",
+      "logical_bytes": 60925234052,
+      "allocated_bytes": 60925280256,
+      "links": 1,
+      "status": "复核历史续训需求",
+      "reason": "历史实验结束点的优化器，删除会失去同优化器状态续训能力，保留相邻模型权重",
+      "sibling_weight_names": [
+        "model.safetensors"
+      ]
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-strong-s50-20261125/checkpoint-50/optimizer.pt",
+      "logical_bytes": 60925234052,
+      "allocated_bytes": 60925280256,
+      "links": 1,
+      "status": "复核历史续训需求",
+      "reason": "历史实验结束点的优化器，删除会失去同优化器状态续训能力，保留相邻模型权重",
+      "sibling_weight_names": [
+        "model.safetensors"
+      ]
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-diversity020-s50-20261125/checkpoint-50/optimizer.pt",
+      "logical_bytes": 60925234052,
+      "allocated_bytes": 60925280256,
+      "links": 1,
+      "status": "复核历史续训需求",
+      "reason": "历史实验结束点的优化器，删除会失去同优化器状态续训能力，保留相邻模型权重",
+      "sibling_weight_names": [
+        "model.safetensors"
+      ]
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-pure-grpo-s50-v1/checkpoint-50/optimizer.pt",
+      "logical_bytes": 60925234052,
+      "allocated_bytes": 60925280256,
+      "links": 1,
+      "status": "复核历史续训需求",
+      "reason": "历史实验结束点的优化器，删除会失去同优化器状态续训能力，保留相邻模型权重",
+      "sibling_weight_names": [
+        "model.safetensors"
+      ]
+    }
+  ],
+  "checkpoint_directories": [
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-16x8-s240-JwrjZtNS/update/policy-step-240",
+      "logical_bytes": 17927663307,
+      "allocated_bytes": 17928159744,
+      "status": "保留",
+      "reason": "独立推理权重，可用于历史复现或当前正式实验"
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/formal-qwen35-9b-pure-grpo-16x8-s240-e8QoaIIZ/update/policy-step-240",
+      "logical_bytes": 17927663307,
+      "allocated_bytes": 17928159744,
+      "status": "保留",
+      "reason": "独立推理权重，可用于历史复现或当前正式实验"
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-lineb-v2-00CD1k41/lineb-v2-2SukcU7w/update/policy-step-60",
+      "logical_bytes": 17927663307,
+      "allocated_bytes": 17928159744,
+      "status": "保留",
+      "reason": "独立推理权重，可用于历史复现或当前正式实验"
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/p05-review-VLsxQgC9/s60-d3tOuELQ/update/policy-step-60",
+      "logical_bytes": 17927663307,
+      "allocated_bytes": 17928159744,
+      "status": "保留",
+      "reason": "独立推理权重，可用于历史复现或当前正式实验"
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125-smoke/checkpoint-2",
+      "logical_bytes": 91399196234,
+      "allocated_bytes": 91400176640,
+      "status": "复核整目录",
+      "reason": "全目录含优化器与模型权重，会与单文件体积重复"
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-base-s50-20261125/checkpoint-50",
+      "logical_bytes": 91399345471,
+      "allocated_bytes": 91400307712,
+      "status": "复核整目录",
+      "reason": "全目录含优化器与模型权重，会与单文件体积重复"
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-diversity-strong-s50-20261125/checkpoint-50",
+      "logical_bytes": 91399348100,
+      "allocated_bytes": 91400307712,
+      "status": "复核整目录",
+      "reason": "全目录含优化器与模型权重，会与单文件体积重复"
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-diversity020-s50-20261125/checkpoint-50",
+      "logical_bytes": 91399334280,
+      "allocated_bytes": 91400307712,
+      "status": "复核整目录",
+      "reason": "全目录含优化器与模型权重，会与单文件体积重复"
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/conductor-logiqa-pure-grpo-s50-v1/checkpoint-50",
+      "logical_bytes": 91399323997,
+      "allocated_bytes": 91400307712,
+      "status": "复核整目录",
+      "reason": "全目录含优化器与模型权重，会与单文件体积重复"
+    },
+    {
+      "path": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/runs/h-conductor-qwen25-full-s200-g8-gemma-bf16ckpt-20261013/inference-checkpoints/step-000200",
+      "logical_bytes": 15242726851,
+      "allocated_bytes": 15243412992,
+      "status": "保留",
+      "reason": "Track 3 的第二编排器"
+    }
+  ],
+  "deleted": 0
+}

@@ -1,0 +1,74 @@
+--- a/scripts/train_conductor_main.py
++++ b/scripts/train_conductor_main.py
+@@ -29,7 +29,6 @@
+ p.add_argument('--additional-worker-config',type=Path)
+ p.add_argument('--pool-schedule-smoke',action='store_true',help='Explicit nonformal short boundary test; never labels a formal run')
+ p.add_argument('--scheduled-eval-steps',type=int,nargs='+',default=[0,50,100,110,125,150,175,200])
+-from fugu_ultra_repro.diversity_reward import BONUS, shape_group
+ from dataclasses import dataclass
+ 
+ @dataclass(frozen=True)
+@@ -57,7 +56,7 @@
+ resolved={'algorithm':'grpo','training_domains':a.domains,'sandbox_enabled':'lcb' in a.domains,'profile':profile,'batch':batch_settings(profile,micro_batch=a.micro_batch),'workers':WORKERS,'seed':7,'save_checkpoints':False,'save_final_adapter':False,'worker_concurrency':a.worker_concurrency,'worker_backend':a.worker_backend,'tuning':a.tuning,'parameter_dtype':'float32','compute_dtype':'bfloat16','optimizer':'adamw_torch_fused','planner_model':a.model,'cuda_visible_devices':os.environ.get('CUDA_VISIBLE_DEVICES')}
+ resolved.update(save_inference=a.save_inference,inference_save_steps=a.inference_save_steps,inference_save_total_limit=a.inference_save_total_limit,inference_dtype='bfloat16')
+ resolved.update(data_dir=str(a.data_dir),pool_schedule=vars(pool_schedule) if pool_schedule else None,scheduled_eval_steps=a.scheduled_eval_steps if pool_schedule else None,fixed_example_ids=[1,2] if pool_schedule else None,pool_schedule_smoke=a.pool_schedule_smoke)
+-resolved.update(training_benchmark=a.data_dir.name,reference_evaluation='original-fixed-16',pool_experiment_profile='diversity-base',diversity_coefficient=BONUS,advantage_std_floor=.1,scheduler_horizon=100,save_checkpoints=True)
++resolved.update(training_benchmark=a.data_dir.name,reference_evaluation='original-fixed-16',pool_experiment_profile='pure-grpo-base',diversity_coefficient=0.,reward_definition='binary_correctness',reward_normalization='TRL group',scheduler_horizon=100,save_checkpoints=True)
+ if a.dry_run:print(json.dumps(resolved,indent=2));sys.exit(0)
+ if a.output.exists():raise RuntimeError('Use a new output directory; optimizer restart must not be implicit')
+ a.output.mkdir(parents=True)
+@@ -240,7 +239,7 @@
+   if r['valid']:
+    status('scoring_rollouts',batch=prefix,scored=score_index,total=len(results),task_id=t['id'])
+    try:
+-    r.update(grade_task(r['answer'],t,allow_unanchored=r['final_finish_reason']=='stop'));r['reward']=1. if r['correct'] else .5
++    r.update(grade_task(r['answer'],t,allow_unanchored=r['final_finish_reason']=='stop'));r['reward']=float(r['correct'])
+    except Exception as scoring_error:
+     r['infrastructure_error']=type(scoring_error).__name__
+     r['grading_error']=getattr(scoring_error,'details',{'error_type':type(scoring_error).__name__})
+@@ -275,13 +274,13 @@
+  groups=[]; advantages=[]
+  for i in range(0,len(results),a.candidates):
+   candidates=results[i:i+a.candidates]
+-  adv=shape_group(candidates)
++  rewards=[r['reward'] for r in candidates]
++  assert all(r['reward']==float(r['correct']) for r in candidates)
++  mean=statistics.mean(rewards);std=statistics.stdev(rewards)
++  adv=[(value-mean)/(std+1e-4) for value in rewards]
+   advantages.extend(adv)
+-  rewards=[r['shaped_reward'] for r in candidates]
+   groups.append(dict(task_id=task_id[i],domain=tasks[task_id[i]]['domain'],rewards=rewards,
+-                     task_rewards=[r['task_reward'] for r in candidates],bonuses=[r['diversity_bonus'] for r in candidates],
+-                     final_workers=[r['final_worker'] for r in candidates],correct=sum(bool(r.get('correct')) for r in candidates),
+-                     mean_reward=statistics.mean(rewards),std=statistics.stdev(rewards),advantages=adv))
++                     correct=sum(rewards),mean_reward=mean,std=std,advantages=adv))
+  event={'optimizer_step':step,'groups':groups,'valid':sum(r['valid'] for r in results),'correct':sum(r['correct'] for r in results),'mean_reward':statistics.mean(r['reward'] for r in results),'zero_variance_groups':sum(g['std']==0 for g in groups)}
+  if snapshot:event.update(active_ids=list(snapshot.active_ids),pool_version=snapshot.pool_version,prompt_sha256=hashes)
+  write('reward-metrics.jsonl',event);all_batches.append(event)
+@@ -293,16 +292,13 @@
+   detail[f'domain/{domain}/positive_signal_groups']=sum(g['std']>0 for g in gs)
+   detail[f'domain/{domain}/positive_signal_rate']=sum(g['std']>0 for g in gs)/len(gs)
+  write('pool-metrics.jsonl',{'optimizer_step':step,**(dict(active_ids=list(snapshot.active_ids),pool_version=snapshot.pool_version) if snapshot else {}),**detail})
+- detail['diversity/mean_bonus']=statistics.mean(r['diversity_bonus'] for r in results)
+- detail['diversity/mean_shaped_reward']=statistics.mean(r['shaped_reward'] for r in results)
+- detail['diversity/correct_final_workers_per_question']=statistics.mean(len({r['final_worker'] for r in results[i:i+a.candidates] if r.get('correct')}) for i in range(0,len(results),a.candidates))
+  for name,value in detail.items():trainer._metrics['train'][name].append(value)
+  trainer._metrics['train']['workflow/valid_rate'].append(event['valid']/len(results))
+  trainer._metrics['train']['workflow/correct_rate'].append(event['correct']/len(results))
+  trainer._metrics['train']['workflow/zero_variance_groups'].append(event['zero_variance_groups'])
+  status('optimizing',optimizer_step=step)
+  trainer.expected_advantages=advantages
+- return advantages
++ return [r['reward'] for r in results]
+ 
+ def export_inference(step):
+  if not a.save_inference:return
+@@ -334,7 +330,7 @@
+ 
+ callback=Audit()
+ config=GRPOConfig(output_dir=str(a.output),max_steps=a.max_steps,**batch_settings(profile,micro_batch=a.micro_batch),max_completion_length=1024,
+- learning_rate=1e-6,lr_scheduler_type='cosine',warmup_ratio=.03,**{**algorithm_config('grpo'),'scale_rewards':'none'},temperature=1.,top_p=1.,top_k=0,
++ learning_rate=1e-6,lr_scheduler_type='cosine',warmup_ratio=.03,**algorithm_config('grpo'),temperature=1.,top_p=1.,top_k=0,
+  num_iterations=1,bf16=True,gradient_checkpointing=True,optim='adamw_torch_fused',save_strategy='steps',save_steps=a.max_steps,save_only_model=False,logging_steps=1,report_to='none',seed=7,data_seed=7,use_vllm=False,remove_unused_columns=False,dataloader_num_workers=0)
+ class PoolTrainer(ScheduledPoolGenerationMixin,ChunkedGRPOTrainer):
+  def create_scheduler(self,num_training_steps,optimizer=None):

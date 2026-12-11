@@ -1,0 +1,10 @@
+{
+  "12-01-Graft-v2.1代码审核说明.md": "a86f7c8b1064f02f98a6b3aed5da11efe27ef5c85b3ccdad53612b641227a996",
+  "evidence/cpu-tests.log": "52ca76a86f5d43968f54e2414f077cb1a7a7a641dbd57416072f2f998e4dbab8",
+  "evidence/hybrid-lock.json": "27d8b61da4e94e6a83809c6fd8717250ce623bc3ef5864be36087f0d6b46c3f8",
+  "evidence/review-receipt.json": "f12a23530589652ecc7b3f0d9d937c8c3ed4901d731ecd79d917753e0bc7efa6",
+  "evidence/strict-fit-audit.log": "7f54f94ceb4d6f71b61730088f3a9001a13a323f70b0236676cf5de0c11d76ed",
+  "source/hybrid.py": "2ca7aacdf810d93874022aff8bcae6d120894ca5488634883a163894d325fcf6",
+  "source/run_v21.py": "c5fc4a056fe0ef496ac72e973864e49d2a7c5d68fd6ef01b79678683fe3c7bdb",
+  "source/test_hybrid.py": "c90f3c2aa52b9c3ac3962eb5b656c11df0da6614dcd68cf0e7f4f6afbe87a969"
+}

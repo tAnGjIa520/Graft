@@ -1,0 +1,117 @@
+{
+  "overall": {
+    "n": 385,
+    "valid": 369,
+    "mean_valid_steps": 1.013550135501355,
+    "calls_per_question": 0.9714285714285714,
+    "single_step_rate": 0.989159891598916,
+    "unique_valid_sequences": 5,
+    "top1_sequence": [
+      0
+    ],
+    "top1_sequence_share": 0.8888888888888888,
+    "worker_call_share": {
+      "0": 0.8877005347593583,
+      "1": 0.06417112299465241,
+      "2": 0.0481283422459893
+    },
+    "route_counts": {
+      "0": 328,
+      "1": 20,
+      "2": 17,
+      "0-1": 3,
+      "0-1-2": 1
+    }
+  },
+  "taco": {
+    "n": 96,
+    "valid": 88,
+    "mean_valid_steps": 1.0227272727272727,
+    "calls_per_question": 0.9375,
+    "single_step_rate": 0.9772727272727273,
+    "unique_valid_sequences": 4,
+    "top1_sequence": [
+      0
+    ],
+    "top1_sequence_share": 0.8409090909090909,
+    "worker_call_share": {
+      "0": 0.8444444444444444,
+      "1": 0.1,
+      "2": 0.05555555555555555
+    },
+    "route_counts": {
+      "0": 74,
+      "1": 7,
+      "2": 5,
+      "0-1": 2
+    }
+  },
+  "musique": {
+    "n": 97,
+    "valid": 95,
+    "mean_valid_steps": 1.0105263157894737,
+    "calls_per_question": 0.9896907216494846,
+    "single_step_rate": 0.9894736842105263,
+    "unique_valid_sequences": 4,
+    "top1_sequence": [
+      0
+    ],
+    "top1_sequence_share": 0.9263157894736842,
+    "worker_call_share": {
+      "0": 0.9270833333333334,
+      "1": 0.041666666666666664,
+      "2": 0.03125
+    },
+    "route_counts": {
+      "0": 88,
+      "2": 3,
+      "1": 3,
+      "0-1": 1
+    }
+  },
+  "dapo": {
+    "n": 96,
+    "valid": 91,
+    "mean_valid_steps": 1.021978021978022,
+    "calls_per_question": 0.96875,
+    "single_step_rate": 0.989010989010989,
+    "unique_valid_sequences": 4,
+    "top1_sequence": [
+      0
+    ],
+    "top1_sequence_share": 0.9010989010989011,
+    "worker_call_share": {
+      "0": 0.8924731182795699,
+      "1": 0.053763440860215055,
+      "2": 0.053763440860215055
+    },
+    "route_counts": {
+      "0": 82,
+      "1": 4,
+      "2": 4,
+      "0-1-2": 1
+    }
+  },
+  "logiqa": {
+    "n": 96,
+    "valid": 95,
+    "mean_valid_steps": 1.0,
+    "calls_per_question": 0.9895833333333334,
+    "single_step_rate": 1.0,
+    "unique_valid_sequences": 3,
+    "top1_sequence": [
+      0
+    ],
+    "top1_sequence_share": 0.8842105263157894,
+    "worker_call_share": {
+      "0": 0.8842105263157894,
+      "1": 0.06315789473684211,
+      "2": 0.05263157894736842
+    },
+    "route_counts": {
+      "0": 84,
+      "1": 6,
+      "2": 5
+    }
+  }
+}

@@ -1,0 +1,4 @@
+expandable_segments True {"sender": "2.10.0+cu128", "rc": 1, "receiver": "", "error": ["           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^", "RuntimeError: Unknown Expandable_Segments_Handle_Type in IPC share header: 53"]} [W1129 19:46:16.519042860 CudaIPCTypes.cpp:16] Producer process has been terminated before all shared CUDA tensors released. See Note [Sharing CUDA tensors]
+
+expandable_segments False {"sender": "2.10.0+cu128", "rc": 0, "receiver": "2.14.0+cu130 identical contents", "error": []} [W1129 19:46:20.707708210 CudaIPCTypes.cpp:16] Producer process has been terminated before all shared CUDA tensors released. See Note [Sharing CUDA tensors]
+

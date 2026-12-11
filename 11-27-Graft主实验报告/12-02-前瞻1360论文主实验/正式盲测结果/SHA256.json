@@ -1,0 +1,19 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "12-02-前瞻1360论文实验总报告.md": "37069f98c05d28a598a2fec043fe4c71be9383f05033b3a90f2b8f8435799a69",
+    "blind-plan-gpu3-released.json": "e7e89a51b86ed81d780a04a54f05d663da63802ea300dce286a345735de3ffcc",
+    "blind-results.json": "bbc993fa75c84c9937b0865764a429c84d6b3c65b8258e4b83174444d1ceb6ed",
+    "data-panel-and-grading.png": "e7a230f842588a8d3fc2ff190b6bb47e8ee55a045fcd37a6875f3d4393fa3164",
+    "exp1-main-results.csv": "52bf646e4e771807c36fd72fdd47df396ffe51b6e2f24827da37a1d5f6ed5668",
+    "exp1-pareto-auacc.csv": "97b98bf077bcfbc959a2ba856ef0a14ab1e2ba5cc91fe884fd43417bb2e11c13",
+    "exp2-trap-safety.csv": "e58a66249ddd304b8e1e56b7e75d718f5ddfd4ee0bf80920d31d33cf08aa8bf5",
+    "exp3-s4-sequential-dual-lambda.csv": "1ccc8e038845cd8c151c4d04572dcbdfe321b39b3883d99dfa414b20c9d478bb",
+    "exp4-detectors-and-verification-ablation.csv": "d295ee4c61c9ee63d86b1494b6c9dbc4dc1b1236d2ba57d8a5393dcb72f635f2",
+    "figure-1-accuracy-cost-pareto.png": "bdfd617add9db3c5aa55799a208aa8dae3d33c2799a3e4dc331c840535e0d334",
+    "figure-2-domain-wins-and-cost.png": "dfbf5b5215165eb9704e7c5123b906142d9f9f1e495c6b6d2f7647efb48fa54a",
+    "figure-3-sequential-and-trap.png": "1297f0d1b19f3bea0c5359cdd62045ab66068c248002a8d6721492bfb44803a9",
+    "flow-lock-and-blind-evaluation.png": "05afe2e8eedcaa6bdae93319e7f06c0b37ab02c51d9b6f21087545ff0eef9238",
+    "policy-lock-summary.json": "bd6561ac6e5e298771903eace8e8254f0f5caf9b5978b03624a7abdf70f208b5"
+  }
+}

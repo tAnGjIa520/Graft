@@ -1,0 +1,16 @@
+{
+  "run": "formal-l8PjuQHI",
+  "stage": "probe",
+  "request_sha256": "9187d62b934526a4f19543388cb2e435fcb1a32c4504f1e7e6a87c9fc2fbfb6f",
+  "task_id": "2hop__851244_3752",
+  "step_1based": 3,
+  "paid_before": 78,
+  "approved_by": "msg_1c37068f1688",
+  "started_at": "2026-11-30T12:26:02.042278+00:00",
+  "status_code": 400,
+  "provider_error_code": "1301",
+  "response_excerpt": "{\"error\":{\"code\":\"1301\",\"message\":\"系统检测到输入或生成内容可能包含不安全或敏感内容，请您避免输入易产生敏感内容的提示语，感谢您的配合。\",\"type\":\"\"}}",
+  "successful_response_cached": false,
+  "paid_after": 79,
+  "completed_at": "2026-11-30T12:26:05.276915+00:00"
+}

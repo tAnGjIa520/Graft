@@ -1,0 +1,76 @@
+{
+  "deepseek_harm": [
+    {
+      "case": 1,
+      "base_correct": 1,
+      "deepseek_correct": 0,
+      "finish": "stop",
+      "answer_tags": 1,
+      "normalized_final_words": 1,
+      "alias_in_reasoning": true,
+      "category": "wrong_final_span_alias_seen_in_reasoning"
+    },
+    {
+      "case": 2,
+      "base_correct": 1,
+      "deepseek_correct": 0,
+      "finish": "stop",
+      "answer_tags": 1,
+      "normalized_final_words": 1,
+      "alias_in_reasoning": true,
+      "category": "wrong_final_span_alias_seen_in_reasoning"
+    },
+    {
+      "case": 3,
+      "base_correct": 1,
+      "deepseek_correct": 0,
+      "finish": "stop",
+      "answer_tags": 1,
+      "normalized_final_words": 2,
+      "alias_in_reasoning": true,
+      "category": "answer_alias_with_extra_material"
+    },
+    {
+      "case": 4,
+      "base_correct": 1,
+      "deepseek_correct": 0,
+      "finish": "stop",
+      "answer_tags": 1,
+      "normalized_final_words": 5,
+      "alias_in_reasoning": true,
+      "category": "answer_alias_with_extra_material"
+    }
+  ],
+  "glm_1301": [
+    {
+      "case": 1,
+      "base_correct": 0,
+      "deepseek_correct": 0,
+      "finish": "stop",
+      "answer_tags": 1,
+      "normalized_final_words": 2,
+      "alias_in_reasoning": true,
+      "category": "wrong_final_span_alias_seen_in_reasoning"
+    },
+    {
+      "case": 2,
+      "base_correct": 1,
+      "deepseek_correct": 1,
+      "finish": "stop",
+      "answer_tags": 1,
+      "normalized_final_words": 2,
+      "alias_in_reasoning": true,
+      "category": "matching_alias"
+    },
+    {
+      "case": 3,
+      "base_correct": 1,
+      "deepseek_correct": 0,
+      "finish": "stop",
+      "answer_tags": 1,
+      "normalized_final_words": 5,
+      "alias_in_reasoning": true,
+      "category": "answer_alias_with_extra_material"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "before": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/timing-overlap-7b-16x8-791520312/update",
+  "after": "/mnt/shared-storage-gpfs2/solution-gpfs02/tangjia/fugu-ultra-repro/operations/exp1-pure-grpo-base/timing-p0-7b-16x8-155155/update",
+  "matching_candidate_token_ids": 128,
+  "mean_planner_completion_tokens": 115.6171875,
+  "overall": {
+    "candidates": 128,
+    "before": 34,
+    "after": 36,
+    "wrong_to_right": [
+      5,
+      12,
+      39,
+      41,
+      73,
+      76,
+      93,
+      101,
+      112,
+      118
+    ],
+    "right_to_wrong": [
+      4,
+      10,
+      42,
+      60,
+      64,
+      75,
+      113,
+      115
+    ]
+  },
+  "domains": {
+    "dapo": {
+      "candidates": 32,
+      "before": 10,
+      "after": 11,
+      "wrong_to_right": [
+        41,
+        73,
+        76
+      ],
+      "right_to_wrong": [
+        42,
+        75
+      ]
+    },
+    "logiqa": {
+      "candidates": 32,
+      "before": 12,
+      "after": 13,
+      "wrong_to_right": [
+        12,
+        39,
+        101
+      ],
+      "right_to_wrong": [
+        10,
+        64
+      ]
+    },
+    "musique": {
+      "candidates": 32,
+      "before": 3,
+      "after": 2,
+      "wrong_to_right": [],
+      "right_to_wrong": [
+        60
+      ]
+    },
+    "taco": {
+      "candidates": 32,
+      "before": 9,
+      "after": 10,
+      "wrong_to_right": [
+        5,
+        93,
+        112,
+        118
+      ],
+      "right_to_wrong": [
+        4,
+        113,
+        115
+      ]
+    }
+  }
+}

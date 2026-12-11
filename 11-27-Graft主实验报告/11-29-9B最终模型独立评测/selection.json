@@ -1,0 +1,134 @@
+{
+  "domains": {
+    "musique": {
+      "source_candidates": 2417,
+      "staged": 124,
+      "overlap_skipped_before_staging": 106,
+      "candidate_sha256": "018190d5b99dfdd7bc6fa9005e582a321b38d78d3364499dddee50dd1eed4728"
+    },
+    "logiqa": {
+      "source_candidates": 651,
+      "staged": 124,
+      "overlap_skipped_before_staging": 9,
+      "candidate_sha256": "70cbb4ca292c3094fe24988914779d1fde6a16355de037e65cdec359eff488bd"
+    },
+    "dapo": {
+      "source_candidates": 1400,
+      "staged": 124,
+      "overlap_skipped_before_staging": 287,
+      "candidate_sha256": "eb28c3a42b6d1191dd9c964e186a0251aea0629214f4b8028b6d5a1f46063d64"
+    },
+    "taco": {
+      "source_candidates": 842,
+      "staged": 124,
+      "overlap_skipped_before_staging": 0,
+      "candidate_sha256": "a06a1fcdf3e04aa85ed10a5e6f618e0720a5928540d5bc5ba62e5234fca4a9af"
+    }
+  },
+  "train_sha256": "192b8b7f0953ecf2ea97c77faa4e01a30c822b56442c1dd27569487f8b68781b",
+  "training_keys_sha256": "f9af490b3c7440e3f19561a368ef07314c5a1e98fdde243e125c46b8f6cdd13a",
+  "reserved_musique": 100,
+  "sources": {
+    "taco": {
+      "repo": "BAAI/TACO",
+      "revision": "d593ed0a2becbbc952230bb89be09189bf1056dc",
+      "files": {
+        "test-00000-of-00001.parquet": {
+          "size": 245784461,
+          "sha256": "5d99adc603500c05751aff9f61bed7bbd54a9ad5ea569d108b645346655aae44"
+        },
+        "train-00000-of-00009.parquet": {
+          "size": 286917870,
+          "sha256": "bee336c14dda183b1f700d54a149173418c7b3def295666159dd72c32aa8b326"
+        },
+        "train-00001-of-00009.parquet": {
+          "size": 327223660,
+          "sha256": "1934cd4c4e8784bfc231b0294326a308dc2b7abf5e3c7f17622ece10ae8d8b56"
+        },
+        "train-00002-of-00009.parquet": {
+          "size": 177530416,
+          "sha256": "1ad70829b190935c6cbded92d013b9b1fc10cd154dc0814c929716a1ea9ad1ae"
+        },
+        "train-00003-of-00009.parquet": {
+          "size": 179463335,
+          "sha256": "934953c5693650a58ede19966db7ec1322f721e9c91b4d62e90a67dced86121d"
+        },
+        "train-00004-of-00009.parquet": {
+          "size": 205709320,
+          "sha256": "d634726c27b85171494f7d38abfcd31d773a205002f9218bb54bc2cba49c99d4"
+        },
+        "train-00005-of-00009.parquet": {
+          "size": 271713449,
+          "sha256": "c604f98dc0d1568939372f78fc6ed654c31b34ed3e0302636efcc8547802439c"
+        },
+        "train-00006-of-00009.parquet": {
+          "size": 213807578,
+          "sha256": "e6ebb62153e93828e631f985d29466d7819262a6811a49b00a23a3cdb1904a11"
+        },
+        "train-00007-of-00009.parquet": {
+          "size": 260118596,
+          "sha256": "e3dfc9a787b2234fbb25f31a7d15fad734c518c5fb6fc62a71616dae69944aef"
+        },
+        "train-00008-of-00009.parquet": {
+          "size": 251576257,
+          "sha256": "16d88e9c6d4ddb5d28805dc6e03f2fb349ccf858436b86191f4c2b97170c1304"
+        }
+      }
+    },
+    "musique": {
+      "repo": "dgslibisey/MuSiQue",
+      "revision": "c8f4f8c9465fb69d31a8eae894c3fd509c4ca321",
+      "files": {
+        "musique_ans_v1.0_dev.jsonl": {
+          "size": 30439728,
+          "sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b"
+        },
+        "musique_ans_v1.0_train.jsonl": {
+          "size": 241046755,
+          "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a"
+        }
+      }
+    },
+    "dapo": {
+      "repo": "BytedTsinghua-SIA/DAPO-Math-17k",
+      "revision": "65877096c24ffa7abc4e4fa5edb95cf3413a5674",
+      "files": {
+        "dapo-math-17k.parquet": {
+          "size": 299363855,
+          "sha256": "534375d6bb8630d22ab46a56e11f2ffec1d288d8f7d04099bc82d68948705941"
+        }
+      }
+    },
+    "logiqa": {
+      "repo": "lgw863/LogiQA-dataset",
+      "revision": "ff6c4cbca47627b3ac2da94a29fa28204a167b41",
+      "files": {
+        "Train.txt": {
+          "size": 6281272,
+          "sha256": "7d5bb1f58278e33b395744cd2ad8d7600faa0b3c4d615c659a44ec1181d759fa"
+        },
+        "Test.txt": {
+          "size": 559060,
+          "sha256": "359acb78c37802208f7fde9e2f6574b8526527c63d6a336f90a53f1932cb4701"
+        },
+        "Eval.txt": {
+          "size": 550021,
+          "sha256": "4c49e6753b7262c001506b9151135abf722247035ab075dad93acdea5789c01f"
+        }
+      }
+    }
+  },
+  "requested_counts": {
+    "taco": 96,
+    "musique": 97,
+    "dapo": 96,
+    "logiqa": 96
+  },
+  "rank": "SHA256(7:conductor-final-heldout:<domain>:<source id>)",
+  "splits": {
+    "taco": "official test",
+    "musique": "official dev",
+    "logiqa": "official English Test",
+    "dapo": "unused portion of the pre-staged training-source pool, excluding all actual training questions"
+  }
+}

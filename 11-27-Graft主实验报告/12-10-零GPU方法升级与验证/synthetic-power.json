@@ -1,0 +1,407 @@
+[
+  {
+    "method": "orig",
+    "cap": 0.5,
+    "horizon": 254,
+    "trials": 2000,
+    "power": 0.0025,
+    "n50": 4313,
+    "n80": 7685
+  },
+  {
+    "method": "orig",
+    "cap": 0.5,
+    "horizon": 500,
+    "trials": 2000,
+    "power": 0.0215,
+    "n50": 4313,
+    "n80": 7685
+  },
+  {
+    "method": "orig",
+    "cap": 0.5,
+    "horizon": 1000,
+    "trials": 2000,
+    "power": 0.0705,
+    "n50": 4313,
+    "n80": 7685
+  },
+  {
+    "method": "orig",
+    "cap": 0.5,
+    "horizon": 2000,
+    "trials": 2000,
+    "power": 0.179,
+    "n50": 4313,
+    "n80": 7685
+  },
+  {
+    "method": "orig",
+    "cap": 0.5,
+    "horizon": 3352,
+    "trials": 2000,
+    "power": 0.374,
+    "n50": 4313,
+    "n80": 7685
+  },
+  {
+    "method": "orig",
+    "cap": 0.5,
+    "horizon": 4000,
+    "trials": 2000,
+    "power": 0.458,
+    "n50": 4313,
+    "n80": 7685
+  },
+  {
+    "method": "orig",
+    "cap": 0.5,
+    "horizon": 6527,
+    "trials": 2000,
+    "power": 0.7245,
+    "n50": 4313,
+    "n80": 7685
+  },
+  {
+    "method": "orig",
+    "cap": 0.5,
+    "horizon": 8000,
+    "trials": 2000,
+    "power": 0.825,
+    "n50": 4313,
+    "n80": 7685
+  },
+  {
+    "method": "orig",
+    "cap": 0.5,
+    "horizon": 12000,
+    "trials": 2000,
+    "power": 0.954,
+    "n50": 4313,
+    "n80": 7685
+  },
+  {
+    "method": "dc-eb",
+    "cap": 0.5,
+    "horizon": 254,
+    "trials": 2000,
+    "power": 0.0025,
+    "n50": 4251,
+    "n80": 7592
+  },
+  {
+    "method": "dc-eb",
+    "cap": 0.5,
+    "horizon": 500,
+    "trials": 2000,
+    "power": 0.023,
+    "n50": 4251,
+    "n80": 7592
+  },
+  {
+    "method": "dc-eb",
+    "cap": 0.5,
+    "horizon": 1000,
+    "trials": 2000,
+    "power": 0.0775,
+    "n50": 4251,
+    "n80": 7592
+  },
+  {
+    "method": "dc-eb",
+    "cap": 0.5,
+    "horizon": 2000,
+    "trials": 2000,
+    "power": 0.187,
+    "n50": 4251,
+    "n80": 7592
+  },
+  {
+    "method": "dc-eb",
+    "cap": 0.5,
+    "horizon": 3352,
+    "trials": 2000,
+    "power": 0.3805,
+    "n50": 4251,
+    "n80": 7592
+  },
+  {
+    "method": "dc-eb",
+    "cap": 0.5,
+    "horizon": 4000,
+    "trials": 2000,
+    "power": 0.469,
+    "n50": 4251,
+    "n80": 7592
+  },
+  {
+    "method": "dc-eb",
+    "cap": 0.5,
+    "horizon": 6527,
+    "trials": 2000,
+    "power": 0.7305,
+    "n50": 4251,
+    "n80": 7592
+  },
+  {
+    "method": "dc-eb",
+    "cap": 0.5,
+    "horizon": 8000,
+    "trials": 2000,
+    "power": 0.8285,
+    "n50": 4251,
+    "n80": 7592
+  },
+  {
+    "method": "dc-eb",
+    "cap": 0.5,
+    "horizon": 12000,
+    "trials": 2000,
+    "power": 0.957,
+    "n50": 4251,
+    "n80": 7592
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.5,
+    "horizon": 254,
+    "trials": 2000,
+    "power": 0.001,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.5,
+    "horizon": 500,
+    "trials": 2000,
+    "power": 0.0125,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.5,
+    "horizon": 1000,
+    "trials": 2000,
+    "power": 0.0785,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.5,
+    "horizon": 2000,
+    "trials": 2000,
+    "power": 0.244,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.5,
+    "horizon": 3352,
+    "trials": 2000,
+    "power": 0.5055,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.5,
+    "horizon": 4000,
+    "trials": 2000,
+    "power": 0.6135,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.5,
+    "horizon": 6527,
+    "trials": 2000,
+    "power": 0.898,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.5,
+    "horizon": 8000,
+    "trials": 2000,
+    "power": 0.9505,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.5,
+    "horizon": 12000,
+    "trials": 2000,
+    "power": 0.9975,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.75,
+    "horizon": 254,
+    "trials": 2000,
+    "power": 0.0075,
+    "n50": 3621,
+    "n80": 5733
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.75,
+    "horizon": 500,
+    "trials": 2000,
+    "power": 0.0345,
+    "n50": 3621,
+    "n80": 5733
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.75,
+    "horizon": 1000,
+    "trials": 2000,
+    "power": 0.085,
+    "n50": 3621,
+    "n80": 5733
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.75,
+    "horizon": 2000,
+    "trials": 2000,
+    "power": 0.2165,
+    "n50": 3621,
+    "n80": 5733
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.75,
+    "horizon": 3352,
+    "trials": 2000,
+    "power": 0.4515,
+    "n50": 3621,
+    "n80": 5733
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.75,
+    "horizon": 4000,
+    "trials": 2000,
+    "power": 0.5625,
+    "n50": 3621,
+    "n80": 5733
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.75,
+    "horizon": 6527,
+    "trials": 2000,
+    "power": 0.868,
+    "n50": 3621,
+    "n80": 5733
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.75,
+    "horizon": 8000,
+    "trials": 2000,
+    "power": 0.936,
+    "n50": 3621,
+    "n80": 5733
+  },
+  {
+    "method": "dc-ons",
+    "cap": 0.75,
+    "horizon": 12000,
+    "trials": 2000,
+    "power": 0.9965,
+    "n50": 3621,
+    "n80": 5733
+  },
+  {
+    "method": "all-ons",
+    "cap": 0.5,
+    "horizon": 254,
+    "trials": 2000,
+    "power": 0.001,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "all-ons",
+    "cap": 0.5,
+    "horizon": 500,
+    "trials": 2000,
+    "power": 0.0125,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "all-ons",
+    "cap": 0.5,
+    "horizon": 1000,
+    "trials": 2000,
+    "power": 0.0785,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "all-ons",
+    "cap": 0.5,
+    "horizon": 2000,
+    "trials": 2000,
+    "power": 0.244,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "all-ons",
+    "cap": 0.5,
+    "horizon": 3352,
+    "trials": 2000,
+    "power": 0.5055,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "all-ons",
+    "cap": 0.5,
+    "horizon": 4000,
+    "trials": 2000,
+    "power": 0.6135,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "all-ons",
+    "cap": 0.5,
+    "horizon": 6527,
+    "trials": 2000,
+    "power": 0.898,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "all-ons",
+    "cap": 0.5,
+    "horizon": 8000,
+    "trials": 2000,
+    "power": 0.9505,
+    "n50": 3324,
+    "n80": 5326
+  },
+  {
+    "method": "all-ons",
+    "cap": 0.5,
+    "horizon": 12000,
+    "trials": 2000,
+    "power": 0.9975,
+    "n50": 3324,
+    "n80": 5326
+  }
+]
